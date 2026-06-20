@@ -1,0 +1,21 @@
+{
+  "name": "@repo/common",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@types/jsonwebtoken": "^9.0.10",
+    "jsonwebtoken": "^9.0.3",
+    "lightweight-charts": "^5.2.0",
+    "zod": "^4.4.3"
+  },
+  "exports": {
+    "./common": "./index.ts"
+  }
+}

@@ -1,0 +1,48 @@
+services:
+
+  http:
+    image: amitesh252/cex-http:latest
+    ports:
+      - 3005:4000
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - REDIS_URL=${REDIS_URL}
+    restart: on-failure
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - 6379:6379
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  ws:
+    image: amitesh252/cex-ws:latest
+    ports:
+      - 3006:8080
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - REDIS_URL=${REDIS_URL}
+    restart: on-failure
+
+  engine:
+    image: amitesh252/cex-engine:latest
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - REDIS_URL=${REDIS_URL}
+    restart: on-failure
+
+  db_worker:
+    image: amitesh252/cex-db-worker:latest
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - REDIS_URL=${REDIS_URL}
+    restart: on-failure
+
+volumes:
+  redis_data:
