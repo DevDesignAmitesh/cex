@@ -2,7 +2,7 @@ name: Build and push docker images and deploy to EC2
 
 on:
   push:
-    branches: ["cex-v3"]
+    branches: ["main"]
 
 jobs:
   build:
