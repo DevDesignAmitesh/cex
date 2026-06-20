@@ -111,58 +111,41 @@ export type RedisQueueData =
       type: "create_order";
       data: CreateOrder;
       clientId: string;
-<<<<<<< HEAD
-=======
       responseStream: string; 
       responseGroup: string; 
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
     }
   | {
       type: "cancel_order";
       data: { orderId: string; userId: string };
       clientId: string;
-<<<<<<< HEAD
-=======
       responseStream: string;
       responseGroup: string;
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
     }
   | {
       type: "get_order";
       data: { orderId: string; userId: string };
       clientId: string;
-<<<<<<< HEAD
-=======
       responseStream: string;
       responseGroup: string;
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
     }
   | {
       type: "get_depth";
       data: { symbol: string };
       clientId: string;
-<<<<<<< HEAD
-=======
       responseStream: string;
       responseGroup: string;
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
     }
   | {
       type: "get_orders";
       data: { userId: string; open?: boolean };
       clientId: string;
-<<<<<<< HEAD
-=======
       responseStream: string;
       responseGroup: string;
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
     }
   | {
       type: "get_fills";
       data: { userId: string };
       clientId: string;
-<<<<<<< HEAD
-=======
       responseStream: string;
       responseGroup: string;
     }
@@ -172,14 +155,11 @@ export type RedisQueueData =
       clientId: string;
       responseStream: string;
       responseGroup: string;
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
     }
   | {
       type: "get_user_balance";
       data: { userId: string };
       clientId: string;
-<<<<<<< HEAD
-=======
       responseStream: string;
       responseGroup: string;
     }
@@ -189,7 +169,6 @@ export type RedisQueueData =
       clientId: string;
       responseStream: string;
       responseGroup: string;
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
     };
 
 export type EngineCommandType =
@@ -353,10 +332,6 @@ export type Fill = {
 
 export type REDIS_QUEUE_TYPE = "http-to-orderbook-queue" | "orderbook-to-db-queue" | "orderbook-to-ws-queue"
 
-<<<<<<< HEAD
-export const LIQUIDATION_PERCENTAGE = 0.2 // 20%
-=======
-
 export type MessageType = {
 	name: string;
 	putting_stream_message_id: string;
@@ -406,4 +381,3 @@ export const COMMON_STREAM_CONFIGS = {
 }
 
 export const GROUPS = [HTTP_BACKEND_STREAM_CONFIGS, ORDER_ENGINE_STREAM_CONFIGS, COMMON_STREAM_CONFIGS]
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
