@@ -1,4 +1,4 @@
-import { createOrderSchema, zodErrorMessage } from "@repo/common/common";
+import { createOrderSchema, HTTP_BACKEND_STREAM_CONFIGS, ORDER_ENGINE_STREAM_CONFIGS, zodErrorMessage, type EngineResponse } from "@repo/common/common";
 import type { Request, Response } from "express";
 import { redisManager } from "@repo/redis/redis";
 
@@ -24,9 +24,12 @@ export async function createOrder(
   }
     
   const clientId = crypto.randomUUID();
-  const response = await redisManager.waitForData({ type: "create_order", data, clientId }, "http-to-orderbook-queue");
-
-<<<<<<< HEAD
+  const response = await redisManager.waitForData(
+    // watiitng for getting data from this thing
+    HTTP_BACKEND_STREAM_CONFIGS.group_name,
+    HTTP_BACKEND_STREAM_CONFIGS.consumer_grp,
+    HTTP_BACKEND_STREAM_CONFIGS.stream,
+    
     // putting data in this
     ORDER_ENGINE_STREAM_CONFIGS.stream,
     {
@@ -52,7 +55,4 @@ export async function createOrder(
     );
     return res.status(finalData.ok ? 201 : 400).json(finalData.ok ? finalData.data : finalData.error);
   }
-=======
-  return res.status(response.ok ? 201 : 400).json(response);
->>>>>>> parent of cc0e989 (migrated create_order to redis streams)
 }
