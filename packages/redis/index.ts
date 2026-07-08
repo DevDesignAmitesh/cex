@@ -1,7 +1,4 @@
 import { createClient, type RedisClientType } from "redis";
-<<<<<<< HEAD
-import { type EngineResponse, type REDIS_QUEUE_TYPE, type RedisDbQueueData, type RedisQueueData, type RedisWsQueueData } from "@repo/common/common";
-=======
 import {
   GROUPS,
   type EngineResponse,
@@ -11,7 +8,6 @@ import {
   type RedisQueueData,
   type RedisWsQueueData,
 } from "@repo/common/common";
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
 import { wsUserManager } from "@repo/ws/ws";
 
 const REDIS_URL = process.env.REDIS_URL ?? undefined;
@@ -23,24 +19,16 @@ class RedisManager {
   private client: RedisClientType;
 
   constructor() {
-<<<<<<< HEAD
-    this.publisher = createClient();
-    this.subscriber = createClient();
-    this.client = createClient();
-
-    this.initClients();
-  }
-
-=======
     this.publisher = createClient({
-      url: REDIS_URL
+      url: REDIS_URL,
     });
     this.subscriber = createClient({
-      url: REDIS_URL
+      url: REDIS_URL,
     });
     this.client = createClient({
-      url: REDIS_URL
+      url: REDIS_URL,
     });
+    this.initClients();
   }
 
   static getInstance = async (): Promise<RedisManager> => {
@@ -57,11 +45,10 @@ class RedisManager {
     this.publisher.on("error", () => console.error);
     this.client.on("error", () => console.error);
     this.subscriber.on("error", () => console.error);
-    await this.client.ping()
+    await this.client.ping();
     await this.createGroups();
   };
 
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
   private initClients = async () => {
     try {
       await Promise.all([
@@ -74,10 +61,9 @@ class RedisManager {
     }
   };
 
-<<<<<<< HEAD
   // waitForData = async (data: RedisQueueData, REDIS_QUEUE: REDIS_QUEUE_TYPE) => {
   //   console.log("queue in wait ", REDIS_QUEUE);
-    
+
   //   return new Promise<EngineResponse>((res) => {
   //     this.subscriber.subscribe(data.clientId, (message) => {
   //       this.subscriber.unsubscribe(data.clientId);
@@ -86,7 +72,7 @@ class RedisManager {
   //     this.publisher.lPush(REDIS_QUEUE, JSON.stringify(data));
   //   });
   // };
-=======
+
   private createGroups = async () => {
     for (const { consumer_grp, group_name, stream } of GROUPS) {
       try {
@@ -99,7 +85,6 @@ class RedisManager {
       }
     }
   };
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
 
   pushDataInQueue = (data: RedisQueueData, REDIS_QUEUE: REDIS_QUEUE_TYPE) => {
     this.publisher.lPush(REDIS_QUEUE, JSON.stringify(data));
@@ -133,7 +118,6 @@ class RedisManager {
 
   subscribe = async (key: string) => {
     this.subscriber.subscribe(key, (message) => {
-      
       const parsedResponse = JSON.parse(message);
 
       if (parsedResponse.type === "order_book") {
@@ -163,10 +147,12 @@ class RedisManager {
     const res = await this.client.xReadGroup(
       group_name,
       group_consumer,
-      [{
-        id: ">",
-        key: group_stream,
-      }],
+      [
+        {
+          id: ">",
+          key: group_stream,
+        },
+      ],
       {
         COUNT: 1,
         BLOCK: 0,
@@ -179,9 +165,7 @@ class RedisManager {
     return res[0] as MessageType;
   };
 
-  getFromSingleStream = async (
-    group_stream: string,
-  ) => {
+  getFromSingleStream = async (group_stream: string) => {
     const res = await this.client.xRead(
       {
         id: "$",
@@ -223,7 +207,10 @@ class RedisManager {
       | { type: "engine-to-common"; data: RedisDbQueueData },
   ) => {
     return new Promise<MessageType>(async (res, rej) => {
-      const putting_stream_message_id = await this.addToStream(response_steam, data);
+      const putting_stream_message_id = await this.addToStream(
+        response_steam,
+        data,
+      );
 
       const response = await this.getFromStream(
         group_name,
@@ -233,15 +220,7 @@ class RedisManager {
 
       if (response) res({ ...response, putting_stream_message_id });
     });
-<<<<<<< HEAD
-  }
-
-  static getInstance = (): RedisManager => {
-    if (!RedisManager.instance) RedisManager.instance = new RedisManager();
-    return RedisManager.instance;
-=======
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
   };
 }
 
-export const redisManager = RedisManager.getInstance();
+export const redisManager = await RedisManager.getInstance();

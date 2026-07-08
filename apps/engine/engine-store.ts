@@ -42,17 +42,7 @@ class EngineStore {
       TATA: { bids: {}, asks: {}, lastTradedPrice: 0 },
     };
 
-<<<<<<< HEAD
-    // setInterval(() => this.getSymbolDepth("INR-AXIS", true), 5 * 1000)
-    // setInterval(() => this.backupData(), 5 * 1000)
-    setInterval(() => {
-      console.log("ORDERBOOK", this.USERORDERBOOK)
-      console.log("BALANCES", this.BALANCES)
-      console.log("POSITIONS", this.POSITIONS)
-    }, 10 * 1000)
-=======
     setInterval(() => this.backupData(), 5 * 1000)
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
   }
 
   static getInstance = (): EngineStore => {

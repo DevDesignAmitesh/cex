@@ -1,12 +1,8 @@
-<<<<<<< HEAD
-import { type EngineResponse, type RedisQueueData } from "@repo/common/common";
-=======
 import {
   COMMON_STREAM_CONFIGS,
   type EngineResponse,
   type RedisQueueData,
 } from "@repo/common/common";
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
 import { engineStore } from "./engine-store";
 import { redisManager } from "@repo/redis/redis";
 
@@ -326,7 +322,7 @@ export function deleteOrder(parsedResponse: RedisQueueData): EngineResponse {
   const { orderId, userId } = parsedResponse.data;
   const res = engineStore.deleteOrder(userId, orderId);
   // TODO: confirm this
-  const generated_id = redisManager.addToStream(COMMON_STREAM_CONFIGS.stream, {
+  redisManager.addToStream(COMMON_STREAM_CONFIGS.stream, {
     type: "engine-to-common",
     data: parsedResponse,
   });
@@ -490,18 +486,6 @@ export function getBalanceFromStockExchange() {
 
 export function checkLiquidation() {
   try {
-<<<<<<< HEAD
-    // getting the price from the binance / mock server (for eg 80)
-    const CURRENT_PRICE = getBalanceFromStockExchange();
-
-    // comparing the liquidation price of all the users ( less than or equal to 80 )
-    const POSITIONS_MAPS = engineStore.getAllPositionsMaps();
-
-
-
-    // in the case of LONG if the current_price is less or equal to the liquidatePrice then liquidate 
-    for (const [idx, [key, val]] of (Object.entries(Object.entries(POSITIONS_MAPS["LONG"])))) {
-=======
     const CURRENT_PRICE = getBalanceFromStockExchange();
 
     updatePnl(CURRENT_PRICE);
@@ -512,7 +496,6 @@ export function checkLiquidation() {
     for (const [idx, [key, val]] of Object.entries(
       Object.entries(POSITIONS_MAPS["LONG"]),
     )) {
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
       const POSITION_LIQUIDATE_PRICE = Number(key);
       const IDX = Number(idx);
 
@@ -548,24 +531,6 @@ export function liquidate(userId: string) {
   } else {
     latestPrice -= position.pnl; // pnl: 80 -- latestPrice: 20
   }
-<<<<<<< HEAD
-  
-  const res = createOrder({
-    clientId,
-    data: {
-      market: "SPOT",
-      orderId,
-      side: position.type === "LONG" ? "SELL" : "BUY",
-      symbol: "INR/AXIS",
-      type: "MARKET",
-      userId: position.userId,
-      price: latestPrice,
-      qty:  position.qty,
-      way: "EXCHANGE",
-    },
-    type: "create_order"
-  })
-=======
 
   // TODO: fix this
   // push in the same queue as the http-backend pushing
@@ -585,7 +550,6 @@ export function liquidate(userId: string) {
   //   type: "create_order",
   //   responseStream: ORDER_ENGINE_STREAM_CONFIGS.stream,
   // });
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
 
   // if (!res.ok) {
   //   // liquidate here using (ADL)
@@ -605,26 +569,7 @@ export function liquidate(userId: string) {
   //   // calculate the profit of the liquudable positon user
   //   const profileOfLiquidableUser = lossOfCurrentUser;
 
-<<<<<<< HEAD
-    // for the liquidable user
-    engineStore.deductTotalBalalnceOfUser(
-      liquidablePositon.userId, 
-      liquidablePositon.type === "LONG" ? "BUY" : "SELL", 
-      profileOfLiquidableUser, 
-      liquidablePositon.qty, 
-      false
-    )
-    engineStore.resetLockBalalnceOfUser(
-      liquidablePositon.userId, 
-      liquidablePositon.type === "LONG" ? "BUY" : "SELL",
-      false
-    )
-    
-    // close both the postions
-    engineStore.deletePosition(position.userId)
-    engineStore.deletePosition(liquidablePositon.userId)
-  }
-=======
+  //   // for the liquidable user
   //   // cal left qty of liquidable user (if left then create the other side position else nothing)
   //   const leftQtyofLiquidableUser = position.qty - liquidablePositon.qty;
 
@@ -667,12 +612,9 @@ export function liquidate(userId: string) {
   //   engineStore.deletePosition(position.userId);
   //   engineStore.deletePosition(liquidablePositon.userId);
   // }
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
 }
 
-export function updatePnl() {
-  // getting the price from the binance / mock server (for eg 80)
-  const CURRENT_PRICE = getBalanceFromStockExchange();
+export function updatePnl(CURRENT_PRICE: number) {
 
   const positions = engineStore.getAllPositions();
 

@@ -1,44 +1,11 @@
-<<<<<<< HEAD
-import type { RedisQueueData } from "@repo/common/common";
+import { ORDER_ENGINE_STREAM_CONFIGS, type RedisQueueData } from "@repo/common/common";
 import { redisManager } from "@repo/redis/redis";
 import { engineRequestHandler } from "./lib";
-import { engineStore } from "./engine-store";
-import { checkLiquidation, createOrder, getBalanceFromStockExchange, updatePnl } from "./utils";
-=======
-import {
-  ORDER_ENGINE_STREAM_CONFIGS,
-  type RedisQueueData,
-} from "@repo/common/common";
-import { redisManager } from "@repo/redis/redis";
-import { engineRequestHandler } from "./lib";
-import { checkLiquidation } from "./utils";
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
 
 async function main() {
   for (;;) {
     let clientId = "";
-<<<<<<< HEAD
-    
-    try {    
-      const response = await redisManager.getDataFromQueue("http-to-orderbook-queue");
-      if (!response) continue;
-  
-      console.log("response in the engine", response);
-      
-      const parsedResponse = JSON.parse(response.element) as RedisQueueData;  
-
-      clientId = parsedResponse.clientId
-
-      const engineResponse = engineRequestHandler(parsedResponse);
-      
-      await redisManager.publishData(engineResponse.clientId, engineResponse);
-    } catch (e: unknown) {
-      console.log("error in the engine", e)
-      await redisManager.publishData(clientId, {
-        clientId,
-        ok: false,
-        error: "something went wrong"
-=======
+    let responseStream = ""
 
     try {
       const res = await redisManager.getFromStream(
@@ -75,15 +42,10 @@ async function main() {
           ok: false,
           error: "Something went wrong",
         },
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567
       });
     }
   }
 }
 
 main();
-<<<<<<< HEAD
-setInterval(checkLiquidation, 3 * 1000);
-=======
 // setInterval(checkLiquidation, 3 * 1000);
->>>>>>> 7c3ceda9a3da38bc3db061dfbb98e3f4b8c90567

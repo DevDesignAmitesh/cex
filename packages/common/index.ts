@@ -3,7 +3,7 @@ import { sign, verify, type JwtPayload } from "jsonwebtoken";
 import { type UTCTimestamp } from "lightweight-charts";
 
 export const zodErrorMessage = ({ error }: { error: ZodError }) => {
-  return error.issues.map((er) => `${er.path.join(".")}: ${er.message}`);
+  return error.issues.map((er) => `${er.path.join(".")}: ${er.message}`).join(", ");
 };
 
 export const getKlinesSchema = z.object({
