@@ -2,6 +2,7 @@
 
 import Button from "@/components/button";
 import type { orderSide, orderType } from "@repo/common/common";
+import { useState } from "react";
 
 type OrderSwapingProps = {
   side: orderSide;
@@ -10,13 +11,15 @@ type OrderSwapingProps = {
     amount: number;
     qty: number;
   };
-  price: number;
-  qty: number;
+  price: string;
+  qty: string;
   isLoggedIn: boolean;
   onSideChange: (side: orderSide) => void;
   onTypeChange: (type: orderType) => void;
-  onPriceChange: (price: number) => void;
-  onQtyChange: (qty: number) => void;
+  onPriceChange: (price: string) => void;
+  onQtyChange: (qty: string) => void;
+  handlePriceToggle: () => void;
+  isPrice: boolean;
   onBookOrder: () => void;
 };
 
@@ -32,6 +35,8 @@ export default function OrderSwaping({
   onPriceChange,
   onQtyChange,
   onBookOrder,
+  isPrice,
+  handlePriceToggle
 }: OrderSwapingProps) {
   return (
     <aside className="flex w-full flex-col gap-2 rounded-xl border border-white/10 bg-[#14151B] px-3 py-4 xl:w-72 xl:shrink-0">
@@ -91,23 +96,36 @@ export default function OrderSwaping({
         <p>{balance.qty}</p>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <p className="text-xs text-gray-400">Price</p>
-        <input
-          className="rounded-xl border border-white/10 bg-[#202127] p-3 text-neutral-200 outline-none focus:border-blue-400/60"
-          placeholder="0"
-          value={price}
-          onChange={(event) => onPriceChange(Number(event.target.value))}
-        />
-      </div>
+      {type === "LIMIT" && (
+        <div className="flex flex-col gap-2">
+          <p className="text-xs text-gray-400">Price</p>
+          <input
+            className="rounded-xl border border-white/10 bg-[#202127] p-3 text-neutral-200 outline-none focus:border-blue-400/60"
+            placeholder="0"
+            value={price}
+            onChange={(event) => onPriceChange(isNaN(Number(event.target.value)) ? "" : event.target.value)}
+          />
+        </div>
+      )}
 
       <div className="flex flex-col gap-2 mb-4">
-        <p className="text-xs text-gray-400">Quantity</p>
+        <p 
+          onClick={handlePriceToggle}
+          className="text-xs text-gray-400 cursor-pointer"
+        >
+          {(type === "MARKET" && isPrice) ? "Price" : (type === "MARKET" && !isPrice) ? "Quantity" : "Quantity"}
+        </p>
         <input
           className="rounded-xl border border-white/10 bg-[#202127] p-3 text-neutral-200 outline-none focus:border-blue-400/60"
           placeholder="0"
           value={qty}
-          onChange={(event) => onQtyChange(Number(event.target.value))}
+          onChange={(event) => {
+            if (isPrice) {
+              onPriceChange(isNaN(Number(event.target.value)) ? "" : event.target.value)
+            } else {
+              onQtyChange(isNaN(Number(event.target.value)) ? "" : event.target.value)
+            }
+          }}
         />
       </div>
 

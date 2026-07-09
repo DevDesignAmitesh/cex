@@ -27,6 +27,7 @@ import { useRouter } from "next/navigation";
 import Logo from "@/components/logo";
 
 export function TradePage({ symbol }: { symbol: string }) {
+  const [isPrice, setIsPrice] = useState(false);
   const [side, setSide] = useState<orderSide>("BUY");
   const [type, setType] = useState<orderType>("LIMIT");
   const [orderbookType, setOrderbookType] = useState<"BOOK" | "TRADES">("BOOK");
@@ -34,9 +35,9 @@ export function TradePage({ symbol }: { symbol: string }) {
     amount: 0,
     qty: 0,
   });
-  const [price, setPrice] = useState<number>(0);
-  const [amount, setAmount] = useState<number>(0);
-  const [qty, setQty] = useState<number>(0);
+  const [price, setPrice] = useState<string>("");
+  const [amount, setAmount] = useState<string>("");
+  const [qty, setQty] = useState<string>("");
   const [orderBook, setOrderbook] = useState<ClientOrderBook>({
     asks: [],
     bids: [],
@@ -65,6 +66,11 @@ export function TradePage({ symbol }: { symbol: string }) {
   const profile = context?.profile ?? null;
   const logout = context?.logout ?? (() => undefined);
 
+  const handlePriceToggle = useCallback(() => {
+    if (type === "LIMIT") return;
+    setIsPrice(!isPrice)
+  }, [type]);
+  
   const getKlines = useCallback(async () => {
     const res = await axios.get(
       `${HTTP_URL}/klines?market=${symbol.split("-")[1]}&interval=${chartInterval}`,
@@ -86,18 +92,35 @@ export function TradePage({ symbol }: { symbol: string }) {
     }
   }, [chartInterval, symbol]);
 
-  async function bookOrder() {
+  const bookOrder = async () => {
     if (!isLoggedIn) return;
 
-    const { data, success, error } = createOrderClientSchema.safeParse({
-      symbol: `${symbol.split("-")[0]}/${symbol.split("-")[1]}`,
-      price,
-      qty,
-      side,
-      type,
-      market: "SPOT",
-    });
+    let dataToSend;
 
+    if (type === "LIMIT") {
+      dataToSend = {
+        symbol: `${symbol.split("-")[0]}/${symbol.split("-")[1]}`,
+        price: Number(price === "" ? "0" : price),
+        qty: Number(qty === "" ? "0" : qty),
+        side,
+        type,
+        market: "SPOT",
+      }
+    } else {
+      dataToSend = {
+        symbol: `${symbol.split("-")[0]}/${symbol.split("-")[1]}`,
+        price: isPrice ? (Number(price === "" ? "0" : price)) : 0,
+        qty: !isPrice ? (Number(qty === "" ? "0" : qty)) : 0,
+        side,
+        type,
+        market: "SPOT",
+      }
+    }
+    
+    const { data, success, error } = createOrderClientSchema.safeParse(dataToSend);
+
+    console.log(success)
+    
     if (!success) {
       toast.error(zodErrorMessage({ error }));
       return;
@@ -109,7 +132,9 @@ export function TradePage({ symbol }: { symbol: string }) {
       },
       validateStatus: () => true,
     });
-
+    
+    console.log(res)
+    
     if (res.status <= 201) {
       toast.success(res.data.message ?? "Order booked");
     } else {
@@ -183,10 +208,10 @@ export function TradePage({ symbol }: { symbol: string }) {
     });
   }, [isLoggedIn]);
 
-  async function addBalance() {
+  const addBalance = async () => {
     if (!isLoggedIn) return;
 
-    const { data, success, error } = addBalanceSchema.safeParse({ amount });
+    const { data, success, error } = addBalanceSchema.safeParse({ amount: Number(amount === "" ? "0" : amount) });
 
     if (!success) {
       toast.error(zodErrorMessage({ error }));
@@ -379,7 +404,7 @@ export function TradePage({ symbol }: { symbol: string }) {
               </div>
 
               {isLoggedIn && (
-                  <OtherDetails
+                <OtherDetails
                   balance={balance}
                   orders={orders}
                   fills={fills}
@@ -402,6 +427,8 @@ export function TradePage({ symbol }: { symbol: string }) {
               onPriceChange={setPrice}
               onQtyChange={setQty}
               onBookOrder={bookOrder}
+              isPrice
+              handlePriceToggle={handlePriceToggle}
             />
           </div>
         </div>
@@ -437,7 +464,7 @@ export function TradePage({ symbol }: { symbol: string }) {
                   className="min-w-0 flex-1 bg-transparent p-3 text-neutral-200 outline-none"
                   placeholder="0"
                   value={amount}
-                  onChange={(event) => setAmount(Number(event.target.value))}
+                  onChange={(event) => setAmount(isNaN(Number(event.target.value)) ? "" : event.target.value)}
                 />
               </div>
             </div>

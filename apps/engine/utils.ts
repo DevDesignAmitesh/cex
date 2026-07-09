@@ -19,15 +19,14 @@ export function createOrder(parsedResponse: RedisQueueData): EngineResponse {
     parsedResponse.data;
 
   if (type === "LIMIT") {
-    // for limit we need both price and qty (conceptual)
-    if (price === undefined || qty === undefined) {
+    if (qty === 0 || price === 0) {
       return {
         clientId: parsedResponse.clientId,
         ok: false,
-        error: "Price and quantity both should be defined.",
-      };
+        error: "Both should be greater than 0"
+      }
     }
-
+    
     // things like checking balances, locking amount and finding best price
     const beforeOrderResponseOne = engineStore.beforeOrder(parsedResponse);
 
@@ -195,21 +194,13 @@ export function createOrder(parsedResponse: RedisQueueData): EngineResponse {
   }
 
   if (type === "MARKET") {
-    if (price === undefined && qty === undefined) {
-      return {
-        clientId: parsedResponse.clientId,
-        ok: false,
-        error: "Price and quantity both should be defined.",
-      };
-    }
-
     let calculatedPrice = 0;
     let calculatedQty = 0;
 
-    if (price) {
+    if (price !== 0) {
       calculatedQty = price / engineStore.getLastTradingPrice();
       calculatedPrice = price;
-    } else if (qty) {
+    } else if (qty !== 0) {
       calculatedPrice = qty * engineStore.getLastTradingPrice();
       calculatedQty = qty;
     }

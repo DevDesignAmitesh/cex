@@ -7,7 +7,7 @@ services:
     environment:
       - POSTGRES_PASSWORD=password
       - POSTGRES_USER=postgres
-      - POSTGRES_DB=cex-v3
+      - POSTGRES_DB=cex_v3
 
   redis:
     image: redis:7-alpine

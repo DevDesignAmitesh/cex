@@ -1,1 +1,1 @@
-{"AXIS":{"bids":{},"asks":{},"lastTradedPrice":0},"TATA":{"bids":{},"asks":{},"lastTradedPrice":0}}
+{"AXIS":{"bids":{"10":{"createdAt":1783578636029,"totalQuantity":10,"users":[{"id":"b4cdddb7-96b9-4cb1-a6ed-dc3dbd03cac5","createdAt":1783578636029,"qty":10,"price":10}]}},"asks":{},"lastTradedPrice":0},"TATA":{"bids":{},"asks":{},"lastTradedPrice":0}}

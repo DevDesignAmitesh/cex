@@ -47,8 +47,8 @@ export const createOrderSchema = z.object({
   userId: z.uuid(),
   orderId: z.uuid(),
   symbol: z.string().includes("/"),
-  price: z.number().min(10).optional(),
-  qty: z.number().min(1).optional(),
+  price: z.number(),
+  qty: z.number(),
   side: z.enum(["BUY", "SELL"]),
   type: z.enum(["LIMIT", "MARKET"]),
   market: z.enum(["SPOT", "PERPS"]),
@@ -57,8 +57,8 @@ export const createOrderSchema = z.object({
 
 export const createOrderClientSchema = z.object({
   symbol: z.string().includes("/"),
-  price: z.number().optional(),
-  qty: z.number().optional(),
+  price: z.number(),
+  qty: z.number(),
   side: z.enum(["BUY", "SELL"]),
   type: z.enum(["LIMIT", "MARKET"]),
   market: z.enum(["SPOT", "PERPS"]),
