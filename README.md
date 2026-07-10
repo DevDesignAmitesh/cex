@@ -1,6 +1,6 @@
-# CEX — Centralized Crypto Exchange
+# CEX — Centralized Exchange
 
-A centralized crypto exchange built from scratch, with an in-memory order-matching engine decoupled from the database via Redis — the same core pattern real exchanges use to keep the matching path fast while persistence happens asynchronously.
+A centralized exchange built from scratch, with an in-memory order-matching engine decoupled from the database via Redis — the same core pattern real exchanges use to keep the matching path fast while persistence happens asynchronously.
 
 **[Live Demo →](https://exchange.amitesh.work/)**
 
