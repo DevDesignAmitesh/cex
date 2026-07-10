@@ -2,6 +2,7 @@
 
 import Button from "@/components/button";
 import type { orderSide, orderType } from "@repo/common/common";
+import { ArrowLeftRight } from "lucide-react";
 import { useState } from "react";
 
 type OrderSwapingProps = {
@@ -111,16 +112,18 @@ export default function OrderSwaping({
       <div className="flex flex-col gap-2 mb-4">
         <p 
           onClick={handlePriceToggle}
-          className="text-xs text-gray-400 cursor-pointer"
+          className="text-xs text-gray-400 cursor-pointer flex gap-4 items-center"
         >
           {(type === "MARKET" && isPrice) ? "Price" : (type === "MARKET" && !isPrice) ? "Quantity" : "Quantity"}
+          {type === "MARKET" && <ArrowLeftRight size={14} />}
         </p>
         <input
           className="rounded-xl border border-white/10 bg-[#202127] p-3 text-neutral-200 outline-none focus:border-blue-400/60"
           placeholder="0"
-          value={qty}
+          value={isPrice ? price : qty}
           onChange={(event) => {
             if (isPrice) {
+              // onPriceChange(event.target.value)
               onPriceChange(isNaN(Number(event.target.value)) ? "" : event.target.value)
             } else {
               onQtyChange(isNaN(Number(event.target.value)) ? "" : event.target.value)

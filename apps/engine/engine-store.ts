@@ -968,10 +968,7 @@ class EngineStore {
       return {
         clientId: parsedResponse.clientId,
         ok: false,
-        data: {
-          message: "available price not found",
-          data: undefined,
-        },
+        error: "available price not found",
         type: "ERROR",
       };
     }

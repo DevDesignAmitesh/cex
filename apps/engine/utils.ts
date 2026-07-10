@@ -197,12 +197,21 @@ export function createOrder(parsedResponse: RedisQueueData): EngineResponse {
     let calculatedPrice = 0;
     let calculatedQty = 0;
 
+    console.log("price", price);
+    console.log("qty", qty);
+    
     if (price !== 0) {
       calculatedQty = price / engineStore.getLastTradingPrice();
       calculatedPrice = price;
     } else if (qty !== 0) {
       calculatedPrice = qty * engineStore.getLastTradingPrice();
       calculatedQty = qty;
+    } else {
+      return {
+        clientId: parsedResponse.clientId,
+        ok: false,
+        error: "Atleast price or qty one should be greater than 0"
+      }
     }
 
     const beforeOrderResponseOne = engineStore.beforeOrder({

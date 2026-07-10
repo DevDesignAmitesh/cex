@@ -67,8 +67,9 @@ export function TradePage({ symbol }: { symbol: string }) {
   const logout = context?.logout ?? (() => undefined);
 
   const handlePriceToggle = useCallback(() => {
+    console.log(type)
     if (type === "LIMIT") return;
-    setIsPrice(!isPrice)
+    setIsPrice(p => !p)
   }, [type]);
   
   const getKlines = useCallback(async () => {
@@ -427,7 +428,7 @@ export function TradePage({ symbol }: { symbol: string }) {
               onPriceChange={setPrice}
               onQtyChange={setQty}
               onBookOrder={bookOrder}
-              isPrice
+              isPrice={isPrice}
               handlePriceToggle={handlePriceToggle}
             />
           </div>
