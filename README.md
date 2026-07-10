@@ -1,160 +1,85 @@
-# Turborepo starter
+# CEX — Centralized Crypto Exchange
 
-This Turborepo starter is maintained by the Turborepo core team.
+A centralized crypto exchange built from scratch, with an in-memory order-matching engine decoupled from the database via Redis — the same core pattern real exchanges use to keep the matching path fast while persistence happens asynchronously.
 
-## Using this example
+**[Live Demo →](https://exchange.amitesh.work/)**
 
-Run the following command:
+## Why This Project
 
-```sh
-npx create-turbo@latest
+Order matching can't wait on database writes. So instead of one monolithic API doing everything, the system is split into independent services connected by Redis: the HTTP API only enqueues requests, a dedicated in-memory engine matches orders and updates the order book, and a separate worker persists the results to Postgres afterward. A WebSocket service listens on the same Redis pub/sub channel to push live price and order-book updates to connected clients. This means the matching engine never blocks on I/O, and every piece can be scaled or restarted independently.
+
+## Features
+
+- User authentication (bcrypt-hashed passwords)
+- Place, match, and cancel orders in real time
+- Live order book and trade execution via an in-memory matching engine
+- Real-time price updates and candlestick charts over WebSockets
+- Asynchronous trade/order persistence — writes never block matching
+- Interactive trading UI with live charts (lightweight-charts)
+
+## Tech Stack
+
+- **Next.js 16** + **React 19** + **Tailwind CSS** — client
+- **Express** — HTTP API
+- **Bun** — runtime for the engine, WebSocket, and worker services
+- **Redis** — message queue + pub/sub between services
+- **PostgreSQL** + **Prisma** — persistence layer
+- **Turborepo** — monorepo structure
+- **Docker** + **Nginx** — containerized deployment and reverse proxy
+- **GitHub Actions** — CI/CD
+
+## Architecture
+
+![Architecture](./architecture.png)
+
+## Project Structure
+
+```
+cex/
+├── apps/
+│   ├── client/         # Next.js trading UI
+│   ├── http/           # Express API — auth, enqueues orders
+│   ├── engine/         # In-memory order-matching engine
+│   ├── ws/             # WebSocket server — live updates via Redis pub/sub
+│   └── db-worker/      # Consumes Redis events, persists to Postgres
+├── packages/
+│   ├── db/             # Prisma schema + client
+│   ├── redis/          # Shared Redis pub/sub + queue client
+│   └── common/         # Shared types/constants
+├── ops/                # Deployment/infra configs
 ```
 
-## What's inside?
+## Getting Started Using Git Clone
 
-This Turborepo includes the following packages/apps:
+```bash
+# Clone the repo
+git clone https://github.com/DevDesignAmitesh/cex.git
+cd cex
 
-### Apps and Packages
+# Install dependencies
+bun install
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+# Set up environment variables
+cp .env.example .env
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+# Set up the database
+bun run db:generate
+bun run db:migrate
 
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
+# Run everything in dev mode (Turborepo)
+bun run dev
 ```
 
-Without global `turbo`, use your package manager:
+## Getting Started Using Docker
 
-```sh
-cd my-turborepo
-npx turbo build
-bun dlx turbo build
-bun exec turbo build
+```bash
+# Clone the repo
+git clone https://github.com/DevDesignAmitesh/cex.git
+cd cex
+
+docker compose -f ./ops/dev.docker-compose.yml up
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+## License
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo build --filter=docs
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo build --filter=docs
-bun exec turbo build --filter=docs
-bun exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-bun exec turbo dev
-bun exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-bun exec turbo dev --filter=web
-bun exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-bun exec turbo login
-bun exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-bun exec turbo link
-bun exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
-
+MIT
