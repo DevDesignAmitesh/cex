@@ -16,8 +16,8 @@ RUN bun install
 
 COPY . .
 
-RUN chmod +x /usr/src/app/ws-entry.sh
+RUN chmod +x /usr/src/app/ops/ws-entry.sh
 
 EXPOSE 8080
 
-ENTRYPOINT ["/usr/src/app/ws-entry.sh"]
+ENTRYPOINT ["/usr/src/app/ops/ws-entry.sh"]

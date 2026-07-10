@@ -1,7 +1,5 @@
-export const HTTP_URL= "http://localhost:4000";
-export const WS_URL = "ws://localhost:8080";
-// export const HTTP_URL= "https://cex-http.amitesh.work";
-// export const WS_URL = "wss://cex-ws.amitesh.work";
+export const HTTP_URL= process.env.NEXT_PUBLIC_NODE_ENV === "production" ? "https://cex-http.amitesh.work" : "http://localhost:4000";
+export const WS_URL= process.env.NEXT_PUBLIC_NODE_ENV === "production" ? "wss://cex-ws.amitesh.work" : "ws://localhost:8080";
 
 type NavItemsProps = {
   href: string;

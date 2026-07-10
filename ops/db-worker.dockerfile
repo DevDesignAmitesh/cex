@@ -16,6 +16,6 @@ RUN bun install
 
 COPY . .
 
-RUN chmod +x /usr/src/app/db-worker-entry.sh
+RUN chmod +x /usr/src/app/ops/db-worker-entry.sh
 
-ENTRYPOINT ["/usr/src/app/db-worker-entry.sh"]
+ENTRYPOINT ["/usr/src/app/ops/db-worker-entry.sh"]

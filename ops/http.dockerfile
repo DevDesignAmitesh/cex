@@ -16,8 +16,8 @@ RUN bun install
 
 COPY . .
 
-RUN chmod +x /usr/src/app/http-entry.sh
+RUN chmod +x /usr/src/app/ops/http-entry.sh
 
 EXPOSE 4000
 
-ENTRYPOINT ["/usr/src/app/http-entry.sh"]
+ENTRYPOINT ["/usr/src/app/ops/http-entry.sh"]

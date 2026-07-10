@@ -16,6 +16,6 @@ RUN bun install
 
 COPY . .
 
-RUN chmod +x /usr/src/app/engine-entry.sh
+RUN chmod +x /usr/src/app/ops/engine-entry.sh
 
-ENTRYPOINT ["/usr/src/app/engine-entry.sh"]
+ENTRYPOINT ["/usr/src/app/ops/engine-entry.sh"]
