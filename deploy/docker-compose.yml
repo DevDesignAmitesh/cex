@@ -1,0 +1,77 @@
+# Production compose for the cex backends (http, ws, engine, db-worker) + Redis. Uses the
+# images CI pushes to Docker Hub; nothing is built here. Lives on the VM at ~/cex
+# (or the VM_APP_DIR variable). The frontend is not part of this stack.
+#
+# No host ports: the shared Caddy stack (~/caddy) owns 80/443 and proxies
+#   https://cex-http.amitesh.work → cex-http:4000
+#   wss://cex-ws.amitesh.work     → cex-ws:8080
+# over the external "proxy" network. Start ~/caddy first: it creates that network.
+# Redis stays private to this stack (no host port). Postgres is managed (Neon): see .env.
+#
+#   docker compose up -d
+#   docker compose logs -f http ws engine db_worker
+#
+# Rollback: set CEX_IMAGE_TAG in .env to an older 7-char commit sha, then `docker compose up -d`.
+name: cex
+
+x-backend: &backend
+  environment:
+    DATABASE_URL: ${DATABASE_URL:?set in .env}
+    JWT_SECRET: ${JWT_SECRET:?set in .env}
+    REDIS_URL: redis://redis:6379
+  depends_on:
+    redis:
+      condition: service_healthy
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  http:
+    <<: *backend
+    image: amitesh252/cex-http:${CEX_IMAGE_TAG:-latest}
+    expose: ["4000"]
+    networks:
+      default:
+      proxy:
+        aliases: [cex-http]
+
+  ws:
+    <<: *backend
+    image: amitesh252/cex-ws:${CEX_IMAGE_TAG:-latest}
+    expose: ["8080"]
+    networks:
+      default:
+      proxy:
+        aliases: [cex-ws]
+
+  engine:
+    <<: *backend
+    image: amitesh252/cex-engine:${CEX_IMAGE_TAG:-latest}
+
+  db_worker:
+    <<: *backend
+    image: amitesh252/cex-db-worker:${CEX_IMAGE_TAG:-latest}
+
+networks:
+  proxy:
+    external: true
+    name: proxy
+
+volumes:
+  redis_data:
