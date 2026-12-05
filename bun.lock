@@ -51,6 +51,7 @@
       "name": "@repo/engine",
       "devDependencies": {
         "@repo/common": "workspace:*",
+        "@repo/db": "workspace:*",
         "@repo/redis": "workspace:*",
         "@types/bun": "latest",
       },

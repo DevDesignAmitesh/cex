@@ -111,8 +111,48 @@ class RedisManager {
     return toMessages(res);
   };
 
-  ack = async (stream: string, group: string, id: string) => {
+  /**
+   * Append to a stream WITHOUT trimming (the engine journal: entries may only
+   * be removed by trimJournal once they are safely in a snapshot and in Postgres).
+   */
+  appendNoTrim = async (stream: string, fields: Record<string, string>) => {
+    return await this.cmd.xAdd(stream, "*", fields);
+  };
+
+  /** Entries strictly after `afterId`, oldest first. */
+  rangeAfter = async (stream: string, afterId: string, count = 500): Promise<StreamMessage[]> => {
+    const res = await this.cmd.xRange(stream, `(${afterId}`, "+", { COUNT: count });
+    return res
+      .filter((m) => m?.message)
+      .map((m) => ({ id: m.id, data: m.message.data ?? "", fields: { ...m.message } as Record<string, string> }));
+  };
+
+  /** Remove entries older than minId. */
+  trimBefore = async (stream: string, minId: string) => {
+    await this.cmd.xTrim(stream, "MINID", minId);
+  };
+
+  get = async (key: string) => await this.cmd.get(key);
+
+  set = async (key: string, value: string) => {
+    await this.cmd.set(key, value);
+  };
+
+  ack = async (stream: string, group: string, id: string | string[]) => {
+    if (Array.isArray(id) && id.length === 0) return;
     await this.cmd.xAck(stream, group, id);
+  };
+
+  /**
+   * Append several entries in ONE round trip, atomically (MULTI/EXEC): either
+   * all of them are in the stream or none is. Ids come back in order.
+   */
+  appendManyNoTrim = async (stream: string, entries: Record<string, string>[]): Promise<string[]> => {
+    if (entries.length === 0) return [];
+    const tx = this.cmd.multi();
+    for (const fields of entries) tx.xAdd(stream, "*", fields);
+    const ids = (await tx.exec()) as unknown[];
+    return ids.map(String);
   };
 
   deleteKey = async (key: string) => {

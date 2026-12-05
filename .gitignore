@@ -39,3 +39,9 @@ yarn-error.log*
 
 # Claude notes / diagrams (local only)
 claude-data/
+
+# Engine state (snapshots / journal live in a volume, never in git or images)
+apps/engine/data/
+apps/engine/*.json
+!apps/engine/package.json
+!apps/engine/tsconfig.json

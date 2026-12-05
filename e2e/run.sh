@@ -21,6 +21,7 @@ export DATABASE_URL="postgresql://postgres:password@localhost:55432/cex_e2e"
 export REDIS_URL="redis://localhost:56379"
 export JWT_SECRET="e2e-secret"
 export NODE_ENV="development"
+export ENGINE_DATA_DIR="$ENGINE_CWD/data"   # Phase 3 engine snapshot dir (older engines ignore it)
 
 # Run the real bun binary (not an npm/shell shim) so $! is the process we
 # later kill, on Windows as well as Linux.

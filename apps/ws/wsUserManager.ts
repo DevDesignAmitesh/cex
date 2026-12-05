@@ -1,18 +1,10 @@
-import { type ClientOrderBook, type UserBasedOrderBook } from "@repo/common/common";
+import { toClientOrderBook, type UserBasedOrderBook } from "@repo/common/common";
 import { WebSocket } from "ws";
 
 /** "INR-AXIS", "INR/AXIS", "axis" -> "AXIS" (the only market for now). */
 export function roomFor(symbol: unknown): string | null {
   if (typeof symbol !== "string" || symbol.length === 0) return null;
   return symbol.split(/[-/]/).at(-1)!.toUpperCase();
-}
-
-export function toClientOrderBook(book: UserBasedOrderBook["AXIS"]): ClientOrderBook {
-  return {
-    lastTradedPrice: book.lastTradedPrice,
-    asks: Object.entries(book.asks).map(([price, level]) => ({ price: Number(price), qty: level.totalQuantity })),
-    bids: Object.entries(book.bids).map(([price, level]) => ({ price: Number(price), qty: level.totalQuantity })),
-  };
 }
 
 /**

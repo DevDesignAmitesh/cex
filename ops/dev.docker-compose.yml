@@ -61,6 +61,9 @@ services:
       DATABASE_URL: postgresql://postgres:password@postgres:5432/cex_v3
       JWT_SECRET: secret
       REDIS_URL: redis://redis:6379
+      ENGINE_DATA_DIR: /data
+    volumes:
+      - engine_data:/data
 
   db_worker:
     build:
@@ -73,3 +76,6 @@ services:
       DATABASE_URL: postgresql://postgres:password@postgres:5432/cex_v3
       JWT_SECRET: secret
       REDIS_URL: redis://redis:6379
+
+volumes:
+  engine_data:

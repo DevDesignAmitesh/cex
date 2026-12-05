@@ -42,6 +42,7 @@ exports[`golden engine behaviour limit buy rests in an empty book 1`] = `
       "market": "AXIS",
       "price": 100,
       "qty": 10,
+      "seq": "1-0",
       "side": "BUY",
       "status": "OPEN",
       "type": "LIMIT",
@@ -53,32 +54,6 @@ exports[`golden engine behaviour limit buy rests in an empty book 1`] = `
   "published": [
     {
       "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "a1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 10,
-              "side": "BUY",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "alice",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
         "AXIS": {
           "asks": {},
           "bids": {
@@ -87,6 +62,70 @@ exports[`golden engine behaviour limit buy rests in an empty book 1`] = `
           "ltp": 0,
         },
         "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 1000,
+                  "total": 10000,
+                },
+              },
+            },
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-1>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "a1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 10,
+                "seq": "1-0",
+                "side": "BUY",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
       },
       "stream": "common-stream",
     },
@@ -152,6 +191,7 @@ exports[`golden engine behaviour limit sell rests in an empty book 1`] = `
       "market": "AXIS",
       "price": 100,
       "qty": 10,
+      "seq": "1-0",
       "side": "SELL",
       "status": "OPEN",
       "type": "LIMIT",
@@ -163,32 +203,6 @@ exports[`golden engine behaviour limit sell rests in an empty book 1`] = `
   "published": [
     {
       "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 10,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
         "AXIS": {
           "asks": {
             "100": 10,
@@ -197,6 +211,70 @@ exports[`golden engine behaviour limit sell rests in an empty book 1`] = `
           "ltp": 0,
         },
         "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {
+              "bob": {
+                "AXIS": {
+                  "locked": 10,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
+            },
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-1>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 10,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
       },
       "stream": "common-stream",
     },
@@ -273,6 +351,7 @@ exports[`golden engine behaviour exact full fill: sell 10@100 then buy 10@100 1`
       "market": "AXIS",
       "price": 100,
       "qty": 10,
+      "seq": "1-0",
       "side": "SELL",
       "status": "FILLED",
       "type": "LIMIT",
@@ -286,6 +365,7 @@ exports[`golden engine behaviour exact full fill: sell 10@100 then buy 10@100 1`
       "market": "AXIS",
       "price": 100,
       "qty": 10,
+      "seq": "2-0",
       "side": "BUY",
       "status": "FILLED",
       "type": "LIMIT",
@@ -295,32 +375,6 @@ exports[`golden engine behaviour exact full fill: sell 10@100 then buy 10@100 1`
   ],
   "positions": [],
   "published": [
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 10,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
     {
       "data": {
         "AXIS": {
@@ -338,23 +392,61 @@ exports[`golden engine behaviour exact full fill: sell 10@100 then buy 10@100 1`
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 10,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 10,
-              "side": "SELL",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
+            "balances": {
+              "bob": {
+                "AXIS": {
+                  "locked": 10,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-3>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 10,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -362,8 +454,41 @@ exports[`golden engine behaviour exact full fill: sell 10@100 then buy 10@100 1`
     },
     {
       "data": {
+        "AXIS": {
+          "asks": {},
+          "bids": {},
+          "ltp": 100,
+        },
+        "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
         "data": {
           "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1010,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 9000,
+                },
+              },
+              "bob": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 990,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 11000,
+                },
+              },
+            },
             "fills": [
               {
                 "askedQty": 10,
@@ -380,35 +505,96 @@ exports[`golden engine behaviour exact full fill: sell 10@100 then buy 10@100 1`
                 "type": "TAKER",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 10,
-              "id": "a1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 10,
-              "side": "BUY",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "alice",
+            "lastTradedPrice": {
+              "AXIS": 100,
+              "TATA": 0,
             },
-            "positions": [],
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-4>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-5>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "INR",
+                "delta": -1000,
+                "id": "<uuid-6>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 10,
+                "id": "<uuid-7>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -10,
+                "id": "<uuid-8>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+              {
+                "asset": "INR",
+                "delta": 1000,
+                "id": "<uuid-9>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 10,
+                "id": "a1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 10,
+                "seq": "2-0",
+                "side": "BUY",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 10,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 10,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "2-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "AXIS": {
-          "asks": {},
-          "bids": {},
-          "ltp": 100,
-        },
-        "type": "order_book",
       },
       "stream": "common-stream",
     },
@@ -528,6 +714,7 @@ exports[`golden engine behaviour taker buys below maker size: sell 10, buy 4 1`]
       "market": "AXIS",
       "price": 100,
       "qty": 10,
+      "seq": "1-0",
       "side": "SELL",
       "status": "PARTIAL_FILLED",
       "type": "LIMIT",
@@ -541,6 +728,7 @@ exports[`golden engine behaviour taker buys below maker size: sell 10, buy 4 1`]
       "market": "AXIS",
       "price": 100,
       "qty": 4,
+      "seq": "2-0",
       "side": "BUY",
       "status": "FILLED",
       "type": "LIMIT",
@@ -550,32 +738,6 @@ exports[`golden engine behaviour taker buys below maker size: sell 10, buy 4 1`]
   ],
   "positions": [],
   "published": [
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 10,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
     {
       "data": {
         "AXIS": {
@@ -593,23 +755,61 @@ exports[`golden engine behaviour taker buys below maker size: sell 10, buy 4 1`]
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 4,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 10,
-              "side": "SELL",
-              "status": "PARTIAL_FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
+            "balances": {
+              "bob": {
+                "AXIS": {
+                  "locked": 10,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-3>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 10,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -617,8 +817,43 @@ exports[`golden engine behaviour taker buys below maker size: sell 10, buy 4 1`]
     },
     {
       "data": {
+        "AXIS": {
+          "asks": {
+            "100": 6,
+          },
+          "bids": {},
+          "ltp": 100,
+        },
+        "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
         "data": {
           "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1004,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 9600,
+                },
+              },
+              "bob": {
+                "AXIS": {
+                  "locked": 6,
+                  "total": 996,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10400,
+                },
+              },
+            },
             "fills": [
               {
                 "askedQty": 4,
@@ -635,37 +870,96 @@ exports[`golden engine behaviour taker buys below maker size: sell 10, buy 4 1`]
                 "type": "TAKER",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 4,
-              "id": "a1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 4,
-              "side": "BUY",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "alice",
+            "lastTradedPrice": {
+              "AXIS": 100,
+              "TATA": 0,
             },
-            "positions": [],
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-4>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-5>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "INR",
+                "delta": -400,
+                "id": "<uuid-6>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 4,
+                "id": "<uuid-7>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -4,
+                "id": "<uuid-8>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+              {
+                "asset": "INR",
+                "delta": 400,
+                "id": "<uuid-9>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 4,
+                "id": "a1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 4,
+                "seq": "2-0",
+                "side": "BUY",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 4,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 10,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "PARTIAL_FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "2-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "AXIS": {
-          "asks": {
-            "100": 6,
-          },
-          "bids": {},
-          "ltp": 100,
-        },
-        "type": "order_book",
       },
       "stream": "common-stream",
     },
@@ -785,6 +1079,7 @@ exports[`golden engine behaviour taker buys above maker size: sell 10, buy 15 (r
       "market": "AXIS",
       "price": 100,
       "qty": 10,
+      "seq": "1-0",
       "side": "SELL",
       "status": "FILLED",
       "type": "LIMIT",
@@ -798,6 +1093,7 @@ exports[`golden engine behaviour taker buys above maker size: sell 10, buy 15 (r
       "market": "AXIS",
       "price": 100,
       "qty": 15,
+      "seq": "2-0",
       "side": "BUY",
       "status": "PARTIAL_FILLED",
       "type": "LIMIT",
@@ -807,32 +1103,6 @@ exports[`golden engine behaviour taker buys above maker size: sell 10, buy 15 (r
   ],
   "positions": [],
   "published": [
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 10,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
     {
       "data": {
         "AXIS": {
@@ -850,23 +1120,61 @@ exports[`golden engine behaviour taker buys above maker size: sell 10, buy 15 (r
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 10,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 10,
-              "side": "SELL",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
+            "balances": {
+              "bob": {
+                "AXIS": {
+                  "locked": 10,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-3>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 10,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -874,8 +1182,43 @@ exports[`golden engine behaviour taker buys above maker size: sell 10, buy 15 (r
     },
     {
       "data": {
+        "AXIS": {
+          "asks": {},
+          "bids": {
+            "100": 5,
+          },
+          "ltp": 100,
+        },
+        "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
         "data": {
           "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1010,
+                },
+                "INR": {
+                  "locked": 500,
+                  "total": 9000,
+                },
+              },
+              "bob": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 990,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 11000,
+                },
+              },
+            },
             "fills": [
               {
                 "askedQty": 15,
@@ -892,37 +1235,96 @@ exports[`golden engine behaviour taker buys above maker size: sell 10, buy 15 (r
                 "type": "TAKER",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 10,
-              "id": "a1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 15,
-              "side": "BUY",
-              "status": "PARTIAL_FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "alice",
+            "lastTradedPrice": {
+              "AXIS": 100,
+              "TATA": 0,
             },
-            "positions": [],
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-4>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-5>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "INR",
+                "delta": -1000,
+                "id": "<uuid-6>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 10,
+                "id": "<uuid-7>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -10,
+                "id": "<uuid-8>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+              {
+                "asset": "INR",
+                "delta": 1000,
+                "id": "<uuid-9>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 10,
+                "id": "a1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 15,
+                "seq": "2-0",
+                "side": "BUY",
+                "status": "PARTIAL_FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 10,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 10,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "2-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "AXIS": {
-          "asks": {},
-          "bids": {
-            "100": 5,
-          },
-          "ltp": 100,
-        },
-        "type": "order_book",
       },
       "stream": "common-stream",
     },
@@ -1028,6 +1430,7 @@ exports[`golden engine behaviour buy limit above best ask executes at maker pric
       "market": "AXIS",
       "price": 90,
       "qty": 5,
+      "seq": "1-0",
       "side": "SELL",
       "status": "FILLED",
       "type": "LIMIT",
@@ -1041,6 +1444,7 @@ exports[`golden engine behaviour buy limit above best ask executes at maker pric
       "market": "AXIS",
       "price": 100,
       "qty": 5,
+      "seq": "2-0",
       "side": "BUY",
       "status": "FILLED",
       "type": "LIMIT",
@@ -1050,32 +1454,6 @@ exports[`golden engine behaviour buy limit above best ask executes at maker pric
   ],
   "positions": [],
   "published": [
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 90,
-              "qty": 5,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
     {
       "data": {
         "AXIS": {
@@ -1093,23 +1471,61 @@ exports[`golden engine behaviour buy limit above best ask executes at maker pric
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 5,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 90,
-              "qty": 5,
-              "side": "SELL",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
+            "balances": {
+              "bob": {
+                "AXIS": {
+                  "locked": 5,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-3>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 90,
+                "qty": 5,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -1117,8 +1533,41 @@ exports[`golden engine behaviour buy limit above best ask executes at maker pric
     },
     {
       "data": {
+        "AXIS": {
+          "asks": {},
+          "bids": {},
+          "ltp": 90,
+        },
+        "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
         "data": {
           "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1005,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 9550,
+                },
+              },
+              "bob": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 995,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10450,
+                },
+              },
+            },
             "fills": [
               {
                 "askedQty": 5,
@@ -1135,35 +1584,96 @@ exports[`golden engine behaviour buy limit above best ask executes at maker pric
                 "type": "TAKER",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 5,
-              "id": "a1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 5,
-              "side": "BUY",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "alice",
+            "lastTradedPrice": {
+              "AXIS": 90,
+              "TATA": 0,
             },
-            "positions": [],
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-4>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-5>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "INR",
+                "delta": -450,
+                "id": "<uuid-6>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 5,
+                "id": "<uuid-7>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -5,
+                "id": "<uuid-8>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+              {
+                "asset": "INR",
+                "delta": 450,
+                "id": "<uuid-9>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "a1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 5,
+                "seq": "2-0",
+                "side": "BUY",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 90,
+                "qty": 5,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "2-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "AXIS": {
-          "asks": {},
-          "bids": {},
-          "ltp": 90,
-        },
-        "type": "order_book",
       },
       "stream": "common-stream",
     },
@@ -1269,6 +1779,7 @@ exports[`golden engine behaviour sell limit below best bid executes at maker pri
       "market": "AXIS",
       "price": 110,
       "qty": 5,
+      "seq": "1-0",
       "side": "BUY",
       "status": "FILLED",
       "type": "LIMIT",
@@ -1282,6 +1793,7 @@ exports[`golden engine behaviour sell limit below best bid executes at maker pri
       "market": "AXIS",
       "price": 100,
       "qty": 5,
+      "seq": "2-0",
       "side": "SELL",
       "status": "FILLED",
       "type": "LIMIT",
@@ -1291,32 +1803,6 @@ exports[`golden engine behaviour sell limit below best bid executes at maker pri
   ],
   "positions": [],
   "published": [
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "a1",
-              "market": "AXIS",
-              "price": 110,
-              "qty": 5,
-              "side": "BUY",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "alice",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
     {
       "data": {
         "AXIS": {
@@ -1334,23 +1820,61 @@ exports[`golden engine behaviour sell limit below best bid executes at maker pri
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 5,
-              "id": "a1",
-              "market": "AXIS",
-              "price": 110,
-              "qty": 5,
-              "side": "BUY",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "alice",
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 550,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-3>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "a1",
+                "market": "AXIS",
+                "price": 110,
+                "qty": 5,
+                "seq": "1-0",
+                "side": "BUY",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -1358,8 +1882,41 @@ exports[`golden engine behaviour sell limit below best bid executes at maker pri
     },
     {
       "data": {
+        "AXIS": {
+          "asks": {},
+          "bids": {},
+          "ltp": 110,
+        },
+        "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
         "data": {
           "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1005,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 9450,
+                },
+              },
+              "bob": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 995,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10550,
+                },
+              },
+            },
             "fills": [
               {
                 "askedQty": 5,
@@ -1376,35 +1933,96 @@ exports[`golden engine behaviour sell limit below best bid executes at maker pri
                 "type": "TAKER",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 5,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 5,
-              "side": "SELL",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
+            "lastTradedPrice": {
+              "AXIS": 110,
+              "TATA": 0,
             },
-            "positions": [],
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-4>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-5>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+              {
+                "asset": "INR",
+                "delta": -550,
+                "id": "<uuid-6>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 5,
+                "id": "<uuid-7>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -5,
+                "id": "<uuid-8>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+              {
+                "asset": "INR",
+                "delta": 550,
+                "id": "<uuid-9>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 5,
+                "seq": "2-0",
+                "side": "SELL",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "a1",
+                "market": "AXIS",
+                "price": 110,
+                "qty": 5,
+                "seq": "1-0",
+                "side": "BUY",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+            ],
+            "seq": "2-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "AXIS": {
-          "asks": {},
-          "bids": {},
-          "ltp": 110,
-        },
-        "type": "order_book",
       },
       "stream": "common-stream",
     },
@@ -1544,6 +2162,7 @@ exports[`golden engine behaviour two makers at one level, two sequential takers 
       "market": "AXIS",
       "price": 100,
       "qty": 5,
+      "seq": "1-0",
       "side": "SELL",
       "status": "FILLED",
       "type": "LIMIT",
@@ -1557,6 +2176,7 @@ exports[`golden engine behaviour two makers at one level, two sequential takers 
       "market": "AXIS",
       "price": 100,
       "qty": 5,
+      "seq": "2-0",
       "side": "SELL",
       "status": "FILLED",
       "type": "LIMIT",
@@ -1570,6 +2190,7 @@ exports[`golden engine behaviour two makers at one level, two sequential takers 
       "market": "AXIS",
       "price": 100,
       "qty": 5,
+      "seq": "3-0",
       "side": "BUY",
       "status": "FILLED",
       "type": "LIMIT",
@@ -1583,6 +2204,7 @@ exports[`golden engine behaviour two makers at one level, two sequential takers 
       "market": "AXIS",
       "price": 100,
       "qty": 5,
+      "seq": "4-0",
       "side": "BUY",
       "status": "FILLED",
       "type": "LIMIT",
@@ -1592,32 +2214,6 @@ exports[`golden engine behaviour two makers at one level, two sequential takers 
   ],
   "positions": [],
   "published": [
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "m1-o",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 5,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "m1",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
     {
       "data": {
         "AXIS": {
@@ -1635,23 +2231,61 @@ exports[`golden engine behaviour two makers at one level, two sequential takers 
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "m2-o",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 5,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "m2",
+            "balances": {
+              "m1": {
+                "AXIS": {
+                  "locked": 5,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-3>",
+                "reason": "signup_grant",
+                "refId": "m1",
+                "userId": "m1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-4>",
+                "reason": "signup_grant",
+                "refId": "m1",
+                "userId": "m1",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "m1-o",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 5,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "m1",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -1674,64 +2308,61 @@ exports[`golden engine behaviour two makers at one level, two sequential takers 
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 5,
-              "id": "m1-o",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 5,
-              "side": "SELL",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "m1",
+            "balances": {
+              "m2": {
+                "AXIS": {
+                  "locked": 5,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
               {
-                "askedQty": 5,
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-5>",
+                "reason": "signup_grant",
+                "refId": "m2",
+                "userId": "m2",
+              },
+              {
                 "asset": "AXIS",
-                "createdAt": "<ts>",
-                "filledQty": 5,
-                "id": "<uuid-1>",
-                "makerId": "m1",
-                "makerOrderId": "m1-o",
-                "price": 100,
-                "side": "BUY",
-                "takerId": "t1",
-                "takerOrderId": "t1-o",
-                "type": "TAKER",
+                "delta": 1000,
+                "id": "<uuid-6>",
+                "reason": "signup_grant",
+                "refId": "m2",
+                "userId": "m2",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 5,
-              "id": "t1-o",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 5,
-              "side": "BUY",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "t1",
-            },
-            "positions": [],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "m2-o",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 5,
+                "seq": "2-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "m2",
+              },
+            ],
+            "seq": "2-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -1754,23 +2385,132 @@ exports[`golden engine behaviour two makers at one level, two sequential takers 
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 5,
-              "id": "m2-o",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 5,
-              "side": "SELL",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "m2",
+            "balances": {
+              "m1": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 995,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10500,
+                },
+              },
+              "t1": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1005,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 9500,
+                },
+              },
             },
-            "positions": [],
+            "fills": [
+              {
+                "askedQty": 5,
+                "asset": "AXIS",
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "<uuid-1>",
+                "makerId": "m1",
+                "makerOrderId": "m1-o",
+                "price": 100,
+                "side": "BUY",
+                "takerId": "t1",
+                "takerOrderId": "t1-o",
+                "type": "TAKER",
+              },
+            ],
+            "lastTradedPrice": {
+              "AXIS": 100,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-7>",
+                "reason": "signup_grant",
+                "refId": "t1",
+                "userId": "t1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-8>",
+                "reason": "signup_grant",
+                "refId": "t1",
+                "userId": "t1",
+              },
+              {
+                "asset": "INR",
+                "delta": -500,
+                "id": "<uuid-9>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "t1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 5,
+                "id": "<uuid-10>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "t1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -5,
+                "id": "<uuid-11>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "m1",
+              },
+              {
+                "asset": "INR",
+                "delta": 500,
+                "id": "<uuid-12>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "m1",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "t1-o",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 5,
+                "seq": "3-0",
+                "side": "BUY",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "t1",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "m1-o",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 5,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "m1",
+              },
+            ],
+            "seq": "3-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -1778,8 +2518,41 @@ exports[`golden engine behaviour two makers at one level, two sequential takers 
     },
     {
       "data": {
+        "AXIS": {
+          "asks": {},
+          "bids": {},
+          "ltp": 100,
+        },
+        "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
         "data": {
           "data": {
+            "balances": {
+              "m2": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 995,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10500,
+                },
+              },
+              "t2": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1005,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 9500,
+                },
+              },
+            },
             "fills": [
               {
                 "askedQty": 5,
@@ -1796,35 +2569,96 @@ exports[`golden engine behaviour two makers at one level, two sequential takers 
                 "type": "TAKER",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 5,
-              "id": "t2-o",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 5,
-              "side": "BUY",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "t2",
+            "lastTradedPrice": {
+              "AXIS": 100,
+              "TATA": 0,
             },
-            "positions": [],
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-13>",
+                "reason": "signup_grant",
+                "refId": "t2",
+                "userId": "t2",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-14>",
+                "reason": "signup_grant",
+                "refId": "t2",
+                "userId": "t2",
+              },
+              {
+                "asset": "INR",
+                "delta": -500,
+                "id": "<uuid-15>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "t2",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 5,
+                "id": "<uuid-16>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "t2",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -5,
+                "id": "<uuid-17>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "m2",
+              },
+              {
+                "asset": "INR",
+                "delta": 500,
+                "id": "<uuid-18>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "m2",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "t2-o",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 5,
+                "seq": "4-0",
+                "side": "BUY",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "t2",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "m2-o",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 5,
+                "seq": "2-0",
+                "side": "SELL",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "m2",
+              },
+            ],
+            "seq": "4-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "AXIS": {
-          "asks": {},
-          "bids": {},
-          "ltp": 100,
-        },
-        "type": "order_book",
       },
       "stream": "common-stream",
     },
@@ -1997,6 +2831,7 @@ exports[`golden engine behaviour one taker sweeps two makers at one level 1`] = 
       "market": "AXIS",
       "price": 100,
       "qty": 5,
+      "seq": "1-0",
       "side": "SELL",
       "status": "FILLED",
       "type": "LIMIT",
@@ -2010,6 +2845,7 @@ exports[`golden engine behaviour one taker sweeps two makers at one level 1`] = 
       "market": "AXIS",
       "price": 100,
       "qty": 5,
+      "seq": "2-0",
       "side": "SELL",
       "status": "FILLED",
       "type": "LIMIT",
@@ -2023,6 +2859,7 @@ exports[`golden engine behaviour one taker sweeps two makers at one level 1`] = 
       "market": "AXIS",
       "price": 100,
       "qty": 10,
+      "seq": "3-0",
       "side": "BUY",
       "status": "FILLED",
       "type": "LIMIT",
@@ -2032,32 +2869,6 @@ exports[`golden engine behaviour one taker sweeps two makers at one level 1`] = 
   ],
   "positions": [],
   "published": [
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "m1-o",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 5,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "m1",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
     {
       "data": {
         "AXIS": {
@@ -2075,23 +2886,61 @@ exports[`golden engine behaviour one taker sweeps two makers at one level 1`] = 
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "m2-o",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 5,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "m2",
+            "balances": {
+              "m1": {
+                "AXIS": {
+                  "locked": 5,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-3>",
+                "reason": "signup_grant",
+                "refId": "m1",
+                "userId": "m1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-4>",
+                "reason": "signup_grant",
+                "refId": "m1",
+                "userId": "m1",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "m1-o",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 5,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "m1",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -2114,23 +2963,61 @@ exports[`golden engine behaviour one taker sweeps two makers at one level 1`] = 
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 5,
-              "id": "m1-o",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 5,
-              "side": "SELL",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "m1",
+            "balances": {
+              "m2": {
+                "AXIS": {
+                  "locked": 5,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-5>",
+                "reason": "signup_grant",
+                "refId": "m2",
+                "userId": "m2",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-6>",
+                "reason": "signup_grant",
+                "refId": "m2",
+                "userId": "m2",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "m2-o",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 5,
+                "seq": "2-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "m2",
+              },
+            ],
+            "seq": "2-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -2138,27 +3025,12 @@ exports[`golden engine behaviour one taker sweeps two makers at one level 1`] = 
     },
     {
       "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 5,
-              "id": "m2-o",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 5,
-              "side": "SELL",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "m2",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
+        "AXIS": {
+          "asks": {},
+          "bids": {},
+          "ltp": 100,
         },
-        "type": "engine-to-common",
+        "type": "order_book",
       },
       "stream": "common-stream",
     },
@@ -2166,6 +3038,38 @@ exports[`golden engine behaviour one taker sweeps two makers at one level 1`] = 
       "data": {
         "data": {
           "data": {
+            "balances": {
+              "m1": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 995,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10500,
+                },
+              },
+              "m2": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 995,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10500,
+                },
+              },
+              "t1": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1010,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 9000,
+                },
+              },
+            },
             "fills": [
               {
                 "askedQty": 10,
@@ -2196,35 +3100,142 @@ exports[`golden engine behaviour one taker sweeps two makers at one level 1`] = 
                 "type": "TAKER",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 10,
-              "id": "t1-o",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 10,
-              "side": "BUY",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "t1",
+            "lastTradedPrice": {
+              "AXIS": 100,
+              "TATA": 0,
             },
-            "positions": [],
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-7>",
+                "reason": "signup_grant",
+                "refId": "t1",
+                "userId": "t1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-8>",
+                "reason": "signup_grant",
+                "refId": "t1",
+                "userId": "t1",
+              },
+              {
+                "asset": "INR",
+                "delta": -500,
+                "id": "<uuid-9>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "t1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 5,
+                "id": "<uuid-10>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "t1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -5,
+                "id": "<uuid-11>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "m1",
+              },
+              {
+                "asset": "INR",
+                "delta": 500,
+                "id": "<uuid-12>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "m1",
+              },
+              {
+                "asset": "INR",
+                "delta": -500,
+                "id": "<uuid-13>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "t1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 5,
+                "id": "<uuid-14>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "t1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -5,
+                "id": "<uuid-15>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "m2",
+              },
+              {
+                "asset": "INR",
+                "delta": 500,
+                "id": "<uuid-16>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "m2",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 10,
+                "id": "t1-o",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 10,
+                "seq": "3-0",
+                "side": "BUY",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "t1",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "m1-o",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 5,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "m1",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "m2-o",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 5,
+                "seq": "2-0",
+                "side": "SELL",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "m2",
+              },
+            ],
+            "seq": "3-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "AXIS": {
-          "asks": {},
-          "bids": {},
-          "ltp": 100,
-        },
-        "type": "order_book",
       },
       "stream": "common-stream",
     },
@@ -2382,6 +3393,7 @@ exports[`golden engine behaviour taker walks two price levels 1`] = `
       "market": "AXIS",
       "price": 100,
       "qty": 5,
+      "seq": "1-0",
       "side": "SELL",
       "status": "FILLED",
       "type": "LIMIT",
@@ -2395,6 +3407,7 @@ exports[`golden engine behaviour taker walks two price levels 1`] = `
       "market": "AXIS",
       "price": 101,
       "qty": 5,
+      "seq": "2-0",
       "side": "SELL",
       "status": "FILLED",
       "type": "LIMIT",
@@ -2408,6 +3421,7 @@ exports[`golden engine behaviour taker walks two price levels 1`] = `
       "market": "AXIS",
       "price": 101,
       "qty": 10,
+      "seq": "3-0",
       "side": "BUY",
       "status": "FILLED",
       "type": "LIMIT",
@@ -2417,32 +3431,6 @@ exports[`golden engine behaviour taker walks two price levels 1`] = `
   ],
   "positions": [],
   "published": [
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "m1-o",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 5,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "m1",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
     {
       "data": {
         "AXIS": {
@@ -2460,23 +3448,61 @@ exports[`golden engine behaviour taker walks two price levels 1`] = `
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "m2-o",
-              "market": "AXIS",
-              "price": 101,
-              "qty": 5,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "m2",
+            "balances": {
+              "m1": {
+                "AXIS": {
+                  "locked": 5,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-3>",
+                "reason": "signup_grant",
+                "refId": "m1",
+                "userId": "m1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-4>",
+                "reason": "signup_grant",
+                "refId": "m1",
+                "userId": "m1",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "m1-o",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 5,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "m1",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -2500,23 +3526,61 @@ exports[`golden engine behaviour taker walks two price levels 1`] = `
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 5,
-              "id": "m1-o",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 5,
-              "side": "SELL",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "m1",
+            "balances": {
+              "m2": {
+                "AXIS": {
+                  "locked": 5,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-5>",
+                "reason": "signup_grant",
+                "refId": "m2",
+                "userId": "m2",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-6>",
+                "reason": "signup_grant",
+                "refId": "m2",
+                "userId": "m2",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "m2-o",
+                "market": "AXIS",
+                "price": 101,
+                "qty": 5,
+                "seq": "2-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "m2",
+              },
+            ],
+            "seq": "2-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -2524,27 +3588,12 @@ exports[`golden engine behaviour taker walks two price levels 1`] = `
     },
     {
       "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 5,
-              "id": "m2-o",
-              "market": "AXIS",
-              "price": 101,
-              "qty": 5,
-              "side": "SELL",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "m2",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
+        "AXIS": {
+          "asks": {},
+          "bids": {},
+          "ltp": 101,
         },
-        "type": "engine-to-common",
+        "type": "order_book",
       },
       "stream": "common-stream",
     },
@@ -2552,6 +3601,38 @@ exports[`golden engine behaviour taker walks two price levels 1`] = `
       "data": {
         "data": {
           "data": {
+            "balances": {
+              "m1": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 995,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10500,
+                },
+              },
+              "m2": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 995,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10505,
+                },
+              },
+              "t1": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1010,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 8995,
+                },
+              },
+            },
             "fills": [
               {
                 "askedQty": 10,
@@ -2582,35 +3663,142 @@ exports[`golden engine behaviour taker walks two price levels 1`] = `
                 "type": "TAKER",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 10,
-              "id": "t1-o",
-              "market": "AXIS",
-              "price": 101,
-              "qty": 10,
-              "side": "BUY",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "t1",
+            "lastTradedPrice": {
+              "AXIS": 101,
+              "TATA": 0,
             },
-            "positions": [],
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-7>",
+                "reason": "signup_grant",
+                "refId": "t1",
+                "userId": "t1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-8>",
+                "reason": "signup_grant",
+                "refId": "t1",
+                "userId": "t1",
+              },
+              {
+                "asset": "INR",
+                "delta": -500,
+                "id": "<uuid-9>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "t1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 5,
+                "id": "<uuid-10>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "t1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -5,
+                "id": "<uuid-11>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "m1",
+              },
+              {
+                "asset": "INR",
+                "delta": 500,
+                "id": "<uuid-12>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "m1",
+              },
+              {
+                "asset": "INR",
+                "delta": -505,
+                "id": "<uuid-13>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "t1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 5,
+                "id": "<uuid-14>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "t1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -5,
+                "id": "<uuid-15>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "m2",
+              },
+              {
+                "asset": "INR",
+                "delta": 505,
+                "id": "<uuid-16>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "m2",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 10,
+                "id": "t1-o",
+                "market": "AXIS",
+                "price": 101,
+                "qty": 10,
+                "seq": "3-0",
+                "side": "BUY",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "t1",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "m1-o",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 5,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "m1",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "m2-o",
+                "market": "AXIS",
+                "price": 101,
+                "qty": 5,
+                "seq": "2-0",
+                "side": "SELL",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "m2",
+              },
+            ],
+            "seq": "3-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "AXIS": {
-          "asks": {},
-          "bids": {},
-          "ltp": 101,
-        },
-        "type": "order_book",
       },
       "stream": "common-stream",
     },
@@ -2711,7 +3899,7 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
       },
       "INR": {
         "locked": 0,
-        "total": 10010.2,
+        "total": 11020,
       },
     },
     "t1": {
@@ -2721,7 +3909,7 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
       },
       "INR": {
         "locked": 0,
-        "total": 9989.8,
+        "total": 8980,
       },
     },
   },
@@ -2734,7 +3922,7 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
       "id": "<uuid-1>",
       "makerId": "m2",
       "makerOrderId": "m2-o",
-      "price": 10.2,
+      "price": 1020,
       "side": "BUY",
       "takerId": "t1",
       "takerOrderId": "t1-o",
@@ -2743,7 +3931,7 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
   ],
   "orderbook": {
     "asks": {
-      "10.5": {
+      "1050": {
         "createdAt": "<ts>",
         "totalQuantity": 1,
         "users": [
@@ -2751,14 +3939,14 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
             "createdAt": "<ts>",
             "id": "m1",
             "orderId": "m1-o",
-            "price": 10.5,
+            "price": 1050,
             "qty": 1,
           },
         ],
       },
     },
     "bids": {},
-    "lastTradedPrice": 10.2,
+    "lastTradedPrice": 1020,
   },
   "orders": [
     {
@@ -2766,8 +3954,9 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
       "filledQty": 0,
       "id": "m1-o",
       "market": "AXIS",
-      "price": 10.5,
+      "price": 1050,
       "qty": 1,
+      "seq": "1-0",
       "side": "SELL",
       "status": "OPEN",
       "type": "LIMIT",
@@ -2779,8 +3968,9 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
       "filledQty": 1,
       "id": "m2-o",
       "market": "AXIS",
-      "price": 10.2,
+      "price": 1020,
       "qty": 1,
+      "seq": "2-0",
       "side": "SELL",
       "status": "FILLED",
       "type": "LIMIT",
@@ -2792,8 +3982,9 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
       "filledQty": 1,
       "id": "t1-o",
       "market": "AXIS",
-      "price": 11,
+      "price": 1100,
       "qty": 1,
+      "seq": "3-0",
       "side": "BUY",
       "status": "FILLED",
       "type": "LIMIT",
@@ -2805,35 +3996,9 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
   "published": [
     {
       "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "m1-o",
-              "market": "AXIS",
-              "price": 10.5,
-              "qty": 1,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "m1",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
         "AXIS": {
           "asks": {
-            "10.5": 1,
+            "1050": 1,
           },
           "bids": {},
           "ltp": 0,
@@ -2846,23 +4011,61 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "m2-o",
-              "market": "AXIS",
-              "price": 10.2,
-              "qty": 1,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "m2",
+            "balances": {
+              "m1": {
+                "AXIS": {
+                  "locked": 1,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "m1",
+                "userId": "m1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-3>",
+                "reason": "signup_grant",
+                "refId": "m1",
+                "userId": "m1",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "m1-o",
+                "market": "AXIS",
+                "price": 1050,
+                "qty": 1,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "m1",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -2872,8 +4075,8 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
       "data": {
         "AXIS": {
           "asks": {
-            "10.2": 1,
-            "10.5": 1,
+            "1020": 1,
+            "1050": 1,
           },
           "bids": {},
           "ltp": 0,
@@ -2886,23 +4089,61 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 1,
-              "id": "m2-o",
-              "market": "AXIS",
-              "price": 10.2,
-              "qty": 1,
-              "side": "SELL",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "m2",
+            "balances": {
+              "m2": {
+                "AXIS": {
+                  "locked": 1,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-4>",
+                "reason": "signup_grant",
+                "refId": "m2",
+                "userId": "m2",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-5>",
+                "reason": "signup_grant",
+                "refId": "m2",
+                "userId": "m2",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "m2-o",
+                "market": "AXIS",
+                "price": 1020,
+                "qty": 1,
+                "seq": "2-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "m2",
+              },
+            ],
+            "seq": "2-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -2910,8 +4151,43 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
     },
     {
       "data": {
+        "AXIS": {
+          "asks": {
+            "1050": 1,
+          },
+          "bids": {},
+          "ltp": 1020,
+        },
+        "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
         "data": {
           "data": {
+            "balances": {
+              "m2": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 999,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 11020,
+                },
+              },
+              "t1": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1001,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 8980,
+                },
+              },
+            },
             "fills": [
               {
                 "askedQty": 1,
@@ -2921,44 +4197,103 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
                 "id": "<uuid-1>",
                 "makerId": "m2",
                 "makerOrderId": "m2-o",
-                "price": 10.2,
+                "price": 1020,
                 "side": "BUY",
                 "takerId": "t1",
                 "takerOrderId": "t1-o",
                 "type": "TAKER",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 1,
-              "id": "t1-o",
-              "market": "AXIS",
-              "price": 11,
-              "qty": 1,
-              "side": "BUY",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "t1",
+            "lastTradedPrice": {
+              "AXIS": 1020,
+              "TATA": 0,
             },
-            "positions": [],
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-6>",
+                "reason": "signup_grant",
+                "refId": "t1",
+                "userId": "t1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-7>",
+                "reason": "signup_grant",
+                "refId": "t1",
+                "userId": "t1",
+              },
+              {
+                "asset": "INR",
+                "delta": -1020,
+                "id": "<uuid-8>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "t1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1,
+                "id": "<uuid-9>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "t1",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -1,
+                "id": "<uuid-10>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "m2",
+              },
+              {
+                "asset": "INR",
+                "delta": 1020,
+                "id": "<uuid-11>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "m2",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 1,
+                "id": "t1-o",
+                "market": "AXIS",
+                "price": 1100,
+                "qty": 1,
+                "seq": "3-0",
+                "side": "BUY",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "t1",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 1,
+                "id": "m2-o",
+                "market": "AXIS",
+                "price": 1020,
+                "qty": 1,
+                "seq": "2-0",
+                "side": "SELL",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "m2",
+              },
+            ],
+            "seq": "3-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "AXIS": {
-          "asks": {
-            "10.5": 1,
-          },
-          "bids": {},
-          "ltp": 10.2,
-        },
-        "type": "order_book",
       },
       "stream": "common-stream",
     },
@@ -2996,7 +4331,7 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
       "clientId": "client-3",
       "data": {
         "data": {
-          "averagePrice": 10.2,
+          "averagePrice": 1020,
           "filledQty": 1,
           "fills": [
             {
@@ -3007,7 +4342,7 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
               "id": "<uuid-1>",
               "makerId": "m2",
               "makerOrderId": "m2-o",
-              "price": 10.2,
+              "price": 1020,
               "side": "BUY",
               "takerId": "t1",
               "takerOrderId": "t1-o",
@@ -3020,6 +4355,76 @@ exports[`golden engine behaviour fractional price levels: best ask selection 1`]
         "message": "Order swapped successfully",
       },
       "ok": true,
+    },
+  ],
+}
+`;
+
+exports[`golden engine behaviour non-integer price or qty is rejected by the engine 1`] = `
+{
+  "balances": {},
+  "fills": [],
+  "orderbook": {
+    "asks": {},
+    "bids": {},
+    "lastTradedPrice": 0,
+  },
+  "orders": [],
+  "positions": [],
+  "published": [
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {},
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [],
+            "orders": [],
+            "seq": "1-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {},
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [],
+            "orders": [],
+            "seq": "2-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
+      },
+      "stream": "common-stream",
+    },
+  ],
+  "responses": [
+    {
+      "clientId": "client-1",
+      "error": "Price and quantity must be non-negative whole numbers (price in paise)",
+      "ok": false,
+    },
+    {
+      "clientId": "client-2",
+      "error": "Price and quantity must be non-negative whole numbers (price in paise)",
+      "ok": false,
     },
   ],
 }
@@ -3092,6 +4497,7 @@ exports[`golden engine behaviour resting order lock survives an unrelated match 
       "market": "AXIS",
       "price": 50,
       "qty": 10,
+      "seq": "1-0",
       "side": "BUY",
       "status": "OPEN",
       "type": "LIMIT",
@@ -3105,6 +4511,7 @@ exports[`golden engine behaviour resting order lock survives an unrelated match 
       "market": "AXIS",
       "price": 100,
       "qty": 1,
+      "seq": "2-0",
       "side": "SELL",
       "status": "FILLED",
       "type": "LIMIT",
@@ -3118,6 +4525,7 @@ exports[`golden engine behaviour resting order lock survives an unrelated match 
       "market": "AXIS",
       "price": 100,
       "qty": 1,
+      "seq": "3-0",
       "side": "BUY",
       "status": "FILLED",
       "type": "LIMIT",
@@ -3127,32 +4535,6 @@ exports[`golden engine behaviour resting order lock survives an unrelated match 
   ],
   "positions": [],
   "published": [
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "a-rest",
-              "market": "AXIS",
-              "price": 50,
-              "qty": 10,
-              "side": "BUY",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "alice",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
     {
       "data": {
         "AXIS": {
@@ -3170,23 +4552,61 @@ exports[`golden engine behaviour resting order lock survives an unrelated match 
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 1,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 500,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-3>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "a-rest",
+                "market": "AXIS",
+                "price": 50,
+                "qty": 10,
+                "seq": "1-0",
+                "side": "BUY",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -3211,23 +4631,61 @@ exports[`golden engine behaviour resting order lock survives an unrelated match 
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 1,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 1,
-              "side": "SELL",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
+            "balances": {
+              "bob": {
+                "AXIS": {
+                  "locked": 1,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-4>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-5>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 1,
+                "seq": "2-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "2-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -3235,8 +4693,43 @@ exports[`golden engine behaviour resting order lock survives an unrelated match 
     },
     {
       "data": {
+        "AXIS": {
+          "asks": {},
+          "bids": {
+            "50": 10,
+          },
+          "ltp": 100,
+        },
+        "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
         "data": {
           "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1001,
+                },
+                "INR": {
+                  "locked": 500,
+                  "total": 9900,
+                },
+              },
+              "bob": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 999,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10100,
+                },
+              },
+            },
             "fills": [
               {
                 "askedQty": 1,
@@ -3253,37 +4746,80 @@ exports[`golden engine behaviour resting order lock survives an unrelated match 
                 "type": "TAKER",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 1,
-              "id": "a-take",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 1,
-              "side": "BUY",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "alice",
+            "lastTradedPrice": {
+              "AXIS": 100,
+              "TATA": 0,
             },
-            "positions": [],
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": -100,
+                "id": "<uuid-6>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1,
+                "id": "<uuid-7>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -1,
+                "id": "<uuid-8>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+              {
+                "asset": "INR",
+                "delta": 100,
+                "id": "<uuid-9>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 1,
+                "id": "a-take",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 1,
+                "seq": "3-0",
+                "side": "BUY",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 1,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 1,
+                "seq": "2-0",
+                "side": "SELL",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "3-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "AXIS": {
-          "asks": {},
-          "bids": {
-            "50": 10,
-          },
-          "ltp": 100,
-        },
-        "type": "order_book",
       },
       "stream": "common-stream",
     },
@@ -3378,6 +4914,7 @@ exports[`golden engine behaviour cancel a resting order 1`] = `
       "market": "AXIS",
       "price": 100,
       "qty": 10,
+      "seq": "1-0",
       "side": "BUY",
       "status": "CANCELLED",
       "type": "LIMIT",
@@ -3387,32 +4924,6 @@ exports[`golden engine behaviour cancel a resting order 1`] = `
   ],
   "positions": [],
   "published": [
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "a1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 10,
-              "side": "BUY",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "alice",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
     {
       "data": {
         "AXIS": {
@@ -3430,10 +4941,61 @@ exports[`golden engine behaviour cancel a resting order 1`] = `
       "data": {
         "data": {
           "data": {
-            "orderId": "a1",
-            "userId": "alice",
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 1000,
+                  "total": 10000,
+                },
+              },
+            },
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-1>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "a1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 10,
+                "seq": "1-0",
+                "side": "BUY",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
           },
-          "type": "cancel_order",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -3447,6 +5009,53 @@ exports[`golden engine behaviour cancel a resting order 1`] = `
           "ltp": 0,
         },
         "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
+            },
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "a1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 10,
+                "seq": "1-0",
+                "side": "BUY",
+                "status": "CANCELLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+            ],
+            "seq": "2-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
       },
       "stream": "common-stream",
     },
@@ -3489,7 +5098,29 @@ exports[`golden engine behaviour cancel an unknown order 1`] = `
   },
   "orders": [],
   "positions": [],
-  "published": [],
+  "published": [
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {},
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [],
+            "orders": [],
+            "seq": "1-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
+      },
+      "stream": "common-stream",
+    },
+  ],
   "responses": [
     {
       "clientId": "client-1",
@@ -3542,6 +5173,7 @@ exports[`golden engine behaviour cancel someone else's order 1`] = `
       "market": "AXIS",
       "price": 100,
       "qty": 10,
+      "seq": "1-0",
       "side": "BUY",
       "status": "OPEN",
       "type": "LIMIT",
@@ -3553,32 +5185,6 @@ exports[`golden engine behaviour cancel someone else's order 1`] = `
   "published": [
     {
       "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "a1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 10,
-              "side": "BUY",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "alice",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
         "AXIS": {
           "asks": {},
           "bids": {
@@ -3587,6 +5193,91 @@ exports[`golden engine behaviour cancel someone else's order 1`] = `
           "ltp": 0,
         },
         "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 1000,
+                  "total": 10000,
+                },
+              },
+            },
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-1>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "a1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 10,
+                "seq": "1-0",
+                "side": "BUY",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {},
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [],
+            "orders": [],
+            "seq": "2-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
       },
       "stream": "common-stream",
     },
@@ -3626,7 +5317,50 @@ exports[`golden engine behaviour rejects zero price / zero qty limit 1`] = `
   },
   "orders": [],
   "positions": [],
-  "published": [],
+  "published": [
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {},
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [],
+            "orders": [],
+            "seq": "1-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {},
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [],
+            "orders": [],
+            "seq": "2-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
+      },
+      "stream": "common-stream",
+    },
+  ],
   "responses": [
     {
       "clientId": "client-1",
@@ -3653,11 +5387,33 @@ exports[`golden engine behaviour negative qty limit sell 1`] = `
   },
   "orders": [],
   "positions": [],
-  "published": [],
+  "published": [
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {},
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [],
+            "orders": [],
+            "seq": "1-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
+      },
+      "stream": "common-stream",
+    },
+  ],
   "responses": [
     {
       "clientId": "client-1",
-      "error": "Price and quantity must be non-negative numbers",
+      "error": "Price and quantity must be non-negative whole numbers (price in paise)",
       "ok": false,
     },
   ],
@@ -3686,7 +5442,57 @@ exports[`golden engine behaviour insufficient INR for limit buy 1`] = `
   },
   "orders": [],
   "positions": [],
-  "published": [],
+  "published": [
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
+            },
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-1>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+            ],
+            "orders": [],
+            "seq": "1-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
+      },
+      "stream": "common-stream",
+    },
+  ],
   "responses": [
     {
       "clientId": "client-1",
@@ -3719,7 +5525,57 @@ exports[`golden engine behaviour insufficient AXIS for limit sell 1`] = `
   },
   "orders": [],
   "positions": [],
-  "published": [],
+  "published": [
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
+            },
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-1>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+            ],
+            "orders": [],
+            "seq": "1-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
+      },
+      "stream": "common-stream",
+    },
+  ],
   "responses": [
     {
       "clientId": "client-1",
@@ -3752,7 +5608,57 @@ exports[`golden engine behaviour market buy by qty into empty book 1`] = `
   },
   "orders": [],
   "positions": [],
-  "published": [],
+  "published": [
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
+            },
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-1>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+            ],
+            "orders": [],
+            "seq": "1-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
+      },
+      "stream": "common-stream",
+    },
+  ],
   "responses": [
     {
       "clientId": "client-1",
@@ -3854,6 +5760,7 @@ exports[`golden engine behaviour market buy by qty with liquidity 1`] = `
       "market": "AXIS",
       "price": 10,
       "qty": 1,
+      "seq": "1-0",
       "side": "SELL",
       "status": "FILLED",
       "type": "LIMIT",
@@ -3867,6 +5774,7 @@ exports[`golden engine behaviour market buy by qty with liquidity 1`] = `
       "market": "AXIS",
       "price": 10,
       "qty": 1,
+      "seq": "2-0",
       "side": "BUY",
       "status": "FILLED",
       "type": "LIMIT",
@@ -3880,6 +5788,7 @@ exports[`golden engine behaviour market buy by qty with liquidity 1`] = `
       "market": "AXIS",
       "price": 10,
       "qty": 10,
+      "seq": "3-0",
       "side": "SELL",
       "status": "PARTIAL_FILLED",
       "type": "LIMIT",
@@ -3893,6 +5802,7 @@ exports[`golden engine behaviour market buy by qty with liquidity 1`] = `
       "market": "AXIS",
       "price": 10,
       "qty": 5,
+      "seq": "4-0",
       "side": "BUY",
       "status": "FILLED",
       "type": "MARKET",
@@ -3902,32 +5812,6 @@ exports[`golden engine behaviour market buy by qty with liquidity 1`] = `
   ],
   "positions": [],
   "published": [
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "b0",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 1,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
     {
       "data": {
         "AXIS": {
@@ -3945,64 +5829,61 @@ exports[`golden engine behaviour market buy by qty with liquidity 1`] = `
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 1,
-              "id": "b0",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 1,
-              "side": "SELL",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
+            "balances": {
+              "bob": {
+                "AXIS": {
+                  "locked": 1,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
               {
-                "askedQty": 1,
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-3>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+              {
                 "asset": "AXIS",
-                "createdAt": "<ts>",
-                "filledQty": 1,
-                "id": "<uuid-1>",
-                "makerId": "bob",
-                "makerOrderId": "b0",
-                "price": 10,
-                "side": "BUY",
-                "takerId": "carol",
-                "takerOrderId": "c0",
-                "type": "TAKER",
+                "delta": 1000,
+                "id": "<uuid-4>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 1,
-              "id": "c0",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 1,
-              "side": "BUY",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "carol",
-            },
-            "positions": [],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "b0",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 1,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -4023,23 +5904,132 @@ exports[`golden engine behaviour market buy by qty with liquidity 1`] = `
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 10,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
+            "balances": {
+              "bob": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 999,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10010,
+                },
+              },
+              "carol": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1001,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 9990,
+                },
+              },
             },
-            "positions": [],
+            "fills": [
+              {
+                "askedQty": 1,
+                "asset": "AXIS",
+                "createdAt": "<ts>",
+                "filledQty": 1,
+                "id": "<uuid-1>",
+                "makerId": "bob",
+                "makerOrderId": "b0",
+                "price": 10,
+                "side": "BUY",
+                "takerId": "carol",
+                "takerOrderId": "c0",
+                "type": "TAKER",
+              },
+            ],
+            "lastTradedPrice": {
+              "AXIS": 10,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-5>",
+                "reason": "signup_grant",
+                "refId": "carol",
+                "userId": "carol",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-6>",
+                "reason": "signup_grant",
+                "refId": "carol",
+                "userId": "carol",
+              },
+              {
+                "asset": "INR",
+                "delta": -10,
+                "id": "<uuid-7>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "carol",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1,
+                "id": "<uuid-8>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "carol",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -1,
+                "id": "<uuid-9>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+              {
+                "asset": "INR",
+                "delta": 10,
+                "id": "<uuid-10>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 1,
+                "id": "c0",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 1,
+                "seq": "2-0",
+                "side": "BUY",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "carol",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 1,
+                "id": "b0",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 1,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "2-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -4062,23 +6052,44 @@ exports[`golden engine behaviour market buy by qty with liquidity 1`] = `
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 5,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 10,
-              "side": "SELL",
-              "status": "PARTIAL_FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
+            "balances": {
+              "bob": {
+                "AXIS": {
+                  "locked": 10,
+                  "total": 999,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10010,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 10,
+              "TATA": 0,
+            },
+            "lines": [],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 10,
+                "seq": "3-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "3-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -4086,8 +6097,43 @@ exports[`golden engine behaviour market buy by qty with liquidity 1`] = `
     },
     {
       "data": {
+        "AXIS": {
+          "asks": {
+            "10": 5,
+          },
+          "bids": {},
+          "ltp": 10,
+        },
+        "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
         "data": {
           "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1005,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 9950,
+                },
+              },
+              "bob": {
+                "AXIS": {
+                  "locked": 5,
+                  "total": 994,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10060,
+                },
+              },
+            },
             "fills": [
               {
                 "askedQty": 5,
@@ -4104,37 +6150,96 @@ exports[`golden engine behaviour market buy by qty with liquidity 1`] = `
                 "type": "TAKER",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 5,
-              "id": "a1",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 5,
-              "side": "BUY",
-              "status": "FILLED",
-              "type": "MARKET",
-              "updatedAt": "<ts>",
-              "userId": "alice",
+            "lastTradedPrice": {
+              "AXIS": 10,
+              "TATA": 0,
             },
-            "positions": [],
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-11>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-12>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "INR",
+                "delta": -50,
+                "id": "<uuid-13>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 5,
+                "id": "<uuid-14>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -5,
+                "id": "<uuid-15>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "bob",
+              },
+              {
+                "asset": "INR",
+                "delta": 50,
+                "id": "<uuid-16>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "a1",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 5,
+                "seq": "4-0",
+                "side": "BUY",
+                "status": "FILLED",
+                "type": "MARKET",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 10,
+                "seq": "3-0",
+                "side": "SELL",
+                "status": "PARTIAL_FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "4-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "AXIS": {
-          "asks": {
-            "10": 5,
-          },
-          "bids": {},
-          "ltp": 10,
-        },
-        "type": "order_book",
       },
       "stream": "common-stream",
     },
@@ -4321,6 +6426,7 @@ exports[`golden engine behaviour market buy by amount with liquidity 1`] = `
       "market": "AXIS",
       "price": 10,
       "qty": 1,
+      "seq": "1-0",
       "side": "SELL",
       "status": "FILLED",
       "type": "LIMIT",
@@ -4334,6 +6440,7 @@ exports[`golden engine behaviour market buy by amount with liquidity 1`] = `
       "market": "AXIS",
       "price": 10,
       "qty": 1,
+      "seq": "2-0",
       "side": "BUY",
       "status": "FILLED",
       "type": "LIMIT",
@@ -4347,6 +6454,7 @@ exports[`golden engine behaviour market buy by amount with liquidity 1`] = `
       "market": "AXIS",
       "price": 10,
       "qty": 10,
+      "seq": "3-0",
       "side": "SELL",
       "status": "PARTIAL_FILLED",
       "type": "LIMIT",
@@ -4360,6 +6468,7 @@ exports[`golden engine behaviour market buy by amount with liquidity 1`] = `
       "market": "AXIS",
       "price": 10,
       "qty": 5,
+      "seq": "4-0",
       "side": "BUY",
       "status": "FILLED",
       "type": "MARKET",
@@ -4369,32 +6478,6 @@ exports[`golden engine behaviour market buy by amount with liquidity 1`] = `
   ],
   "positions": [],
   "published": [
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "b0",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 1,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
     {
       "data": {
         "AXIS": {
@@ -4412,64 +6495,61 @@ exports[`golden engine behaviour market buy by amount with liquidity 1`] = `
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 1,
-              "id": "b0",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 1,
-              "side": "SELL",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
+            "balances": {
+              "bob": {
+                "AXIS": {
+                  "locked": 1,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
               {
-                "askedQty": 1,
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-3>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+              {
                 "asset": "AXIS",
-                "createdAt": "<ts>",
-                "filledQty": 1,
-                "id": "<uuid-1>",
-                "makerId": "bob",
-                "makerOrderId": "b0",
-                "price": 10,
-                "side": "BUY",
-                "takerId": "carol",
-                "takerOrderId": "c0",
-                "type": "TAKER",
+                "delta": 1000,
+                "id": "<uuid-4>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 1,
-              "id": "c0",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 1,
-              "side": "BUY",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "carol",
-            },
-            "positions": [],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "b0",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 1,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -4490,23 +6570,132 @@ exports[`golden engine behaviour market buy by amount with liquidity 1`] = `
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 10,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
+            "balances": {
+              "bob": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 999,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10010,
+                },
+              },
+              "carol": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1001,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 9990,
+                },
+              },
             },
-            "positions": [],
+            "fills": [
+              {
+                "askedQty": 1,
+                "asset": "AXIS",
+                "createdAt": "<ts>",
+                "filledQty": 1,
+                "id": "<uuid-1>",
+                "makerId": "bob",
+                "makerOrderId": "b0",
+                "price": 10,
+                "side": "BUY",
+                "takerId": "carol",
+                "takerOrderId": "c0",
+                "type": "TAKER",
+              },
+            ],
+            "lastTradedPrice": {
+              "AXIS": 10,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-5>",
+                "reason": "signup_grant",
+                "refId": "carol",
+                "userId": "carol",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-6>",
+                "reason": "signup_grant",
+                "refId": "carol",
+                "userId": "carol",
+              },
+              {
+                "asset": "INR",
+                "delta": -10,
+                "id": "<uuid-7>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "carol",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1,
+                "id": "<uuid-8>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "carol",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -1,
+                "id": "<uuid-9>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+              {
+                "asset": "INR",
+                "delta": 10,
+                "id": "<uuid-10>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 1,
+                "id": "c0",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 1,
+                "seq": "2-0",
+                "side": "BUY",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "carol",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 1,
+                "id": "b0",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 1,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "2-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -4529,23 +6718,44 @@ exports[`golden engine behaviour market buy by amount with liquidity 1`] = `
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 5,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 10,
-              "side": "SELL",
-              "status": "PARTIAL_FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
+            "balances": {
+              "bob": {
+                "AXIS": {
+                  "locked": 10,
+                  "total": 999,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10010,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 10,
+              "TATA": 0,
+            },
+            "lines": [],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 10,
+                "seq": "3-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "3-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -4553,8 +6763,43 @@ exports[`golden engine behaviour market buy by amount with liquidity 1`] = `
     },
     {
       "data": {
+        "AXIS": {
+          "asks": {
+            "10": 5,
+          },
+          "bids": {},
+          "ltp": 10,
+        },
+        "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
         "data": {
           "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1005,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 9950,
+                },
+              },
+              "bob": {
+                "AXIS": {
+                  "locked": 5,
+                  "total": 994,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10060,
+                },
+              },
+            },
             "fills": [
               {
                 "askedQty": 5,
@@ -4571,37 +6816,96 @@ exports[`golden engine behaviour market buy by amount with liquidity 1`] = `
                 "type": "TAKER",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 5,
-              "id": "a1",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 5,
-              "side": "BUY",
-              "status": "FILLED",
-              "type": "MARKET",
-              "updatedAt": "<ts>",
-              "userId": "alice",
+            "lastTradedPrice": {
+              "AXIS": 10,
+              "TATA": 0,
             },
-            "positions": [],
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-11>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-12>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "INR",
+                "delta": -50,
+                "id": "<uuid-13>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 5,
+                "id": "<uuid-14>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -5,
+                "id": "<uuid-15>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "bob",
+              },
+              {
+                "asset": "INR",
+                "delta": 50,
+                "id": "<uuid-16>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "a1",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 5,
+                "seq": "4-0",
+                "side": "BUY",
+                "status": "FILLED",
+                "type": "MARKET",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 5,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 10,
+                "seq": "3-0",
+                "side": "SELL",
+                "status": "PARTIAL_FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "4-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "AXIS": {
-          "asks": {
-            "10": 5,
-          },
-          "bids": {},
-          "ltp": 10,
-        },
-        "type": "order_book",
       },
       "stream": "common-stream",
     },
@@ -4788,6 +7092,7 @@ exports[`golden engine behaviour market sell by qty with bid liquidity 1`] = `
       "market": "AXIS",
       "price": 10,
       "qty": 1,
+      "seq": "1-0",
       "side": "SELL",
       "status": "FILLED",
       "type": "LIMIT",
@@ -4801,6 +7106,7 @@ exports[`golden engine behaviour market sell by qty with bid liquidity 1`] = `
       "market": "AXIS",
       "price": 10,
       "qty": 1,
+      "seq": "2-0",
       "side": "BUY",
       "status": "FILLED",
       "type": "LIMIT",
@@ -4814,6 +7120,7 @@ exports[`golden engine behaviour market sell by qty with bid liquidity 1`] = `
       "market": "AXIS",
       "price": 10,
       "qty": 10,
+      "seq": "3-0",
       "side": "BUY",
       "status": "PARTIAL_FILLED",
       "type": "LIMIT",
@@ -4827,6 +7134,7 @@ exports[`golden engine behaviour market sell by qty with bid liquidity 1`] = `
       "market": "AXIS",
       "price": 10,
       "qty": 3,
+      "seq": "4-0",
       "side": "SELL",
       "status": "FILLED",
       "type": "MARKET",
@@ -4836,32 +7144,6 @@ exports[`golden engine behaviour market sell by qty with bid liquidity 1`] = `
   ],
   "positions": [],
   "published": [
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "b0",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 1,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
     {
       "data": {
         "AXIS": {
@@ -4879,64 +7161,61 @@ exports[`golden engine behaviour market sell by qty with bid liquidity 1`] = `
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 1,
-              "id": "b0",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 1,
-              "side": "SELL",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
+            "balances": {
+              "bob": {
+                "AXIS": {
+                  "locked": 1,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
               {
-                "askedQty": 1,
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-3>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+              {
                 "asset": "AXIS",
-                "createdAt": "<ts>",
-                "filledQty": 1,
-                "id": "<uuid-1>",
-                "makerId": "bob",
-                "makerOrderId": "b0",
-                "price": 10,
-                "side": "BUY",
-                "takerId": "carol",
-                "takerOrderId": "c0",
-                "type": "TAKER",
+                "delta": 1000,
+                "id": "<uuid-4>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 1,
-              "id": "c0",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 1,
-              "side": "BUY",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "carol",
-            },
-            "positions": [],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "b0",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 1,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -4957,23 +7236,132 @@ exports[`golden engine behaviour market sell by qty with bid liquidity 1`] = `
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "c1",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 10,
-              "side": "BUY",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "carol",
+            "balances": {
+              "bob": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 999,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10010,
+                },
+              },
+              "carol": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1001,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 9990,
+                },
+              },
             },
-            "positions": [],
+            "fills": [
+              {
+                "askedQty": 1,
+                "asset": "AXIS",
+                "createdAt": "<ts>",
+                "filledQty": 1,
+                "id": "<uuid-1>",
+                "makerId": "bob",
+                "makerOrderId": "b0",
+                "price": 10,
+                "side": "BUY",
+                "takerId": "carol",
+                "takerOrderId": "c0",
+                "type": "TAKER",
+              },
+            ],
+            "lastTradedPrice": {
+              "AXIS": 10,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-5>",
+                "reason": "signup_grant",
+                "refId": "carol",
+                "userId": "carol",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-6>",
+                "reason": "signup_grant",
+                "refId": "carol",
+                "userId": "carol",
+              },
+              {
+                "asset": "INR",
+                "delta": -10,
+                "id": "<uuid-7>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "carol",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1,
+                "id": "<uuid-8>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "carol",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -1,
+                "id": "<uuid-9>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+              {
+                "asset": "INR",
+                "delta": 10,
+                "id": "<uuid-10>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 1,
+                "id": "c0",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 1,
+                "seq": "2-0",
+                "side": "BUY",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "carol",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 1,
+                "id": "b0",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 1,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "2-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -4996,23 +7384,44 @@ exports[`golden engine behaviour market sell by qty with bid liquidity 1`] = `
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 3,
-              "id": "c1",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 10,
-              "side": "BUY",
-              "status": "PARTIAL_FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "carol",
+            "balances": {
+              "carol": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1001,
+                },
+                "INR": {
+                  "locked": 100,
+                  "total": 9990,
+                },
+              },
             },
-            "positions": [],
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 10,
+              "TATA": 0,
+            },
+            "lines": [],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "c1",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 10,
+                "seq": "3-0",
+                "side": "BUY",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "carol",
+              },
+            ],
+            "seq": "3-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -5020,8 +7429,43 @@ exports[`golden engine behaviour market sell by qty with bid liquidity 1`] = `
     },
     {
       "data": {
+        "AXIS": {
+          "asks": {},
+          "bids": {
+            "10": 7,
+          },
+          "ltp": 10,
+        },
+        "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
         "data": {
           "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 997,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10030,
+                },
+              },
+              "carol": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1004,
+                },
+                "INR": {
+                  "locked": 70,
+                  "total": 9960,
+                },
+              },
+            },
             "fills": [
               {
                 "askedQty": 3,
@@ -5038,37 +7482,96 @@ exports[`golden engine behaviour market sell by qty with bid liquidity 1`] = `
                 "type": "TAKER",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 3,
-              "id": "a1",
-              "market": "AXIS",
-              "price": 10,
-              "qty": 3,
-              "side": "SELL",
-              "status": "FILLED",
-              "type": "MARKET",
-              "updatedAt": "<ts>",
-              "userId": "alice",
+            "lastTradedPrice": {
+              "AXIS": 10,
+              "TATA": 0,
             },
-            "positions": [],
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-11>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-12>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "INR",
+                "delta": -30,
+                "id": "<uuid-13>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "carol",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 3,
+                "id": "<uuid-14>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "carol",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -3,
+                "id": "<uuid-15>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "alice",
+              },
+              {
+                "asset": "INR",
+                "delta": 30,
+                "id": "<uuid-16>",
+                "reason": "trade",
+                "refId": "<uuid-2>",
+                "userId": "alice",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 3,
+                "id": "a1",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 3,
+                "seq": "4-0",
+                "side": "SELL",
+                "status": "FILLED",
+                "type": "MARKET",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 3,
+                "id": "c1",
+                "market": "AXIS",
+                "price": 10,
+                "qty": 10,
+                "seq": "3-0",
+                "side": "BUY",
+                "status": "PARTIAL_FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "carol",
+              },
+            ],
+            "seq": "4-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "AXIS": {
-          "asks": {},
-          "bids": {
-            "10": 7,
-          },
-          "ltp": 10,
-        },
-        "type": "order_book",
       },
       "stream": "common-stream",
     },
@@ -5175,7 +7678,29 @@ exports[`golden engine behaviour market order with neither price nor qty 1`] = `
   },
   "orders": [],
   "positions": [],
-  "published": [],
+  "published": [
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {},
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [],
+            "orders": [],
+            "seq": "1-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
+      },
+      "stream": "common-stream",
+    },
+  ],
   "responses": [
     {
       "clientId": "client-1",
@@ -5228,6 +7753,7 @@ exports[`golden engine behaviour self trade 1`] = `
       "market": "AXIS",
       "price": 100,
       "qty": 5,
+      "seq": "1-0",
       "side": "SELL",
       "status": "OPEN",
       "type": "LIMIT",
@@ -5239,32 +7765,6 @@ exports[`golden engine behaviour self trade 1`] = `
   "published": [
     {
       "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "a1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 5,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "alice",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
         "AXIS": {
           "asks": {
             "100": 5,
@@ -5273,6 +7773,102 @@ exports[`golden engine behaviour self trade 1`] = `
           "ltp": 0,
         },
         "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 5,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
+            },
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-1>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "a1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 5,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 5,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
+            },
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [],
+            "orders": [],
+            "seq": "2-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
       },
       "stream": "common-stream",
     },
@@ -5323,7 +7919,65 @@ exports[`golden engine behaviour deposit and read balance 1`] = `
   },
   "orders": [],
   "positions": [],
-  "published": [],
+  "published": [
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 35000,
+                },
+              },
+            },
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-1>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "INR",
+                "delta": 25000,
+                "id": "<uuid-3>",
+                "reason": "deposit",
+                "refId": "1-0",
+                "userId": "alice",
+              },
+            ],
+            "orders": [],
+            "seq": "1-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
+      },
+      "stream": "common-stream",
+    },
+  ],
   "responses": [
     {
       "clientId": "client-1",
@@ -5455,6 +8109,7 @@ exports[`golden engine behaviour read APIs after some trading 1`] = `
       "market": "AXIS",
       "price": 100,
       "qty": 10,
+      "seq": "1-0",
       "side": "SELL",
       "status": "PARTIAL_FILLED",
       "type": "LIMIT",
@@ -5468,6 +8123,7 @@ exports[`golden engine behaviour read APIs after some trading 1`] = `
       "market": "AXIS",
       "price": 100,
       "qty": 4,
+      "seq": "2-0",
       "side": "BUY",
       "status": "FILLED",
       "type": "LIMIT",
@@ -5481,6 +8137,7 @@ exports[`golden engine behaviour read APIs after some trading 1`] = `
       "market": "AXIS",
       "price": 90,
       "qty": 2,
+      "seq": "3-0",
       "side": "BUY",
       "status": "OPEN",
       "type": "LIMIT",
@@ -5490,32 +8147,6 @@ exports[`golden engine behaviour read APIs after some trading 1`] = `
   ],
   "positions": [],
   "published": [
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 10,
-              "side": "SELL",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
-            },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
     {
       "data": {
         "AXIS": {
@@ -5533,64 +8164,61 @@ exports[`golden engine behaviour read APIs after some trading 1`] = `
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 4,
-              "id": "b1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 10,
-              "side": "SELL",
-              "status": "PARTIAL_FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "bob",
+            "balances": {
+              "bob": {
+                "AXIS": {
+                  "locked": 10,
+                  "total": 1000,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10000,
+                },
+              },
             },
-            "positions": [],
-          },
-          "type": "create_order_fills_position",
-        },
-        "type": "engine-to-common",
-      },
-      "stream": "common-stream",
-    },
-    {
-      "data": {
-        "data": {
-          "data": {
-            "fills": [
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 0,
+              "TATA": 0,
+            },
+            "lines": [
               {
-                "askedQty": 4,
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-2>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
+              },
+              {
                 "asset": "AXIS",
-                "createdAt": "<ts>",
-                "filledQty": 4,
-                "id": "<uuid-1>",
-                "makerId": "bob",
-                "makerOrderId": "b1",
-                "price": 100,
-                "side": "BUY",
-                "takerId": "alice",
-                "takerOrderId": "a1",
-                "type": "TAKER",
+                "delta": 1000,
+                "id": "<uuid-3>",
+                "reason": "signup_grant",
+                "refId": "bob",
+                "userId": "bob",
               },
             ],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 4,
-              "id": "a1",
-              "market": "AXIS",
-              "price": 100,
-              "qty": 4,
-              "side": "BUY",
-              "status": "FILLED",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "alice",
-            },
-            "positions": [],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 10,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "1-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -5613,23 +8241,132 @@ exports[`golden engine behaviour read APIs after some trading 1`] = `
       "data": {
         "data": {
           "data": {
-            "fills": [],
-            "order": {
-              "createdAt": "<ts>",
-              "filledQty": 0,
-              "id": "a2",
-              "market": "AXIS",
-              "price": 90,
-              "qty": 2,
-              "side": "BUY",
-              "status": "OPEN",
-              "type": "LIMIT",
-              "updatedAt": "<ts>",
-              "userId": "alice",
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1004,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 9600,
+                },
+              },
+              "bob": {
+                "AXIS": {
+                  "locked": 6,
+                  "total": 996,
+                },
+                "INR": {
+                  "locked": 0,
+                  "total": 10400,
+                },
+              },
             },
-            "positions": [],
+            "fills": [
+              {
+                "askedQty": 4,
+                "asset": "AXIS",
+                "createdAt": "<ts>",
+                "filledQty": 4,
+                "id": "<uuid-1>",
+                "makerId": "bob",
+                "makerOrderId": "b1",
+                "price": 100,
+                "side": "BUY",
+                "takerId": "alice",
+                "takerOrderId": "a1",
+                "type": "TAKER",
+              },
+            ],
+            "lastTradedPrice": {
+              "AXIS": 100,
+              "TATA": 0,
+            },
+            "lines": [
+              {
+                "asset": "INR",
+                "delta": 10000,
+                "id": "<uuid-4>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 1000,
+                "id": "<uuid-5>",
+                "reason": "signup_grant",
+                "refId": "alice",
+                "userId": "alice",
+              },
+              {
+                "asset": "INR",
+                "delta": -400,
+                "id": "<uuid-6>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": 4,
+                "id": "<uuid-7>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "alice",
+              },
+              {
+                "asset": "AXIS",
+                "delta": -4,
+                "id": "<uuid-8>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+              {
+                "asset": "INR",
+                "delta": 400,
+                "id": "<uuid-9>",
+                "reason": "trade",
+                "refId": "<uuid-1>",
+                "userId": "bob",
+              },
+            ],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 4,
+                "id": "a1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 4,
+                "seq": "2-0",
+                "side": "BUY",
+                "status": "FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+              {
+                "createdAt": "<ts>",
+                "filledQty": 4,
+                "id": "b1",
+                "market": "AXIS",
+                "price": 100,
+                "qty": 10,
+                "seq": "1-0",
+                "side": "SELL",
+                "status": "PARTIAL_FILLED",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "bob",
+              },
+            ],
+            "seq": "2-0",
+            "ts": "<ts>",
           },
-          "type": "create_order_fills_position",
+          "type": "engine_command",
         },
         "type": "engine-to-common",
       },
@@ -5647,6 +8384,53 @@ exports[`golden engine behaviour read APIs after some trading 1`] = `
           "ltp": 100,
         },
         "type": "order_book",
+      },
+      "stream": "common-stream",
+    },
+    {
+      "data": {
+        "data": {
+          "data": {
+            "balances": {
+              "alice": {
+                "AXIS": {
+                  "locked": 0,
+                  "total": 1004,
+                },
+                "INR": {
+                  "locked": 180,
+                  "total": 9600,
+                },
+              },
+            },
+            "fills": [],
+            "lastTradedPrice": {
+              "AXIS": 100,
+              "TATA": 0,
+            },
+            "lines": [],
+            "orders": [
+              {
+                "createdAt": "<ts>",
+                "filledQty": 0,
+                "id": "a2",
+                "market": "AXIS",
+                "price": 90,
+                "qty": 2,
+                "seq": "3-0",
+                "side": "BUY",
+                "status": "OPEN",
+                "type": "LIMIT",
+                "updatedAt": "<ts>",
+                "userId": "alice",
+              },
+            ],
+            "seq": "3-0",
+            "ts": "<ts>",
+          },
+          "type": "engine_command",
+        },
+        "type": "engine-to-common",
       },
       "stream": "common-stream",
     },
@@ -5720,6 +8504,7 @@ exports[`golden engine behaviour read APIs after some trading 1`] = `
             "market": "AXIS",
             "price": 100,
             "qty": 4,
+            "seq": "2-0",
             "side": "BUY",
             "status": "FILLED",
             "type": "LIMIT",
@@ -5733,6 +8518,7 @@ exports[`golden engine behaviour read APIs after some trading 1`] = `
             "market": "AXIS",
             "price": 90,
             "qty": 2,
+            "seq": "3-0",
             "side": "BUY",
             "status": "OPEN",
             "type": "LIMIT",
@@ -5755,6 +8541,7 @@ exports[`golden engine behaviour read APIs after some trading 1`] = `
             "market": "AXIS",
             "price": 90,
             "qty": 2,
+            "seq": "3-0",
             "side": "BUY",
             "status": "OPEN",
             "type": "LIMIT",
@@ -5776,6 +8563,7 @@ exports[`golden engine behaviour read APIs after some trading 1`] = `
           "market": "AXIS",
           "price": 100,
           "qty": 4,
+          "seq": "2-0",
           "side": "BUY",
           "status": "FILLED",
           "type": "LIMIT",
@@ -5910,6 +8698,7 @@ exports[`golden engine behaviour read APIs after some trading 1`] = `
             "market": "AXIS",
             "price": 100,
             "qty": 10,
+            "seq": "1-0",
             "side": "SELL",
             "status": "PARTIAL_FILLED",
             "type": "LIMIT",
@@ -5923,6 +8712,7 @@ exports[`golden engine behaviour read APIs after some trading 1`] = `
             "market": "AXIS",
             "price": 100,
             "qty": 4,
+            "seq": "2-0",
             "side": "BUY",
             "status": "FILLED",
             "type": "LIMIT",
@@ -6028,7 +8818,7 @@ exports[`golden engine behaviour seeded random sequence (seed 42, 300 ops) 1`] =
   "counts": {
     "fills": 133,
     "orders": 242,
-    "published": 631,
+    "published": 549,
     "uniqueOrderIds": 242,
   },
   "results": [
@@ -6333,7 +9123,7 @@ exports[`golden engine behaviour seeded random sequence (seed 42, 300 ops) 1`] =
     "LIMIT SELL u4 r42-298 p=102 q=5 -> ok OPEN",
     "LIMIT SELL u2 r42-299 p=99 q=1 -> ok FILLED",
   ],
-  "sha256": "0d9d143ffaa6ab504cd3ec4797ad2618f833dad39827615646a8275b9e508104",
+  "sha256": "f67df48d7fb8a5f524d3c1bbccd359c05dd36866825aecb87c8cd0a7c1db0530",
 }
 `;
 
@@ -6423,7 +9213,7 @@ exports[`golden engine behaviour seeded random sequence (seed 7, 300 ops) 1`] = 
   "counts": {
     "fills": 129,
     "orders": 237,
-    "published": 621,
+    "published": 546,
     "uniqueOrderIds": 237,
   },
   "results": [
@@ -6728,7 +9518,7 @@ exports[`golden engine behaviour seeded random sequence (seed 7, 300 ops) 1`] = 
     "cancel u1 r7-59 p= q= -> err Order with the given Id not found",
     "MARKET BUY u3 r7-299 p=0 q=3 -> ok FILLED",
   ],
-  "sha256": "b37c2d266255b11eb18d3fcfcb99c46a6dfdc4bb650ab45b1eb67e584cc26106",
+  "sha256": "8e970f8d183cb43ec708a848e789de5696e94e018bf1636d227b7b54b056a6c5",
 }
 `;
 
@@ -6818,7 +9608,7 @@ exports[`golden engine behaviour seeded random sequence (seed 2026, 300 ops) 1`]
   "counts": {
     "fills": 126,
     "orders": 235,
-    "published": 612,
+    "published": 543,
     "uniqueOrderIds": 235,
   },
   "results": [
@@ -7123,6 +9913,6 @@ exports[`golden engine behaviour seeded random sequence (seed 2026, 300 ops) 1`]
     "LIMIT SELL u2 r2026-298 p=99 q=3 -> ok CANCELLED",
     "LIMIT SELL u4 r2026-299 p=99 q=2 -> ok FILLED",
   ],
-  "sha256": "de8bff44aaa5c8514df52b70241aff8e2c13e99cfb5ceb3d79ca2ee0a7c599d0",
+  "sha256": "e9a5d4b08b891145afa2856d627d03ede3c0d0d354dbfdb2ab23d1464a0cba19",
 }
 `;

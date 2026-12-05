@@ -11,6 +11,10 @@ const store = engineStore as unknown as {
   POSITIONS: any[];
   POSITIONS_MAPS: any;
   orderIndex?: Map<string, any>;
+  lastSeq: string;
+  replaying: boolean;
+  defaultBalance: Record<string, number>;
+  ctx: unknown;
 };
 
 /** Reset the engine to the same empty state the constructor falls back to. */
@@ -26,8 +30,15 @@ export function resetEngine() {
   };
   // Phase 1 engine keeps an orderId -> Order index next to ORDERS
   if (store.orderIndex) store.orderIndex = new Map();
+  // The golden scenarios were written with the old starting balance in plain
+  // numbers (10 000 INR / 1 000 AXIS). The engine is unit-agnostic, so keep it.
+  store.defaultBalance = { INR: 10000, AXIS: 1000 };
+  store.lastSeq = "0-0";
+  store.replaying = false;
+  store.ctx = null;
   globalThis.__published.length = 0;
   clientCounter = 0;
+  seqCounter = 0;
 }
 
 export const state = () => store;
@@ -48,9 +59,18 @@ function envelope<T extends RedisQueueData["type"]>(
 }
 
 /** Calls the engine exactly the way apps/engine/index.ts does, catching throws. */
+const MUTATING = new Set(["create_order", "cancel_order", "add_user_balance"]);
+let seqCounter = 0;
+
+/**
+ * Calls the engine exactly the way apps/engine/index.ts does: state-changing
+ * commands run inside runCommand (journal seq + clock), reads directly.
+ */
 function call(msg: RedisQueueData): EngineResponse | { thrown: string } {
   try {
-    return engineRequestHandler(msg);
+    if (!MUTATING.has(msg.type)) return engineRequestHandler(msg);
+    const n = ++seqCounter;
+    return engineStore.runCommand(`${n}-0`, Date.now(), () => engineRequestHandler(msg));
   } catch (e) {
     return { thrown: (e as Error).message };
   }
@@ -101,8 +121,9 @@ export const DEFAULT_INR = 10000;
 export const DEFAULT_AXIS = 1000;
 
 /** Touch a user's balance so they exist in BALANCES with the defaults. */
+/** Give users their starting balance (reads no longer create one; Phase 3). */
 export function ensureUsers(...ids: string[]) {
-  for (const id of ids) getBalance(id);
+  for (const id of ids) (engineStore as any).ensureBalance(id);
 }
 
 export function totals() {
@@ -164,7 +185,7 @@ export function normalized(extra: Record<string, unknown> = {}) {
       if (/^\d{4}-\d{2}-\d{2}T/.test(v)) return "<ts>";
       return v;
     }
-    if (typeof v === "number" && key === "createdAt") return "<ts>";
+    if (typeof v === "number" && (key === "createdAt" || key === "ts")) return "<ts>";
     if (Array.isArray(v)) return v.map((x) => walk(x));
     if (v && typeof v === "object") {
       const out: Record<string, unknown> = {};

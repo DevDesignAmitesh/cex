@@ -27,6 +27,7 @@
     "db:studio": "cd packages/db && bunx prisma studio",
     "db:reset": "cd packages/db && bunx prisma migrate reset",
     "db:migrate": "cd packages/db && bunx prisma migrate dev",
+    "db:deploy": "cd packages/db && bunx prisma migrate deploy",
     "db:generate": "cd packages/db && bunx prisma generate"
   },
   "workspaces": [

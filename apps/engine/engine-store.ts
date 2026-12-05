@@ -4,6 +4,9 @@ import {
   type Balance,
   type EngineResponse,
   type RedisDbQueueData,
+  type BalanceKey,
+  type LedgerLine,
+  type LedgerReason,
   type Fill,
   type Order,
   type OrderBookKey,
@@ -18,7 +21,7 @@ import {
   type UserInOrderBook,
 } from "@repo/common/common";
 import { redisManager } from "@repo/redis/redis";
-import fs from "fs";
+import { createHash } from "node:crypto";
 
 type BookSide = "bids" | "asks";
 
@@ -33,6 +36,41 @@ type Plan = {
 
 const OPEN_STATUSES = new Set(["OPEN", "PARTIAL_FILLED"]);
 
+/** Same input -> same uuid-shaped id (sha1 based), so a replay recreates identical ids. */
+export function deterministicId(...parts: string[]): string {
+  const h = createHash("sha1").update(parts.join("|")).digest("hex");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-${((parseInt(h[16]!, 16) & 0x3) | 0x8).toString(16)}${h.slice(17, 20)}-${h.slice(20, 32)}`;
+}
+
+/** Everything needed to rebuild the engine (the book is derived from open orders). */
+export type EngineState = {
+  version: 2;
+  unit: "paise";
+  /** last journal entry applied */
+  lastSeq: string;
+  orders: Order[];
+  fills: Fill[];
+  balances: Balance;
+  lastTradedPrice: Record<OrderBookKey, number>;
+  positions: Position[];
+  positionsMaps: POSITIONS_MAPS;
+};
+
+/** The command being applied: its clock, id and what it changed. */
+type CommandContext = {
+  seq: string;
+  ts: number;
+  touched: Set<string>;
+  lines: LedgerLine[];
+  orders: Map<string, Order>;
+  fills: Fill[];
+};
+
+const emptyBook = (): UserBasedOrderBook => ({
+  AXIS: { bids: {}, asks: {}, lastTradedPrice: 0 },
+  TATA: { bids: {}, asks: {}, lastTradedPrice: 0 },
+});
+
 class EngineStore {
   private static instance: EngineStore;
   private FILLS: Fill[];
@@ -44,21 +82,22 @@ class EngineStore {
   /** orderId -> the single Order object stored in ORDERS (updated in place) */
   private orderIndex: Map<string, Order>;
 
-  constructor() {
-    const backup = this.readBackupData();
-    this.ORDERS = backup.ORDERS ?? [];
-    this.FILLS = backup.FILLS ?? [];
-    this.POSITIONS = backup.POSITIONS ?? [];
-    this.POSITIONS_MAPS = backup.POSITIONS_MAPS ?? { LONG: {}, SHORT: {} };
-    this.BALANCES = backup.BALANCES ?? {};
-    this.USERORDERBOOK = backup.USERORDERBOOK ?? {
-      AXIS: { bids: {}, asks: {}, lastTradedPrice: 0 },
-      TATA: { bids: {}, asks: {}, lastTradedPrice: 0 },
-    };
-    this.orderIndex = new Map();
-    this.normalizeLoadedState();
+  /** last journal entry applied ("0-0" = none) */
+  lastSeq = "0-0";
+  /** true while the journal is replayed at boot (no live book broadcasts) */
+  replaying = false;
+  /** what a new user starts with: 10 000 INR (in paise) and 1 000 AXIS */
+  defaultBalance: Record<BalanceKey, number> = { INR: 1_000_000, AXIS: 1000 };
+  private ctx: CommandContext | null = null;
 
-    setInterval(() => this.backupData(), 5 * 1000);
+  constructor() {
+    this.ORDERS = [];
+    this.FILLS = [];
+    this.POSITIONS = [];
+    this.POSITIONS_MAPS = { LONG: {}, SHORT: {} };
+    this.BALANCES = {};
+    this.USERORDERBOOK = emptyBook();
+    this.orderIndex = new Map();
   }
 
   static getInstance = (): EngineStore => {
@@ -87,6 +126,7 @@ class EngineStore {
       balance.AXIS.locked = 0;
     }
 
+    // stable sort: orders created in the same millisecond keep their array order
     const open = this.ORDERS.filter((o) => OPEN_STATUSES.has(o.status)).sort(
       (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime(),
     );
@@ -94,7 +134,7 @@ class EngineStore {
       const remaining = o.qty - o.filledQty;
       if (remaining <= 0) continue;
       this.addToBook(o, remaining);
-      const balance = this.getUserBalance(o.userId);
+      const balance = this.ensureBalance(o.userId);
       if (o.side === "BUY") balance.INR.locked += o.price * remaining;
       else balance.AXIS.locked += remaining;
     }
@@ -113,8 +153,9 @@ class EngineStore {
 
     if (market !== "SPOT") return fail("Only the SPOT market is supported");
     if (side !== "BUY" && side !== "SELL") return fail("invalid side");
-    if (!Number.isFinite(price) || !Number.isFinite(qty) || price < 0 || qty < 0) {
-      return fail("Price and quantity must be non-negative numbers");
+    // integers only: price in paise, qty in whole units (money must never be a float)
+    if (!Number.isSafeInteger(price) || !Number.isSafeInteger(qty) || price < 0 || qty < 0) {
+      return fail("Price and quantity must be non-negative whole numbers (price in paise)");
     }
     if (this.orderIndex.has(orderId)) return fail("An order with this id already exists");
 
@@ -138,7 +179,7 @@ class EngineStore {
     price: number,
     qty: number,
   ): EngineResponse => {
-    const balance = this.getUserBalance(userId);
+    const balance = this.ensureBalance(userId);
     const fail = (error: string): EngineResponse => ({ clientId, ok: false, error });
 
     if (side === "BUY" && price * qty > balance.INR.total - balance.INR.locked) return fail("Insufficient balance.");
@@ -195,7 +236,7 @@ class EngineStore {
     amount: number,
     qty: number,
   ): EngineResponse => {
-    const balance = this.getUserBalance(userId);
+    const balance = this.ensureBalance(userId);
     const fail = (error: string): EngineResponse => ({ clientId, ok: false, error });
     const availableINR = balance.INR.total - balance.INR.locked;
     const availableAXIS = balance.AXIS.total - balance.AXIS.locked;
@@ -240,7 +281,7 @@ class EngineStore {
     price: number,
     qty: number,
   ): Order => {
-    const now = new Date();
+    const now = this.now();
     const order: Order = {
       id,
       userId,
@@ -254,6 +295,8 @@ class EngineStore {
       createdAt: now,
       updatedAt: now,
     };
+    if (this.ctx) order.seq = this.ctx.seq;
+    this.changed(order);
     this.ORDERS.push(order);
     this.orderIndex.set(id, order);
     return order;
@@ -278,11 +321,11 @@ class EngineStore {
   };
 
   /** db-worker events: every touched maker order, then the taker with its fills, then the book. */
-  private publishResult = (taker: Order, fills: Fill[], plan: Plan) => {
-    const makers = new Set<string>();
-    for (const f of fills) makers.add(f.makerOrderId);
-    for (const id of makers) this.pushOrderAndFillToQueue(this.orderIndex.get(id)!, [], []);
-    this.pushOrderAndFillToQueue(taker, fills, []);
+  /** Makers and fills go into the command's single event (see runCommand). */
+  private publishResult = (taker: Order, fills: Fill[], _plan: Plan) => {
+    for (const f of fills) this.changed(this.orderIndex.get(f.makerOrderId)!);
+    this.changed(taker);
+    this.ctx?.fills.push(...fills);
     this.sendOrderbook();
   };
 
@@ -347,11 +390,11 @@ class EngineStore {
    */
   private execute = (taker: Order, plan: Plan, takerBuyLockPrice: number | null): Fill[] => {
     const fills: Fill[] = [];
-    const takerBal = this.getUserBalance(taker.userId);
+    const takerBal = this.ensureBalance(taker.userId);
 
     for (const { entry, level, price, q } of plan.fills) {
       const maker = this.orderIndex.get(entry.orderId)!;
-      const makerBal = this.getUserBalance(maker.userId);
+      const makerBal = this.ensureBalance(maker.userId);
       const buyer = taker.side === "BUY" ? takerBal : makerBal;
       const seller = taker.side === "BUY" ? makerBal : takerBal;
 
@@ -359,6 +402,13 @@ class EngineStore {
       buyer.AXIS.total += q;
       seller.INR.total += price * q;
       seller.AXIS.total -= q;
+      const fillId = deterministicId("fill", taker.id, maker.id);
+      const buyerId = taker.side === "BUY" ? taker.userId : maker.userId;
+      const sellerId = taker.side === "BUY" ? maker.userId : taker.userId;
+      this.ledger(buyerId, "INR", -price * q, "trade", fillId);
+      this.ledger(buyerId, "AXIS", q, "trade", fillId);
+      this.ledger(sellerId, "AXIS", -q, "trade", fillId);
+      this.ledger(sellerId, "INR", price * q, "trade", fillId);
 
       // maker releases what it reserved when it rested (bids rest at their own price)
       if (maker.side === "BUY") makerBal.INR.locked -= maker.price * q;
@@ -367,7 +417,7 @@ class EngineStore {
       if (taker.side === "BUY") takerBal.INR.locked -= (takerBuyLockPrice ?? price) * q;
       else takerBal.AXIS.locked -= q;
 
-      const now = new Date();
+      const now = this.now();
       maker.filledQty += q;
       maker.status = maker.filledQty >= maker.qty ? "FILLED" : "PARTIAL_FILLED";
       maker.updatedAt = now;
@@ -376,7 +426,12 @@ class EngineStore {
 
       entry.qty -= q;
       level.totalQuantity -= q;
-      if (entry.qty <= 0) level.users.splice(level.users.indexOf(entry), 1);
+      if (entry.qty <= 0) {
+        level.users.splice(level.users.indexOf(entry), 1);
+        // a level's createdAt is the time of its oldest resting order (so a
+        // book rebuilt from the open orders is identical to the live one)
+        if (level.users[0]) level.createdAt = level.users[0].createdAt;
+      }
       if (level.users.length === 0) {
         const side: BookSide = maker.side === "BUY" ? "bids" : "asks";
         delete this.USERORDERBOOK.AXIS[side][price];
@@ -384,7 +439,7 @@ class EngineStore {
       this.USERORDERBOOK.AXIS.lastTradedPrice = price;
 
       const fill: Fill = {
-        id: crypto.randomUUID(),
+        id: fillId,
         makerOrderId: maker.id,
         takerOrderId: taker.id,
         makerId: maker.userId,
@@ -406,13 +461,14 @@ class EngineStore {
   private addToBook = (order: Order, qty: number) => {
     const side: BookSide = order.side === "BUY" ? "bids" : "asks";
     const levels = this.USERORDERBOOK.AXIS[side];
-    const level = (levels[order.price] ??= { createdAt: Date.now(), totalQuantity: 0, users: [] });
+    const createdAt = new Date(order.createdAt).getTime();
+    const level = (levels[order.price] ??= { createdAt, totalQuantity: 0, users: [] });
     level.users.push({
       id: order.userId,
       orderId: order.id,
       qty,
       price: order.price,
-      createdAt: new Date(order.createdAt).getTime(),
+      createdAt,
     });
     level.totalQuantity += qty;
   };
@@ -437,19 +493,20 @@ class EngineStore {
       if (idx !== -1) {
         level.totalQuantity -= level.users[idx]!.qty;
         level.users.splice(idx, 1);
+        if (level.users[0]) level.createdAt = level.users[0].createdAt;
       }
       if (level.users.length === 0) delete this.USERORDERBOOK.AXIS[side][order.price];
     }
 
     const remaining = order.qty - order.filledQty;
-    const balance = this.getUserBalance(userId);
+    const balance = this.ensureBalance(userId);
     if (order.side === "BUY") balance.INR.locked -= order.price * remaining;
     else balance.AXIS.locked -= remaining;
 
     order.status = "CANCELLED";
-    order.updatedAt = new Date();
+    order.updatedAt = this.now();
 
-    this.emit({ type: "cancel_order", data: { orderId, userId } });
+    this.changed(order);
     this.sendOrderbook();
 
     return {
@@ -475,13 +532,110 @@ class EngineStore {
       .catch((e: unknown) => console.error("[engine] could not publish event", data.type, e));
   }
 
-  pushOrderAndFillToQueue = (order: Order, fills: Fill[], positions: Position[]) => {
-    this.emit({ type: "create_order_fills_position", data: { order, fills, positions } });
-  };
 
   sendOrderbook() {
+    if (this.replaying) return; // one book is broadcast after the replay instead
     this.emit({ type: "order_book", data: { orderBook: this.USERORDERBOOK } });
   }
+
+  // ---------------------------------------------------------------------------
+  // Commands, clock, ledger
+  // ---------------------------------------------------------------------------
+
+  /**
+   * Apply one state-changing command (create/cancel order, deposit) taken from
+   * the journal entry `seq`, written at time `ts`. Time and ids come from the
+   * entry, never from the wall clock, so replaying the journal on top of a
+   * snapshot rebuilds exactly the same state. Emits ONE `engine_command` event
+   * with everything the command changed (the db-worker writes it in one
+   * transaction, so Postgres is never "half a command" ahead).
+   */
+  runCommand = <T>(seq: string, ts: number, fn: () => T): T => {
+    this.ctx = { seq, ts, touched: new Set(), lines: [], orders: new Map(), fills: [] };
+    try {
+      return fn();
+    } finally {
+      const ctx = this.ctx;
+      this.ctx = null;
+      this.lastSeq = seq;
+      const balances: Balance = {};
+      for (const userId of ctx.touched) balances[userId] = structuredClone(this.BALANCES[userId]!);
+      this.emit({
+        type: "engine_command",
+        data: {
+          seq,
+          ts,
+          orders: [...ctx.orders.values()],
+          fills: ctx.fills,
+          balances,
+          lines: ctx.lines,
+          lastTradedPrice: {
+            AXIS: this.USERORDERBOOK.AXIS.lastTradedPrice,
+            TATA: this.USERORDERBOOK.TATA.lastTradedPrice,
+          },
+        },
+      });
+    }
+  };
+
+  private now = () => new Date(this.ctx?.ts ?? Date.now());
+
+  private changed = (order: Order) => {
+    this.ctx?.orders.set(order.id, order);
+  };
+
+  private ledger = (userId: string, asset: BalanceKey, delta: number, reason: LedgerReason, refId: string) => {
+    if (!this.ctx || delta === 0) return;
+    this.ctx.lines.push({ id: deterministicId("ledger", reason, refId, userId, asset), userId, asset, delta, reason, refId });
+  };
+
+  /** The stored balance of a user, created with the starting grant on first use. */
+  private ensureBalance = (userId: string) => {
+    let balance = this.BALANCES[userId];
+    if (!balance) {
+      balance = this.BALANCES[userId] = {
+        AXIS: { locked: 0, total: this.defaultBalance.AXIS },
+        INR: { locked: 0, total: this.defaultBalance.INR },
+      };
+      this.ledger(userId, "INR", this.defaultBalance.INR, "signup_grant", userId);
+      this.ledger(userId, "AXIS", this.defaultBalance.AXIS, "signup_grant", userId);
+    }
+    this.ctx?.touched.add(userId);
+    return balance;
+  };
+
+  // ---------------------------------------------------------------------------
+  // State export / import (snapshots, recovery)
+  // ---------------------------------------------------------------------------
+
+  exportState = (): EngineState => ({
+    version: 2,
+    unit: "paise",
+    lastSeq: this.lastSeq,
+    orders: this.ORDERS,
+    fills: this.FILLS,
+    balances: this.BALANCES,
+    lastTradedPrice: {
+      AXIS: this.USERORDERBOOK.AXIS.lastTradedPrice,
+      TATA: this.USERORDERBOOK.TATA.lastTradedPrice,
+    },
+    positions: this.POSITIONS,
+    positionsMaps: this.POSITIONS_MAPS,
+  });
+
+  importState = (state: EngineState) => {
+    const toDate = (d: unknown) => new Date(d as string);
+    this.ORDERS = state.orders.map((o) => ({ ...o, createdAt: toDate(o.createdAt), updatedAt: toDate(o.updatedAt) }));
+    this.FILLS = state.fills.map((f) => ({ ...f, createdAt: toDate(f.createdAt) }));
+    this.BALANCES = structuredClone(state.balances);
+    this.POSITIONS = state.positions ?? [];
+    this.POSITIONS_MAPS = state.positionsMaps ?? { LONG: {}, SHORT: {} };
+    this.USERORDERBOOK = emptyBook();
+    this.USERORDERBOOK.AXIS.lastTradedPrice = state.lastTradedPrice?.AXIS ?? 0;
+    this.USERORDERBOOK.TATA.lastTradedPrice = state.lastTradedPrice?.TATA ?? 0;
+    this.lastSeq = state.lastSeq;
+    this.normalizeLoadedState();
+  };
 
   // ---------------------------------------------------------------------------
   // Reads
@@ -512,26 +666,24 @@ class EngineStore {
     return this.ORDERS.filter((o) => o.userId === userId && (!open || OPEN_STATUSES.has(o.status)));
   };
 
+  /** Read-only: a user without a stored balance sees the starting grant (nothing is created). */
   getUserBalance = (userId: string) => {
-    // if not then assign default values to the user and return it
-    if (!this.BALANCES[userId]) {
-      this.BALANCES[userId] = {
-        AXIS: { locked: 0, total: 1000 },
-        INR: { locked: 0, total: 10000 },
-      };
-    }
-    return this.BALANCES[userId];
+    return (
+      this.BALANCES[userId] ?? {
+        AXIS: { locked: 0, total: this.defaultBalance.AXIS },
+        INR: { locked: 0, total: this.defaultBalance.INR },
+      }
+    );
   };
 
+  getAllBalances = () => ({ lastSeq: this.lastSeq, balances: this.BALANCES });
+
+  /** amount in paise */
   addUserBalance = (userId: string, amount: number) => {
-    const balance = this.getUserBalance(userId);
-    this.BALANCES[userId] = {
-      ...balance,
-      INR: {
-        ...balance.INR,
-        total: balance.INR.total + amount,
-      },
-    };
+    if (!Number.isSafeInteger(amount) || amount <= 0) return false;
+    const balance = this.ensureBalance(userId);
+    balance.INR.total += amount;
+    this.ledger(userId, "INR", amount, "deposit", this.ctx?.seq ?? "untracked");
     return true;
   };
 
@@ -606,7 +758,7 @@ class EngineStore {
   };
 
   calculateFinalPriceWithLeverage = (userId: string, price: number, qty: number) => {
-    const balance = this.getUserBalance(userId);
+    const balance = this.ensureBalance(userId);
 
     // 1 = 1x || 2 = 2x and so on
     let leverage = 0;
@@ -739,47 +891,6 @@ class EngineStore {
     }
   };
 
-  // ---------------------------------------------------------------------------
-  // Snapshot persistence (made durable in Phase 3)
-  // ---------------------------------------------------------------------------
-
-  backupData = () => {
-    fs.writeFileSync("./orderbook.json", JSON.stringify(this.USERORDERBOOK));
-    fs.writeFileSync("./balances.json", JSON.stringify(this.BALANCES));
-    fs.writeFileSync("./orders.json", JSON.stringify(this.ORDERS));
-    fs.writeFileSync("./fills.json", JSON.stringify(this.FILLS));
-    fs.writeFileSync("./positions.json", JSON.stringify(this.POSITIONS));
-    fs.writeFileSync("./positions-maps.json", JSON.stringify(this.POSITIONS_MAPS));
-  };
-
-  readBackupData = () => {
-    try {
-      const read = (f: string) => JSON.parse(fs.readFileSync(f).toString());
-      return {
-        USERORDERBOOK: read("./orderbook.json"),
-        BALANCES: read("./balances.json"),
-        ORDERS: read("./orders.json"),
-        FILLS: read("./fills.json"),
-        POSITIONS: read("./positions.json"),
-        POSITIONS_MAPS: read("./positions-maps.json"),
-      };
-    } catch {
-      return {
-        USERORDERBOOK: {
-          AXIS: { bids: {}, asks: {}, lastTradedPrice: 0 },
-          TATA: { bids: {}, asks: {}, lastTradedPrice: 0 },
-        },
-        BALANCES: {},
-        ORDERS: [],
-        FILLS: [],
-        POSITIONS: [],
-        POSITIONS_MAPS: {
-          LONG: {},
-          SHORT: {},
-        },
-      };
-    }
-  };
 }
 
 export const engineStore = EngineStore.getInstance();

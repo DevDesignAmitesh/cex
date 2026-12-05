@@ -33,7 +33,7 @@ export type OrderAvgAggregateOutputType = {
 }
 
 export type OrderSumAggregateOutputType = {
-  price: number | null
+  price: bigint | null
   qty: number | null
   filledQty: number | null
 }
@@ -42,12 +42,13 @@ export type OrderMinAggregateOutputType = {
   id: string | null
   userId: string | null
   market: $Enums.orderMarket | null
-  price: number | null
+  price: bigint | null
   qty: number | null
   filledQty: number | null
   side: $Enums.orderSide | null
   type: $Enums.orderType | null
   status: $Enums.orderStatus | null
+  seq: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -56,12 +57,13 @@ export type OrderMaxAggregateOutputType = {
   id: string | null
   userId: string | null
   market: $Enums.orderMarket | null
-  price: number | null
+  price: bigint | null
   qty: number | null
   filledQty: number | null
   side: $Enums.orderSide | null
   type: $Enums.orderType | null
   status: $Enums.orderStatus | null
+  seq: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -76,6 +78,7 @@ export type OrderCountAggregateOutputType = {
   side: number
   type: number
   status: number
+  seq: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -104,6 +107,7 @@ export type OrderMinAggregateInputType = {
   side?: true
   type?: true
   status?: true
+  seq?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -118,6 +122,7 @@ export type OrderMaxAggregateInputType = {
   side?: true
   type?: true
   status?: true
+  seq?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -132,6 +137,7 @@ export type OrderCountAggregateInputType = {
   side?: true
   type?: true
   status?: true
+  seq?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -227,12 +233,13 @@ export type OrderGroupByOutputType = {
   id: string
   userId: string
   market: $Enums.orderMarket
-  price: number
+  price: bigint
   qty: number
   filledQty: number
   side: $Enums.orderSide
   type: $Enums.orderType
   status: $Enums.orderStatus
+  seq: string | null
   createdAt: Date
   updatedAt: Date
   _count: OrderCountAggregateOutputType | null
@@ -264,12 +271,13 @@ export type OrderWhereInput = {
   id?: Prisma.StringFilter<"Order"> | string
   userId?: Prisma.StringFilter<"Order"> | string
   market?: Prisma.EnumorderMarketFilter<"Order"> | $Enums.orderMarket
-  price?: Prisma.IntFilter<"Order"> | number
+  price?: Prisma.BigIntFilter<"Order"> | bigint | number
   qty?: Prisma.IntFilter<"Order"> | number
   filledQty?: Prisma.IntFilter<"Order"> | number
   side?: Prisma.EnumorderSideFilter<"Order"> | $Enums.orderSide
   type?: Prisma.EnumorderTypeFilter<"Order"> | $Enums.orderType
   status?: Prisma.EnumorderStatusFilter<"Order"> | $Enums.orderStatus
+  seq?: Prisma.StringNullableFilter<"Order"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -288,6 +296,7 @@ export type OrderOrderByWithRelationInput = {
   side?: Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  seq?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -303,12 +312,13 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
   userId?: Prisma.StringFilter<"Order"> | string
   market?: Prisma.EnumorderMarketFilter<"Order"> | $Enums.orderMarket
-  price?: Prisma.IntFilter<"Order"> | number
+  price?: Prisma.BigIntFilter<"Order"> | bigint | number
   qty?: Prisma.IntFilter<"Order"> | number
   filledQty?: Prisma.IntFilter<"Order"> | number
   side?: Prisma.EnumorderSideFilter<"Order"> | $Enums.orderSide
   type?: Prisma.EnumorderTypeFilter<"Order"> | $Enums.orderType
   status?: Prisma.EnumorderStatusFilter<"Order"> | $Enums.orderStatus
+  seq?: Prisma.StringNullableFilter<"Order"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -327,6 +337,7 @@ export type OrderOrderByWithAggregationInput = {
   side?: Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  seq?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.OrderCountOrderByAggregateInput
@@ -343,12 +354,13 @@ export type OrderScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Order"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Order"> | string
   market?: Prisma.EnumorderMarketWithAggregatesFilter<"Order"> | $Enums.orderMarket
-  price?: Prisma.IntWithAggregatesFilter<"Order"> | number
+  price?: Prisma.BigIntWithAggregatesFilter<"Order"> | bigint | number
   qty?: Prisma.IntWithAggregatesFilter<"Order"> | number
   filledQty?: Prisma.IntWithAggregatesFilter<"Order"> | number
   side?: Prisma.EnumorderSideWithAggregatesFilter<"Order"> | $Enums.orderSide
   type?: Prisma.EnumorderTypeWithAggregatesFilter<"Order"> | $Enums.orderType
   status?: Prisma.EnumorderStatusWithAggregatesFilter<"Order"> | $Enums.orderStatus
+  seq?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
 }
@@ -356,12 +368,13 @@ export type OrderScalarWhereWithAggregatesInput = {
 export type OrderCreateInput = {
   id?: string
   market: $Enums.orderMarket
-  price: number
+  price: bigint | number
   qty: number
   filledQty: number
   side: $Enums.orderSide
   type: $Enums.orderType
   status: $Enums.orderStatus
+  seq?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutOrdersInput
@@ -374,12 +387,13 @@ export type OrderUncheckedCreateInput = {
   id?: string
   userId: string
   market: $Enums.orderMarket
-  price: number
+  price: bigint | number
   qty: number
   filledQty: number
   side: $Enums.orderSide
   type: $Enums.orderType
   status: $Enums.orderStatus
+  seq?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   makerFills?: Prisma.FillUncheckedCreateNestedManyWithoutMakerOrderInput
@@ -390,12 +404,13 @@ export type OrderUncheckedCreateInput = {
 export type OrderUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   market?: Prisma.EnumorderMarketFieldUpdateOperationsInput | $Enums.orderMarket
-  price?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   qty?: Prisma.IntFieldUpdateOperationsInput | number
   filledQty?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumorderSideFieldUpdateOperationsInput | $Enums.orderSide
   type?: Prisma.EnumorderTypeFieldUpdateOperationsInput | $Enums.orderType
   status?: Prisma.EnumorderStatusFieldUpdateOperationsInput | $Enums.orderStatus
+  seq?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -408,12 +423,13 @@ export type OrderUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   market?: Prisma.EnumorderMarketFieldUpdateOperationsInput | $Enums.orderMarket
-  price?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   qty?: Prisma.IntFieldUpdateOperationsInput | number
   filledQty?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumorderSideFieldUpdateOperationsInput | $Enums.orderSide
   type?: Prisma.EnumorderTypeFieldUpdateOperationsInput | $Enums.orderType
   status?: Prisma.EnumorderStatusFieldUpdateOperationsInput | $Enums.orderStatus
+  seq?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   makerFills?: Prisma.FillUncheckedUpdateManyWithoutMakerOrderNestedInput
@@ -425,12 +441,13 @@ export type OrderCreateManyInput = {
   id?: string
   userId: string
   market: $Enums.orderMarket
-  price: number
+  price: bigint | number
   qty: number
   filledQty: number
   side: $Enums.orderSide
   type: $Enums.orderType
   status: $Enums.orderStatus
+  seq?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -438,12 +455,13 @@ export type OrderCreateManyInput = {
 export type OrderUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   market?: Prisma.EnumorderMarketFieldUpdateOperationsInput | $Enums.orderMarket
-  price?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   qty?: Prisma.IntFieldUpdateOperationsInput | number
   filledQty?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumorderSideFieldUpdateOperationsInput | $Enums.orderSide
   type?: Prisma.EnumorderTypeFieldUpdateOperationsInput | $Enums.orderType
   status?: Prisma.EnumorderStatusFieldUpdateOperationsInput | $Enums.orderStatus
+  seq?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -452,12 +470,13 @@ export type OrderUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   market?: Prisma.EnumorderMarketFieldUpdateOperationsInput | $Enums.orderMarket
-  price?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   qty?: Prisma.IntFieldUpdateOperationsInput | number
   filledQty?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumorderSideFieldUpdateOperationsInput | $Enums.orderSide
   type?: Prisma.EnumorderTypeFieldUpdateOperationsInput | $Enums.orderType
   status?: Prisma.EnumorderStatusFieldUpdateOperationsInput | $Enums.orderStatus
+  seq?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -482,6 +501,7 @@ export type OrderCountOrderByAggregateInput = {
   side?: Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  seq?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -502,6 +522,7 @@ export type OrderMaxOrderByAggregateInput = {
   side?: Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  seq?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -516,6 +537,7 @@ export type OrderMinOrderByAggregateInput = {
   side?: Prisma.SortOrder
   type?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  seq?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -577,6 +599,14 @@ export type EnumorderMarketFieldUpdateOperationsInput = {
   set?: $Enums.orderMarket
 }
 
+export type BigIntFieldUpdateOperationsInput = {
+  set?: bigint | number
+  increment?: bigint | number
+  decrement?: bigint | number
+  multiply?: bigint | number
+  divide?: bigint | number
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
@@ -595,6 +625,10 @@ export type EnumorderTypeFieldUpdateOperationsInput = {
 
 export type EnumorderStatusFieldUpdateOperationsInput = {
   set?: $Enums.orderStatus
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type OrderCreateNestedOneWithoutMakerFillsInput = {
@@ -642,12 +676,13 @@ export type OrderUpdateOneRequiredWithoutPositionsNestedInput = {
 export type OrderCreateWithoutUserInput = {
   id?: string
   market: $Enums.orderMarket
-  price: number
+  price: bigint | number
   qty: number
   filledQty: number
   side: $Enums.orderSide
   type: $Enums.orderType
   status: $Enums.orderStatus
+  seq?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   makerFills?: Prisma.FillCreateNestedManyWithoutMakerOrderInput
@@ -658,12 +693,13 @@ export type OrderCreateWithoutUserInput = {
 export type OrderUncheckedCreateWithoutUserInput = {
   id?: string
   market: $Enums.orderMarket
-  price: number
+  price: bigint | number
   qty: number
   filledQty: number
   side: $Enums.orderSide
   type: $Enums.orderType
   status: $Enums.orderStatus
+  seq?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   makerFills?: Prisma.FillUncheckedCreateNestedManyWithoutMakerOrderInput
@@ -704,12 +740,13 @@ export type OrderScalarWhereInput = {
   id?: Prisma.StringFilter<"Order"> | string
   userId?: Prisma.StringFilter<"Order"> | string
   market?: Prisma.EnumorderMarketFilter<"Order"> | $Enums.orderMarket
-  price?: Prisma.IntFilter<"Order"> | number
+  price?: Prisma.BigIntFilter<"Order"> | bigint | number
   qty?: Prisma.IntFilter<"Order"> | number
   filledQty?: Prisma.IntFilter<"Order"> | number
   side?: Prisma.EnumorderSideFilter<"Order"> | $Enums.orderSide
   type?: Prisma.EnumorderTypeFilter<"Order"> | $Enums.orderType
   status?: Prisma.EnumorderStatusFilter<"Order"> | $Enums.orderStatus
+  seq?: Prisma.StringNullableFilter<"Order"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
 }
@@ -717,12 +754,13 @@ export type OrderScalarWhereInput = {
 export type OrderCreateWithoutMakerFillsInput = {
   id?: string
   market: $Enums.orderMarket
-  price: number
+  price: bigint | number
   qty: number
   filledQty: number
   side: $Enums.orderSide
   type: $Enums.orderType
   status: $Enums.orderStatus
+  seq?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutOrdersInput
@@ -734,12 +772,13 @@ export type OrderUncheckedCreateWithoutMakerFillsInput = {
   id?: string
   userId: string
   market: $Enums.orderMarket
-  price: number
+  price: bigint | number
   qty: number
   filledQty: number
   side: $Enums.orderSide
   type: $Enums.orderType
   status: $Enums.orderStatus
+  seq?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   takerFills?: Prisma.FillUncheckedCreateNestedManyWithoutTakerOrderInput
@@ -754,12 +793,13 @@ export type OrderCreateOrConnectWithoutMakerFillsInput = {
 export type OrderCreateWithoutTakerFillsInput = {
   id?: string
   market: $Enums.orderMarket
-  price: number
+  price: bigint | number
   qty: number
   filledQty: number
   side: $Enums.orderSide
   type: $Enums.orderType
   status: $Enums.orderStatus
+  seq?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutOrdersInput
@@ -771,12 +811,13 @@ export type OrderUncheckedCreateWithoutTakerFillsInput = {
   id?: string
   userId: string
   market: $Enums.orderMarket
-  price: number
+  price: bigint | number
   qty: number
   filledQty: number
   side: $Enums.orderSide
   type: $Enums.orderType
   status: $Enums.orderStatus
+  seq?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   makerFills?: Prisma.FillUncheckedCreateNestedManyWithoutMakerOrderInput
@@ -802,12 +843,13 @@ export type OrderUpdateToOneWithWhereWithoutMakerFillsInput = {
 export type OrderUpdateWithoutMakerFillsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   market?: Prisma.EnumorderMarketFieldUpdateOperationsInput | $Enums.orderMarket
-  price?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   qty?: Prisma.IntFieldUpdateOperationsInput | number
   filledQty?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumorderSideFieldUpdateOperationsInput | $Enums.orderSide
   type?: Prisma.EnumorderTypeFieldUpdateOperationsInput | $Enums.orderType
   status?: Prisma.EnumorderStatusFieldUpdateOperationsInput | $Enums.orderStatus
+  seq?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -819,12 +861,13 @@ export type OrderUncheckedUpdateWithoutMakerFillsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   market?: Prisma.EnumorderMarketFieldUpdateOperationsInput | $Enums.orderMarket
-  price?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   qty?: Prisma.IntFieldUpdateOperationsInput | number
   filledQty?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumorderSideFieldUpdateOperationsInput | $Enums.orderSide
   type?: Prisma.EnumorderTypeFieldUpdateOperationsInput | $Enums.orderType
   status?: Prisma.EnumorderStatusFieldUpdateOperationsInput | $Enums.orderStatus
+  seq?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   takerFills?: Prisma.FillUncheckedUpdateManyWithoutTakerOrderNestedInput
@@ -845,12 +888,13 @@ export type OrderUpdateToOneWithWhereWithoutTakerFillsInput = {
 export type OrderUpdateWithoutTakerFillsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   market?: Prisma.EnumorderMarketFieldUpdateOperationsInput | $Enums.orderMarket
-  price?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   qty?: Prisma.IntFieldUpdateOperationsInput | number
   filledQty?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumorderSideFieldUpdateOperationsInput | $Enums.orderSide
   type?: Prisma.EnumorderTypeFieldUpdateOperationsInput | $Enums.orderType
   status?: Prisma.EnumorderStatusFieldUpdateOperationsInput | $Enums.orderStatus
+  seq?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -862,12 +906,13 @@ export type OrderUncheckedUpdateWithoutTakerFillsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   market?: Prisma.EnumorderMarketFieldUpdateOperationsInput | $Enums.orderMarket
-  price?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   qty?: Prisma.IntFieldUpdateOperationsInput | number
   filledQty?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumorderSideFieldUpdateOperationsInput | $Enums.orderSide
   type?: Prisma.EnumorderTypeFieldUpdateOperationsInput | $Enums.orderType
   status?: Prisma.EnumorderStatusFieldUpdateOperationsInput | $Enums.orderStatus
+  seq?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   makerFills?: Prisma.FillUncheckedUpdateManyWithoutMakerOrderNestedInput
@@ -877,12 +922,13 @@ export type OrderUncheckedUpdateWithoutTakerFillsInput = {
 export type OrderCreateWithoutPositionsInput = {
   id?: string
   market: $Enums.orderMarket
-  price: number
+  price: bigint | number
   qty: number
   filledQty: number
   side: $Enums.orderSide
   type: $Enums.orderType
   status: $Enums.orderStatus
+  seq?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutOrdersInput
@@ -894,12 +940,13 @@ export type OrderUncheckedCreateWithoutPositionsInput = {
   id?: string
   userId: string
   market: $Enums.orderMarket
-  price: number
+  price: bigint | number
   qty: number
   filledQty: number
   side: $Enums.orderSide
   type: $Enums.orderType
   status: $Enums.orderStatus
+  seq?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   makerFills?: Prisma.FillUncheckedCreateNestedManyWithoutMakerOrderInput
@@ -925,12 +972,13 @@ export type OrderUpdateToOneWithWhereWithoutPositionsInput = {
 export type OrderUpdateWithoutPositionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   market?: Prisma.EnumorderMarketFieldUpdateOperationsInput | $Enums.orderMarket
-  price?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   qty?: Prisma.IntFieldUpdateOperationsInput | number
   filledQty?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumorderSideFieldUpdateOperationsInput | $Enums.orderSide
   type?: Prisma.EnumorderTypeFieldUpdateOperationsInput | $Enums.orderType
   status?: Prisma.EnumorderStatusFieldUpdateOperationsInput | $Enums.orderStatus
+  seq?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutOrdersNestedInput
@@ -942,12 +990,13 @@ export type OrderUncheckedUpdateWithoutPositionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   market?: Prisma.EnumorderMarketFieldUpdateOperationsInput | $Enums.orderMarket
-  price?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   qty?: Prisma.IntFieldUpdateOperationsInput | number
   filledQty?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumorderSideFieldUpdateOperationsInput | $Enums.orderSide
   type?: Prisma.EnumorderTypeFieldUpdateOperationsInput | $Enums.orderType
   status?: Prisma.EnumorderStatusFieldUpdateOperationsInput | $Enums.orderStatus
+  seq?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   makerFills?: Prisma.FillUncheckedUpdateManyWithoutMakerOrderNestedInput
@@ -957,12 +1006,13 @@ export type OrderUncheckedUpdateWithoutPositionsInput = {
 export type OrderCreateManyUserInput = {
   id?: string
   market: $Enums.orderMarket
-  price: number
+  price: bigint | number
   qty: number
   filledQty: number
   side: $Enums.orderSide
   type: $Enums.orderType
   status: $Enums.orderStatus
+  seq?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -970,12 +1020,13 @@ export type OrderCreateManyUserInput = {
 export type OrderUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   market?: Prisma.EnumorderMarketFieldUpdateOperationsInput | $Enums.orderMarket
-  price?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   qty?: Prisma.IntFieldUpdateOperationsInput | number
   filledQty?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumorderSideFieldUpdateOperationsInput | $Enums.orderSide
   type?: Prisma.EnumorderTypeFieldUpdateOperationsInput | $Enums.orderType
   status?: Prisma.EnumorderStatusFieldUpdateOperationsInput | $Enums.orderStatus
+  seq?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   makerFills?: Prisma.FillUpdateManyWithoutMakerOrderNestedInput
@@ -986,12 +1037,13 @@ export type OrderUpdateWithoutUserInput = {
 export type OrderUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   market?: Prisma.EnumorderMarketFieldUpdateOperationsInput | $Enums.orderMarket
-  price?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   qty?: Prisma.IntFieldUpdateOperationsInput | number
   filledQty?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumorderSideFieldUpdateOperationsInput | $Enums.orderSide
   type?: Prisma.EnumorderTypeFieldUpdateOperationsInput | $Enums.orderType
   status?: Prisma.EnumorderStatusFieldUpdateOperationsInput | $Enums.orderStatus
+  seq?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   makerFills?: Prisma.FillUncheckedUpdateManyWithoutMakerOrderNestedInput
@@ -1002,12 +1054,13 @@ export type OrderUncheckedUpdateWithoutUserInput = {
 export type OrderUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   market?: Prisma.EnumorderMarketFieldUpdateOperationsInput | $Enums.orderMarket
-  price?: Prisma.IntFieldUpdateOperationsInput | number
+  price?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   qty?: Prisma.IntFieldUpdateOperationsInput | number
   filledQty?: Prisma.IntFieldUpdateOperationsInput | number
   side?: Prisma.EnumorderSideFieldUpdateOperationsInput | $Enums.orderSide
   type?: Prisma.EnumorderTypeFieldUpdateOperationsInput | $Enums.orderType
   status?: Prisma.EnumorderStatusFieldUpdateOperationsInput | $Enums.orderStatus
+  seq?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1071,6 +1124,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   side?: boolean
   type?: boolean
   status?: boolean
+  seq?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1090,6 +1144,7 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   side?: boolean
   type?: boolean
   status?: boolean
+  seq?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1105,6 +1160,7 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   side?: boolean
   type?: boolean
   status?: boolean
+  seq?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1120,11 +1176,12 @@ export type OrderSelectScalar = {
   side?: boolean
   type?: boolean
   status?: boolean
+  seq?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "market" | "price" | "qty" | "filledQty" | "side" | "type" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "market" | "price" | "qty" | "filledQty" | "side" | "type" | "status" | "seq" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   makerFills?: boolean | Prisma.Order$makerFillsArgs<ExtArgs>
@@ -1151,12 +1208,19 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     id: string
     userId: string
     market: $Enums.orderMarket
-    price: number
+    /**
+     * paise
+     */
+    price: bigint
     qty: number
     filledQty: number
     side: $Enums.orderSide
     type: $Enums.orderType
     status: $Enums.orderStatus
+    /**
+     * engine journal entry that created the order (FIFO order on recovery)
+     */
+    seq: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["order"]>
@@ -1589,12 +1653,13 @@ export interface OrderFieldRefs {
   readonly id: Prisma.FieldRef<"Order", 'String'>
   readonly userId: Prisma.FieldRef<"Order", 'String'>
   readonly market: Prisma.FieldRef<"Order", 'orderMarket'>
-  readonly price: Prisma.FieldRef<"Order", 'Int'>
+  readonly price: Prisma.FieldRef<"Order", 'BigInt'>
   readonly qty: Prisma.FieldRef<"Order", 'Int'>
   readonly filledQty: Prisma.FieldRef<"Order", 'Int'>
   readonly side: Prisma.FieldRef<"Order", 'orderSide'>
   readonly type: Prisma.FieldRef<"Order", 'orderType'>
   readonly status: Prisma.FieldRef<"Order", 'orderStatus'>
+  readonly seq: Prisma.FieldRef<"Order", 'String'>
   readonly createdAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Order", 'DateTime'>
 }

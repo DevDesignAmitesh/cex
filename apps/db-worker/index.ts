@@ -1,13 +1,19 @@
 import { prisma } from "@repo/db/db";
 import { redisManager } from "@repo/redis/redis";
 import {
+  compareStreamIds,
+  DB_CHECKPOINT_KEY,
   DB_WORKER_STREAM_CONFIGS,
+  type BalanceKey,
+  type EngineCommandEvent,
   type RedisDbQueueData,
 } from "@repo/common/common";
 
 const { stream, group_name, consumer_grp } = DB_WORKER_STREAM_CONFIGS;
 
 async function handle(parsedResponse: RedisDbQueueData) {
+  // "cancel_order" / "create_order_fills_position": events of the Phase 1-2
+  // engine. Still understood so a deploy can drain what is left in the stream.
   if (parsedResponse.type === "cancel_order") {
     const { userId, orderId } = parsedResponse.data;
 
@@ -24,7 +30,9 @@ async function handle(parsedResponse: RedisDbQueueData) {
 
     // TODO: find a way to optimize it (as its doing one by one)
     await prisma.$transaction(async (tx) => {
-      const { filledQty, id, market, price, qty, side, status, type, userId } = order;
+      const { filledQty, id, market, qty, side, status, type, userId, seq } = order;
+      // legacy event from the old engine: prices are whole RUPEES -> paise
+      const price = BigInt(Math.round(order.price * 100));
 
       // upsert: replaying the same event is harmless
       await tx.order.upsert({
@@ -38,6 +46,8 @@ async function handle(parsedResponse: RedisDbQueueData) {
         create: {
           id,
           userId,
+          seq,
+          createdAt: new Date(order.createdAt),
           filledQty,
           price,
           market,
@@ -51,14 +61,15 @@ async function handle(parsedResponse: RedisDbQueueData) {
       // skipDuplicates: a fill that is already stored (replay) is ignored
       if (fills.length > 0) {
         await tx.fill.createMany({
-          data: fills.map(({ askedQty, asset, filledQty, id, makerId, makerOrderId, price, side, takerId, takerOrderId, type }) => ({
+          data: fills.map(({ askedQty, asset, filledQty, id, makerId, makerOrderId, price, side, takerId, takerOrderId, type, createdAt }) => ({
             id,
+            createdAt: new Date(createdAt),
             askedQty,
             makerId,
             takerId,
             makerOrderId,
             takerOrderId,
-            price,
+            price: BigInt(Math.round(price * 100)),
             filledQty,
             asset,
             side,
@@ -88,9 +99,92 @@ async function handle(parsedResponse: RedisDbQueueData) {
       }
     });
   }
+  if (parsedResponse.type === "engine_command") {
+    await applyCommand(parsedResponse.data);
+  }
   // "order_book" events are for the ws server only
 }
 
+/**
+ * One engine command = one transaction: its orders, fills, balances, ledger
+ * lines and the checkpoint. So Postgres always holds a state "as of" some
+ * journal seq, which is what the engine rebuilds from if its snapshot is lost.
+ * Replays (engine crash) are skipped by the checkpoint check, and every write
+ * is idempotent anyway (upserts, deterministic ids, skipDuplicates).
+ */
+async function applyCommand(event: EngineCommandEvent) {
+  const applied = await prisma.$transaction(async (tx) => {
+    const current = await tx.engineCheckpoint.findUnique({ where: { id: 1 } });
+    if (current && compareStreamIds(current.seq, event.seq) >= 0) return false; // already in
+
+    // orders before fills (foreign keys)
+    for (const order of event.orders) {
+      const { filledQty, id, market, qty, side, status, type, userId, seq } = order;
+      const price = BigInt(order.price);
+      await tx.order.upsert({
+        where: { id },
+        update: { filledQty, price, qty, status },
+        create: { id, userId, seq, market, price, qty, filledQty, side, status, type, createdAt: new Date(order.createdAt) },
+      });
+    }
+
+    if (event.fills.length > 0) {
+      await tx.fill.createMany({
+        data: event.fills.map((f) => ({
+          id: f.id,
+          askedQty: f.askedQty,
+          filledQty: f.filledQty,
+          makerId: f.makerId,
+          takerId: f.takerId,
+          makerOrderId: f.makerOrderId,
+          takerOrderId: f.takerOrderId,
+          price: BigInt(f.price),
+          asset: f.asset,
+          side: f.side,
+          type: f.type,
+          createdAt: new Date(f.createdAt),
+        })),
+        skipDuplicates: true,
+      });
+    }
+
+    for (const [userId, balance] of Object.entries(event.balances)) {
+      for (const asset of ["INR", "AXIS"] as BalanceKey[]) {
+        const values = { total: BigInt(balance[asset].total), locked: BigInt(balance[asset].locked), seq: event.seq };
+        await tx.balance.upsert({
+          where: { userId_asset: { userId, asset } },
+          update: values,
+          create: { userId, asset, ...values },
+        });
+      }
+    }
+
+    if (event.lines.length > 0) {
+      await tx.ledgerEntry.createMany({
+        data: event.lines.map((l) => ({
+          id: l.id,
+          userId: l.userId,
+          asset: l.asset,
+          delta: BigInt(l.delta),
+          reason: l.reason,
+          refId: l.refId,
+          seq: event.seq,
+          createdAt: new Date(event.ts),
+        })),
+        skipDuplicates: true,
+      });
+    }
+
+    await tx.engineCheckpoint.upsert({
+      where: { id: 1 },
+      update: { seq: event.seq, lastTradedPrice: event.lastTradedPrice },
+      create: { id: 1, seq: event.seq, lastTradedPrice: event.lastTradedPrice },
+    });
+    return true;
+  });
+  // tells the engine how far it may trim its journal
+  if (applied) await redisManager.set(DB_CHECKPOINT_KEY, event.seq);
+}
 const MAX_ATTEMPTS = 3;
 
 /** Write one event. Retries a few times, then parks it in common-stream-dlq. Never throws. */

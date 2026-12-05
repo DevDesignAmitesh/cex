@@ -4,6 +4,8 @@
 //                       numbering) that the test guards; all of these were fixed in Phase 1.
 // `test.failing(...)` = KNOWN BUG not fixed yet. Bun reports it as passing while the
 //                       bug exists; once fixed it fails the run -> make it `test(...)`.
+import { readLegacyFiles } from "../persistence";
+import { engineStore } from "../engine-store";
 import { beforeEach, describe, expect, test } from "bun:test";
 import {
   addBalance,
@@ -134,11 +136,19 @@ describe("matching", () => {
     expect(lastOrder("a1")).toMatchObject({ qty: 15, filledQty: 10, status: "PARTIAL_FILLED" });
   });
 
-  test("#10 best ask is the LOWEST price even with fractional prices", () => {
-    placeOrder({ userId: "m1", orderId: "m1-o", side: "SELL", price: 10.5, qty: 1 });
-    placeOrder({ userId: "m2", orderId: "m2-o", side: "SELL", price: 10.2, qty: 1 });
-    placeOrder({ userId: "t1", orderId: "t1-o", side: "BUY", price: 11, qty: 1 });
+  test("#10 best ask is the LOWEST price (10.50 vs 10.20 INR, in paise)", () => {
+    placeOrder({ userId: "m1", orderId: "m1-o", side: "SELL", price: 1050, qty: 1 });
+    placeOrder({ userId: "m2", orderId: "m2-o", side: "SELL", price: 1020, qty: 1 });
+    placeOrder({ userId: "t1", orderId: "t1-o", side: "BUY", price: 1100, qty: 1 });
     expect(bal("m2").AXIS.total).toBe(DEFAULT_AXIS - 1);
+  });
+
+  test("Phase 3: money is never a float: non-integer price/qty is rejected", () => {
+    const r1 = placeOrder({ userId: "m1", orderId: "m1-o", side: "SELL", price: 10.5, qty: 1 }) as any;
+    const r2 = placeOrder({ userId: "m1", orderId: "m1-p", side: "SELL", price: 10, qty: 1.5 }) as any;
+    expect(r1.ok).toBe(false);
+    expect(r2.ok).toBe(false);
+    expect(state().ORDERS).toEqual([]);
   });
 
   test("#12 an order does not match the same user's resting order", () => {
@@ -186,20 +196,27 @@ describe("cancel", () => {
     expect((cancelOrder("alice", "a1") as any).ok).toBe(false);
   });
 
-  test("#5 cancel emits exactly one cancel_order event", () => {
+  test("#5 cancel emits exactly one DB event, with the order CANCELLED", () => {
     placeOrder({ userId: "alice", orderId: "a1", side: "BUY", price: 100, qty: 10 });
     globalThis.__published.length = 0;
     cancelOrder("alice", "a1");
-    const cancels = globalThis.__published.filter((p: any) => p.data?.data?.type === "cancel_order");
-    expect(cancels.length).toBe(1);
+    // Phase 3: one engine_command event per command (was: one cancel_order event)
+    const events = globalThis.__published.filter((p: any) => p.data?.data?.type !== "order_book");
+    expect(events.length).toBe(1);
+    const ev = (events[0] as any).data.data;
+    expect(ev.type).toBe("engine_command");
+    expect(ev.data.orders.map((o: any) => [o.id, o.status])).toEqual([["a1", "CANCELLED"]]);
   });
 
-  test("#6 a taker filling across two levels never emits cancel_order", () => {
+  test("#6 a taker filling across two levels never cancels anything", () => {
     placeOrder({ userId: "m1", orderId: "m1-o", side: "SELL", price: 100, qty: 5 });
     placeOrder({ userId: "m2", orderId: "m2-o", side: "SELL", price: 101, qty: 5 });
     placeOrder({ userId: "t1", orderId: "t1-o", side: "BUY", price: 101, qty: 10 });
-    const cancels = globalThis.__published.filter((p: any) => p.data?.data?.type === "cancel_order");
-    expect(cancels.length).toBe(0);
+    const statuses = globalThis.__published
+      .map((p: any) => p.data.data)
+      .filter((e: any) => e.type === "engine_command")
+      .flatMap((e: any) => e.data.orders.map((o: any) => o.status));
+    expect(statuses).not.toContain("CANCELLED");
   });
 });
 
@@ -341,20 +358,21 @@ describe("loading snapshots written by the old engine", () => {
     expect(s.BALANCES.alice.INR.locked).toBe(0);
   });
 
-  test("the snapshot committed in apps/engine loads into a consistent state", async () => {
-    const dir = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
-    const read = async (f: string) => JSON.parse(await Bun.file(`${dir}/${f}`).text());
+  test("Phase 3: the old engine's JSON files are imported (rupees -> paise) into a consistent state", async () => {
+    // test/fixtures/legacy = the files that used to be committed in apps/engine
+    const dir = new URL("./fixtures/legacy", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+    const legacy = readLegacyFiles(dir)!;
+    expect(legacy).not.toBeNull();
+    expect(legacy.lastSeq).toBe("0-0");
+
+    engineStore.importState(legacy);
     const s: any = state();
-    s.ORDERS = await read("orders.json");
-    s.BALANCES = await read("balances.json");
-    s.USERORDERBOOK = await read("orderbook.json");
-    s.FILLS = await read("fills.json");
     expect(s.ORDERS.length).toBeGreaterThan(0);
-    // as committed, the lock of the open order was wiped by bug #4
-    expect(consistencyViolations()).not.toEqual([]);
-
-    repair();
-
+    // OPEN buy 10 @ 10 INR -> price 1000 paise, locks 10 000 paise (the files said locked: 0, bug #4)
+    expect(s.ORDERS[0].price).toBe(1000);
+    const user = s.ORDERS[0].userId;
+    expect(s.BALANCES[user].INR.total).toBe(10000 * 100);
+    expect(s.BALANCES[user].INR.locked).toBe(10 * 1000);
     expect(consistencyViolations()).toEqual([]);
     for (const level of Object.values(s.USERORDERBOOK.AXIS.bids) as any[]) {
       for (const u of level.users) expect(typeof u.orderId).toBe("string");

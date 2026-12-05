@@ -1,4 +1,5 @@
 import type { EngineResponse, RedisQueueData } from "@repo/common/common";
+import { engineStore } from "./engine-store";
 import { addUserBalance, createOrder, deleteOrder, getDepth, getFills, getOrder, getOrders, getTrades, getUserBalance } from "./utils";
 
 export function engineRequestHandler(
@@ -41,6 +42,14 @@ export function engineRequestHandler(
     engineResponse = addUserBalance(parsedResponse);
   }
   
+  if (parsedResponse.type === "get_all_balances") {
+    engineResponse = {
+      clientId: parsedResponse.clientId,
+      ok: true,
+      data: { message: "balances", data: engineStore.getAllBalances() },
+    };
+  }
+
   if (parsedResponse.type === "get_trades") {
     engineResponse = getTrades(parsedResponse);
   }

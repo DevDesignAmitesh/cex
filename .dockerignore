@@ -36,3 +36,11 @@ dockerfiles
 .vscode
 .idea
 *.swp
+# Engine state never goes into an image (it lives in the engine_data volume)
+apps/engine/data
+apps/engine/*.json
+!apps/engine/package.json
+!apps/engine/tsconfig.json
+
+# Local notes
+claude-data

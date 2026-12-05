@@ -9,4 +9,7 @@ echo "Running Prisma generate..."
 bun run db:generate
 
 echo "Starting engine backend..."
-bun run engine:run
+# exec + run index.ts directly: the engine itself receives SIGTERM and writes a
+# final snapshot (not needed for correctness, the journal is, but faster boots)
+cd apps/engine
+exec bun run index.ts

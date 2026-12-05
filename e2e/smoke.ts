@@ -129,12 +129,15 @@ ws.close();
 // =====================================================================
 const ROOT = resolve(import.meta.dir, "..");
 const spawned: { kill: () => void }[] = [];
+const respawnCount: Record<string, number> = {};
+let engineProc: { kill: (sig?: number) => void; exited: Promise<number> } | undefined;
 const respawn = (name: string, cwd: string, entry: string) => {
+  const n = (respawnCount[name] = (respawnCount[name] ?? 0) + 1);
   const p = Bun.spawn([process.execPath, "run", entry], {
     cwd,
     env: process.env,
-    stdout: Bun.file(`${process.env.LOGDIR}/${name}-respawned.log`),
-    stderr: Bun.file(`${process.env.LOGDIR}/${name}-respawned.err.log`),
+    stdout: Bun.file(`${process.env.LOGDIR}/${name}-respawned-${n}.log`),
+    stderr: Bun.file(`${process.env.LOGDIR}/${name}-respawned-${n}.err.log`),
   });
   spawned.push(p);
   return p;
@@ -232,15 +235,16 @@ const statusCounts = (rs: { status: number }[]) =>
   }
   await sleep(1000);
   const rowsWhileDown = psql(
-    `select coalesce(json_agg(price order by price), '[]') from "Order" where "userId" = '${users.carol!.id}' and price in (3,4,5)`,
+    `select coalesce(json_agg(price order by price), '[]') from "Order" where "userId" = '${users.carol!.id}' and price in (3,4,5,300,400,500)`,
   );
   respawn("db-worker", resolve(ROOT, "apps/db-worker"), "index.ts");
   await sleep(4000);
   const rows = psql(
-    `select coalesce(json_agg(price order by price), '[]') from "Order" where "userId" = '${users.carol!.id}' and price in (3,4,5)`,
+    `select coalesce(json_agg(price order by price), '[]') from "Order" where "userId" = '${users.carol!.id}' and price in (3,4,5,300,400,500)`,
   );
   // while it was down, the orders must NOT be in the DB yet (proves it was really down)
-  report.dbWorkerRestart = { workerKilled: killed, rowsWhileDown: rowsWhileDown, placedStatuses: placed, rowsInDbAfterRestart: rows };
+  const rupees = (xs: number[]) => xs.map((p) => (p >= 300 ? p / 100 : p));
+  report.dbWorkerRestart = { workerKilled: killed, rowsWhileDown: rupees(rowsWhileDown), placedStatuses: placed, rowsInDbAfterRestart: rupees(rows) };
 }
 
 // --- 4. engine down: API must fail fast (not hang) and recover afterwards ---
@@ -250,7 +254,7 @@ const statusCounts = (rs: { status: number }[]) =>
   const t0 = Date.now();
   const down = await api("GET", "/balance", undefined, users.alice!.token, 15_000);
   const secs = (Date.now() - t0) / 1000;
-  respawn("engine", process.env.ENGINE_CWD!, resolve(ROOT, "apps/engine/index.ts"));
+  engineProc = respawn("engine", process.env.ENGINE_CWD!, resolve(ROOT, "apps/engine/index.ts"));
   await sleep(2500);
   const after = await api("GET", "/balance", undefined, users.alice!.token, 15_000);
   report.engineDown = {
@@ -258,6 +262,108 @@ const statusCounts = (rs: { status: number }[]) =>
     whileDown: { status: down.status, answeredWithin7s: secs < 7 },
     afterRestart: { status: after.status },
   };
+}
+
+// --- 5. durability (Phase 3): a crash right after a trading burst must not lose money ---
+const ENGINE_ENTRY = resolve(ROOT, "apps/engine/index.ts");
+const traders = ["alice", "bob", "carol", "dave"] as const;
+const readBalances = async () => {
+  const out: Record<string, unknown> = {};
+  for (const u of traders) out[u] = (await api("GET", "/balance", undefined, users[u]!.token, 15_000)).body?.data ?? null;
+  return out;
+};
+// key-order independent comparison
+const canon = (v: unknown): string =>
+  v && typeof v === "object"
+    ? Array.isArray(v)
+      ? `[${v.map(canon).join(",")}]`
+      : `{${Object.keys(v as object).sort().map((k) => `${k}:${canon((v as any)[k])}`).join(",")}}`
+    : JSON.stringify(v);
+const crashEngine = async () => {
+  engineProc?.kill(9); // SIGKILL: no chance to save anything on the way out
+  await engineProc?.exited;
+};
+const startEngine = async () => {
+  engineProc = respawn("engine", process.env.ENGINE_CWD!, ENGINE_ENTRY);
+  for (let i = 0; i < 60; i++) {
+    await sleep(500);
+    if ((await api("GET", "/balance", undefined, users.alice!.token, 2_000)).status === 200 || i === 59) break;
+  }
+};
+const dbBalances = () => {
+  const out: Record<string, unknown> = {};
+  for (const name of traders) {
+    const rows = psql(
+      `select coalesce(json_object_agg(asset, json_build_object('total', total, 'locked', locked)), '{}') from "Balance" where "userId" = '${users[name]!.id}'`,
+    ) as Record<string, { total: number; locked: number }> | null;
+    if (!rows || !rows.INR) return null;
+    out[name] = {
+      INR: { total: rows.INR.total / 100, locked: rows.INR.locked / 100 }, // paise -> rupees
+      AXIS: rows.AXIS,
+    };
+  }
+  return out;
+};
+{
+  // crossing orders so trades happen: sellers at 20, buyers at 20, all in parallel
+  await Promise.all(
+    Array.from({ length: 40 }, (_, i) =>
+      api(
+        "POST",
+        "/order",
+        { symbol: "INR/AXIS", market: "SPOT", type: "LIMIT", side: i % 2 ? "SELL" : "BUY", price: 20, qty: 1 + (i % 3) },
+        users[traders[i % 4]]!.token,
+        15_000,
+      ),
+    ),
+  );
+  const beforeCrash = await readBalances();
+  await crashEngine(); // immediately: well inside the old engine's 5 s backup window
+  await startEngine();
+  const afterRestart = await readBalances();
+
+  await sleep(3000); // let the db-worker catch up
+  let postgres: unknown = "n/a (no Balance table)";
+  try {
+    postgres = dbBalances();
+  } catch {}
+
+  // lose the local state entirely: the engine must rebuild from Postgres + journal
+  await crashEngine();
+  const { readdirSync, rmSync } = await import("node:fs");
+  for (const f of readdirSync(process.env.ENGINE_CWD!)) rmSync(`${process.env.ENGINE_CWD}/${f}`, { recursive: true, force: true });
+  await startEngine();
+  const afterSnapshotLoss = await readBalances();
+
+  report.durability = {
+    restartKeepsBalances: canon(afterRestart) === canon(beforeCrash),
+    postgresMatchesEngine: canon(postgres) === canon(beforeCrash),
+    snapshotLossRecovers: canon(afterSnapshotLoss) === canon(beforeCrash),
+    beforeCrash,
+    afterRestart,
+    postgres,
+    afterSnapshotLoss,
+  };
+}
+
+// --- 6. reconciliation (Phase 3): engine == Postgres Balance == sum(ledger) ---
+{
+  const script = resolve(ROOT, "apps/engine/scripts/reconcile.ts");
+  const { existsSync } = await import("node:fs");
+  if (existsSync(script)) {
+    await sleep(2000);
+    const r = Bun.spawnSync([process.execPath, "run", script], { cwd: resolve(ROOT, "apps/engine"), env: process.env });
+    const line = r.stdout.toString().trim().split(String.fromCharCode(10)).at(-1) || r.stderr.toString().trim().split(String.fromCharCode(10)).at(-1) || "{}";
+    let parsed: any = {};
+    try {
+      parsed = JSON.parse(line);
+    } catch {
+      parsed = { raw: line };
+    }
+    report.reconcile = { exitCode: r.exitCode, ok: parsed.ok, problems: parsed.problems ?? parsed.error ?? parsed.raw, ledgerLines: parsed.ledgerLines };
+  } else {
+    report.reconcile = "n/a (no reconcile script)";
+  }
 }
 for (const p of spawned) p.kill();
 

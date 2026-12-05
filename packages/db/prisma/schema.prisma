@@ -18,6 +18,8 @@ model User {
   makerFills    Fill[]    @relation("maker")
   takerFills    Fill[]    @relation("taker")
   positions     Position[]
+  balances      Balance[]
+  ledger        LedgerEntry[]
 
   createdAt     DateTime     @default(now())
   updatedAt     DateTime     @updatedAt
@@ -28,12 +30,15 @@ model Order {
   userId        String
   user          User              @relation(references: [id], fields: [userId], onDelete: Cascade)
   market        orderMarket
-  price         Int
+  /// paise
+  price         BigInt
   qty           Int
   filledQty     Int
   side          orderSide
   type          orderType
   status        orderStatus
+  /// engine journal entry that created the order (FIFO order on recovery)
+  seq           String?
 
   makerFills    Fill[]          @relation("maker_order")
   takerFills    Fill[]          @relation("taker_order")
@@ -50,7 +55,8 @@ model Fill {
   filledQty     Int
   side          orderSide
   type          fillType
-  price         Int
+  /// paise
+  price         BigInt
   asset         orderMarket
 
   makerId       String
@@ -89,6 +95,59 @@ model Position {
 
   createdAt     DateTime     @default(now())
   updatedAt     DateTime     @updatedAt
+}
+
+/// Current balance per user and asset, written by the db-worker from the
+/// engine's ledger events. INR in paise, AXIS in units.
+model Balance {
+  userId        String
+  user          User          @relation(references: [id], fields: [userId], onDelete: Cascade)
+  asset         balanceAsset
+  total         BigInt
+  locked        BigInt
+
+  /// journal seq of the last command that changed this row
+  seq           String
+  updatedAt     DateTime      @updatedAt
+
+  @@id([userId, asset])
+}
+
+/// Append-only: every change of a total balance, with its reason.
+/// For every user and asset: sum(delta) == Balance.total.
+model LedgerEntry {
+  id            String        @id
+  userId        String
+  user          User          @relation(references: [id], fields: [userId], onDelete: Cascade)
+  asset         balanceAsset
+  delta         BigInt
+  reason        ledgerReason
+  /// fill id (trade), journal seq (deposit), user id (signup grant)
+  refId         String
+  seq           String
+  createdAt     DateTime
+
+  @@index([userId, asset])
+}
+
+/// Single row (id = 1): the last engine journal seq whose events are all in
+/// Postgres. The engine rebuilds from here + the journal if its snapshot is lost.
+model EngineCheckpoint {
+  id              Int         @id @default(1)
+  seq             String
+  lastTradedPrice Json
+  updatedAt       DateTime    @updatedAt
+}
+
+enum balanceAsset {
+  INR
+  AXIS
+}
+
+enum ledgerReason {
+  trade
+  deposit
+  signup_grant
 }
 
 enum fillType {

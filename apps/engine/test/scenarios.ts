@@ -88,11 +88,19 @@ export const scenarios: Scenario[] = [
     ],
   },
   {
+    // Phase 3: prices are integer paise, so 10.50 / 10.20 INR are 1050 / 1020
     name: "fractional price levels: best ask selection",
     run: () => [
+      placeOrder({ userId: "m1", orderId: "m1-o", side: "SELL", price: 1050, qty: 1 }),
+      placeOrder({ userId: "m2", orderId: "m2-o", side: "SELL", price: 1020, qty: 1 }),
+      placeOrder({ userId: "t1", orderId: "t1-o", side: "BUY", price: 1100, qty: 1 }),
+    ],
+  },
+  {
+    name: "non-integer price or qty is rejected by the engine",
+    run: () => [
       placeOrder({ userId: "m1", orderId: "m1-o", side: "SELL", price: 10.5, qty: 1 }),
-      placeOrder({ userId: "m2", orderId: "m2-o", side: "SELL", price: 10.2, qty: 1 }),
-      placeOrder({ userId: "t1", orderId: "t1-o", side: "BUY", price: 11, qty: 1 }),
+      placeOrder({ userId: "m1", orderId: "m1-p", side: "SELL", price: 10, qty: 1.5 }),
     ],
   },
   {

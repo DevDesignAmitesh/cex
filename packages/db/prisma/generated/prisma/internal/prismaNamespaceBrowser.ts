@@ -54,7 +54,10 @@ export const ModelName = {
   User: 'User',
   Order: 'Order',
   Fill: 'Fill',
-  Position: 'Position'
+  Position: 'Position',
+  Balance: 'Balance',
+  LedgerEntry: 'LedgerEntry',
+  EngineCheckpoint: 'EngineCheckpoint'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -95,6 +98,7 @@ export const OrderScalarFieldEnum = {
   side: 'side',
   type: 'type',
   status: 'status',
+  seq: 'seq',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -140,6 +144,42 @@ export const PositionScalarFieldEnum = {
 export type PositionScalarFieldEnum = (typeof PositionScalarFieldEnum)[keyof typeof PositionScalarFieldEnum]
 
 
+export const BalanceScalarFieldEnum = {
+  userId: 'userId',
+  asset: 'asset',
+  total: 'total',
+  locked: 'locked',
+  seq: 'seq',
+  updatedAt: 'updatedAt'
+} as const
+
+export type BalanceScalarFieldEnum = (typeof BalanceScalarFieldEnum)[keyof typeof BalanceScalarFieldEnum]
+
+
+export const LedgerEntryScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  asset: 'asset',
+  delta: 'delta',
+  reason: 'reason',
+  refId: 'refId',
+  seq: 'seq',
+  createdAt: 'createdAt'
+} as const
+
+export type LedgerEntryScalarFieldEnum = (typeof LedgerEntryScalarFieldEnum)[keyof typeof LedgerEntryScalarFieldEnum]
+
+
+export const EngineCheckpointScalarFieldEnum = {
+  id: 'id',
+  seq: 'seq',
+  lastTradedPrice: 'lastTradedPrice',
+  updatedAt: 'updatedAt'
+} as const
+
+export type EngineCheckpointScalarFieldEnum = (typeof EngineCheckpointScalarFieldEnum)[keyof typeof EngineCheckpointScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -148,10 +188,34 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

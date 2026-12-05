@@ -1,4 +1,4 @@
-import { getKlinesSchema, zodErrorMessage, type Candle } from "@repo/common/common";
+import { fromPaise, getKlinesSchema, zodErrorMessage, type Candle } from "@repo/common/common";
 import { prisma } from "@repo/db/db";
 import type { Request, Response } from "express";
 import { type UTCTimestamp } from "lightweight-charts";
@@ -31,16 +31,17 @@ export async function generateCandles(
   if (fills.length >= 1) {
     for (const fill of fills) {
       const timestamp = fill.createdAt.getTime();
+      const price = fromPaise(Number(fill.price)); // stored in paise, API in rupees
   
       const bucket = Math.floor(timestamp / bucketSize) * bucketSize;
   
       if (!candlesMap.has(bucket)) {
         candlesMap.set(bucket, {
           timestamp: bucket / 1000 as UTCTimestamp,
-          open: fill.price,
-          high: fill.price,
-          low: fill.price,
-          close: fill.price,
+          open: price,
+          high: price,
+          low: price,
+          close: price,
           volume: fill.filledQty,
         });
   
@@ -49,9 +50,9 @@ export async function generateCandles(
   
       const candle = candlesMap.get(bucket);
   
-      candle!.high = Math.max(candle!.high, fill.price);
-      candle!.low = Math.min(candle!.low, fill.price);
-      candle!.close = fill.price;
+      candle!.high = Math.max(candle!.high, price);
+      candle!.low = Math.min(candle!.low, price);
+      candle!.close = price;
       candle!.volume += fill.filledQty;
     }
   

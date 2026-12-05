@@ -9,6 +9,23 @@
 * 🟢 You can import this file directly.
 */
 
+export const balanceAsset = {
+  INR: 'INR',
+  AXIS: 'AXIS'
+} as const
+
+export type balanceAsset = (typeof balanceAsset)[keyof typeof balanceAsset]
+
+
+export const ledgerReason = {
+  trade: 'trade',
+  deposit: 'deposit',
+  signup_grant: 'signup_grant'
+} as const
+
+export type ledgerReason = (typeof ledgerReason)[keyof typeof ledgerReason]
+
+
 export const fillType = {
   MAKER: 'MAKER',
   TAKER: 'TAKER'

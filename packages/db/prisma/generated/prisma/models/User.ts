@@ -194,6 +194,8 @@ export type UserWhereInput = {
   makerFills?: Prisma.FillListRelationFilter
   takerFills?: Prisma.FillListRelationFilter
   positions?: Prisma.PositionListRelationFilter
+  balances?: Prisma.BalanceListRelationFilter
+  ledger?: Prisma.LedgerEntryListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -207,6 +209,8 @@ export type UserOrderByWithRelationInput = {
   makerFills?: Prisma.FillOrderByRelationAggregateInput
   takerFills?: Prisma.FillOrderByRelationAggregateInput
   positions?: Prisma.PositionOrderByRelationAggregateInput
+  balances?: Prisma.BalanceOrderByRelationAggregateInput
+  ledger?: Prisma.LedgerEntryOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -223,6 +227,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   makerFills?: Prisma.FillListRelationFilter
   takerFills?: Prisma.FillListRelationFilter
   positions?: Prisma.PositionListRelationFilter
+  balances?: Prisma.BalanceListRelationFilter
+  ledger?: Prisma.LedgerEntryListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -260,6 +266,8 @@ export type UserCreateInput = {
   makerFills?: Prisma.FillCreateNestedManyWithoutMakerInput
   takerFills?: Prisma.FillCreateNestedManyWithoutTakerInput
   positions?: Prisma.PositionCreateNestedManyWithoutUserInput
+  balances?: Prisma.BalanceCreateNestedManyWithoutUserInput
+  ledger?: Prisma.LedgerEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -273,6 +281,8 @@ export type UserUncheckedCreateInput = {
   makerFills?: Prisma.FillUncheckedCreateNestedManyWithoutMakerInput
   takerFills?: Prisma.FillUncheckedCreateNestedManyWithoutTakerInput
   positions?: Prisma.PositionUncheckedCreateNestedManyWithoutUserInput
+  balances?: Prisma.BalanceUncheckedCreateNestedManyWithoutUserInput
+  ledger?: Prisma.LedgerEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -286,6 +296,8 @@ export type UserUpdateInput = {
   makerFills?: Prisma.FillUpdateManyWithoutMakerNestedInput
   takerFills?: Prisma.FillUpdateManyWithoutTakerNestedInput
   positions?: Prisma.PositionUpdateManyWithoutUserNestedInput
+  balances?: Prisma.BalanceUpdateManyWithoutUserNestedInput
+  ledger?: Prisma.LedgerEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -299,6 +311,8 @@ export type UserUncheckedUpdateInput = {
   makerFills?: Prisma.FillUncheckedUpdateManyWithoutMakerNestedInput
   takerFills?: Prisma.FillUncheckedUpdateManyWithoutTakerNestedInput
   positions?: Prisma.PositionUncheckedUpdateManyWithoutUserNestedInput
+  balances?: Prisma.BalanceUncheckedUpdateManyWithoutUserNestedInput
+  ledger?: Prisma.LedgerEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -424,6 +438,34 @@ export type UserUpdateOneRequiredWithoutPositionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPositionsInput, Prisma.UserUpdateWithoutPositionsInput>, Prisma.UserUncheckedUpdateWithoutPositionsInput>
 }
 
+export type UserCreateNestedOneWithoutBalancesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBalancesInput, Prisma.UserUncheckedCreateWithoutBalancesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBalancesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutBalancesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutBalancesInput, Prisma.UserUncheckedCreateWithoutBalancesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutBalancesInput
+  upsert?: Prisma.UserUpsertWithoutBalancesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBalancesInput, Prisma.UserUpdateWithoutBalancesInput>, Prisma.UserUncheckedUpdateWithoutBalancesInput>
+}
+
+export type UserCreateNestedOneWithoutLedgerInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLedgerInput, Prisma.UserUncheckedCreateWithoutLedgerInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLedgerInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutLedgerNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutLedgerInput, Prisma.UserUncheckedCreateWithoutLedgerInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutLedgerInput
+  upsert?: Prisma.UserUpsertWithoutLedgerInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutLedgerInput, Prisma.UserUpdateWithoutLedgerInput>, Prisma.UserUncheckedUpdateWithoutLedgerInput>
+}
+
 export type UserCreateWithoutOrdersInput = {
   id?: string
   email: string
@@ -434,6 +476,8 @@ export type UserCreateWithoutOrdersInput = {
   makerFills?: Prisma.FillCreateNestedManyWithoutMakerInput
   takerFills?: Prisma.FillCreateNestedManyWithoutTakerInput
   positions?: Prisma.PositionCreateNestedManyWithoutUserInput
+  balances?: Prisma.BalanceCreateNestedManyWithoutUserInput
+  ledger?: Prisma.LedgerEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutOrdersInput = {
@@ -446,6 +490,8 @@ export type UserUncheckedCreateWithoutOrdersInput = {
   makerFills?: Prisma.FillUncheckedCreateNestedManyWithoutMakerInput
   takerFills?: Prisma.FillUncheckedCreateNestedManyWithoutTakerInput
   positions?: Prisma.PositionUncheckedCreateNestedManyWithoutUserInput
+  balances?: Prisma.BalanceUncheckedCreateNestedManyWithoutUserInput
+  ledger?: Prisma.LedgerEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutOrdersInput = {
@@ -474,6 +520,8 @@ export type UserUpdateWithoutOrdersInput = {
   makerFills?: Prisma.FillUpdateManyWithoutMakerNestedInput
   takerFills?: Prisma.FillUpdateManyWithoutTakerNestedInput
   positions?: Prisma.PositionUpdateManyWithoutUserNestedInput
+  balances?: Prisma.BalanceUpdateManyWithoutUserNestedInput
+  ledger?: Prisma.LedgerEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -486,6 +534,8 @@ export type UserUncheckedUpdateWithoutOrdersInput = {
   makerFills?: Prisma.FillUncheckedUpdateManyWithoutMakerNestedInput
   takerFills?: Prisma.FillUncheckedUpdateManyWithoutTakerNestedInput
   positions?: Prisma.PositionUncheckedUpdateManyWithoutUserNestedInput
+  balances?: Prisma.BalanceUncheckedUpdateManyWithoutUserNestedInput
+  ledger?: Prisma.LedgerEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutMakerFillsInput = {
@@ -498,6 +548,8 @@ export type UserCreateWithoutMakerFillsInput = {
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   takerFills?: Prisma.FillCreateNestedManyWithoutTakerInput
   positions?: Prisma.PositionCreateNestedManyWithoutUserInput
+  balances?: Prisma.BalanceCreateNestedManyWithoutUserInput
+  ledger?: Prisma.LedgerEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutMakerFillsInput = {
@@ -510,6 +562,8 @@ export type UserUncheckedCreateWithoutMakerFillsInput = {
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   takerFills?: Prisma.FillUncheckedCreateNestedManyWithoutTakerInput
   positions?: Prisma.PositionUncheckedCreateNestedManyWithoutUserInput
+  balances?: Prisma.BalanceUncheckedCreateNestedManyWithoutUserInput
+  ledger?: Prisma.LedgerEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutMakerFillsInput = {
@@ -527,6 +581,8 @@ export type UserCreateWithoutTakerFillsInput = {
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   makerFills?: Prisma.FillCreateNestedManyWithoutMakerInput
   positions?: Prisma.PositionCreateNestedManyWithoutUserInput
+  balances?: Prisma.BalanceCreateNestedManyWithoutUserInput
+  ledger?: Prisma.LedgerEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTakerFillsInput = {
@@ -539,6 +595,8 @@ export type UserUncheckedCreateWithoutTakerFillsInput = {
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   makerFills?: Prisma.FillUncheckedCreateNestedManyWithoutMakerInput
   positions?: Prisma.PositionUncheckedCreateNestedManyWithoutUserInput
+  balances?: Prisma.BalanceUncheckedCreateNestedManyWithoutUserInput
+  ledger?: Prisma.LedgerEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTakerFillsInput = {
@@ -567,6 +625,8 @@ export type UserUpdateWithoutMakerFillsInput = {
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   takerFills?: Prisma.FillUpdateManyWithoutTakerNestedInput
   positions?: Prisma.PositionUpdateManyWithoutUserNestedInput
+  balances?: Prisma.BalanceUpdateManyWithoutUserNestedInput
+  ledger?: Prisma.LedgerEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMakerFillsInput = {
@@ -579,6 +639,8 @@ export type UserUncheckedUpdateWithoutMakerFillsInput = {
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   takerFills?: Prisma.FillUncheckedUpdateManyWithoutTakerNestedInput
   positions?: Prisma.PositionUncheckedUpdateManyWithoutUserNestedInput
+  balances?: Prisma.BalanceUncheckedUpdateManyWithoutUserNestedInput
+  ledger?: Prisma.LedgerEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserUpsertWithoutTakerFillsInput = {
@@ -602,6 +664,8 @@ export type UserUpdateWithoutTakerFillsInput = {
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   makerFills?: Prisma.FillUpdateManyWithoutMakerNestedInput
   positions?: Prisma.PositionUpdateManyWithoutUserNestedInput
+  balances?: Prisma.BalanceUpdateManyWithoutUserNestedInput
+  ledger?: Prisma.LedgerEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTakerFillsInput = {
@@ -614,6 +678,8 @@ export type UserUncheckedUpdateWithoutTakerFillsInput = {
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   makerFills?: Prisma.FillUncheckedUpdateManyWithoutMakerNestedInput
   positions?: Prisma.PositionUncheckedUpdateManyWithoutUserNestedInput
+  balances?: Prisma.BalanceUncheckedUpdateManyWithoutUserNestedInput
+  ledger?: Prisma.LedgerEntryUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutPositionsInput = {
@@ -626,6 +692,8 @@ export type UserCreateWithoutPositionsInput = {
   orders?: Prisma.OrderCreateNestedManyWithoutUserInput
   makerFills?: Prisma.FillCreateNestedManyWithoutMakerInput
   takerFills?: Prisma.FillCreateNestedManyWithoutTakerInput
+  balances?: Prisma.BalanceCreateNestedManyWithoutUserInput
+  ledger?: Prisma.LedgerEntryCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPositionsInput = {
@@ -638,6 +706,8 @@ export type UserUncheckedCreateWithoutPositionsInput = {
   orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
   makerFills?: Prisma.FillUncheckedCreateNestedManyWithoutMakerInput
   takerFills?: Prisma.FillUncheckedCreateNestedManyWithoutTakerInput
+  balances?: Prisma.BalanceUncheckedCreateNestedManyWithoutUserInput
+  ledger?: Prisma.LedgerEntryUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPositionsInput = {
@@ -666,6 +736,8 @@ export type UserUpdateWithoutPositionsInput = {
   orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
   makerFills?: Prisma.FillUpdateManyWithoutMakerNestedInput
   takerFills?: Prisma.FillUpdateManyWithoutTakerNestedInput
+  balances?: Prisma.BalanceUpdateManyWithoutUserNestedInput
+  ledger?: Prisma.LedgerEntryUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPositionsInput = {
@@ -678,6 +750,152 @@ export type UserUncheckedUpdateWithoutPositionsInput = {
   orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
   makerFills?: Prisma.FillUncheckedUpdateManyWithoutMakerNestedInput
   takerFills?: Prisma.FillUncheckedUpdateManyWithoutTakerNestedInput
+  balances?: Prisma.BalanceUncheckedUpdateManyWithoutUserNestedInput
+  ledger?: Prisma.LedgerEntryUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutBalancesInput = {
+  id?: string
+  email: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  makerFills?: Prisma.FillCreateNestedManyWithoutMakerInput
+  takerFills?: Prisma.FillCreateNestedManyWithoutTakerInput
+  positions?: Prisma.PositionCreateNestedManyWithoutUserInput
+  ledger?: Prisma.LedgerEntryCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutBalancesInput = {
+  id?: string
+  email: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  makerFills?: Prisma.FillUncheckedCreateNestedManyWithoutMakerInput
+  takerFills?: Prisma.FillUncheckedCreateNestedManyWithoutTakerInput
+  positions?: Prisma.PositionUncheckedCreateNestedManyWithoutUserInput
+  ledger?: Prisma.LedgerEntryUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutBalancesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutBalancesInput, Prisma.UserUncheckedCreateWithoutBalancesInput>
+}
+
+export type UserUpsertWithoutBalancesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutBalancesInput, Prisma.UserUncheckedUpdateWithoutBalancesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutBalancesInput, Prisma.UserUncheckedCreateWithoutBalancesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutBalancesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutBalancesInput, Prisma.UserUncheckedUpdateWithoutBalancesInput>
+}
+
+export type UserUpdateWithoutBalancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  makerFills?: Prisma.FillUpdateManyWithoutMakerNestedInput
+  takerFills?: Prisma.FillUpdateManyWithoutTakerNestedInput
+  positions?: Prisma.PositionUpdateManyWithoutUserNestedInput
+  ledger?: Prisma.LedgerEntryUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutBalancesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  makerFills?: Prisma.FillUncheckedUpdateManyWithoutMakerNestedInput
+  takerFills?: Prisma.FillUncheckedUpdateManyWithoutTakerNestedInput
+  positions?: Prisma.PositionUncheckedUpdateManyWithoutUserNestedInput
+  ledger?: Prisma.LedgerEntryUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutLedgerInput = {
+  id?: string
+  email: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.OrderCreateNestedManyWithoutUserInput
+  makerFills?: Prisma.FillCreateNestedManyWithoutMakerInput
+  takerFills?: Prisma.FillCreateNestedManyWithoutTakerInput
+  positions?: Prisma.PositionCreateNestedManyWithoutUserInput
+  balances?: Prisma.BalanceCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutLedgerInput = {
+  id?: string
+  email: string
+  username: string
+  password: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutUserInput
+  makerFills?: Prisma.FillUncheckedCreateNestedManyWithoutMakerInput
+  takerFills?: Prisma.FillUncheckedCreateNestedManyWithoutTakerInput
+  positions?: Prisma.PositionUncheckedCreateNestedManyWithoutUserInput
+  balances?: Prisma.BalanceUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutLedgerInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutLedgerInput, Prisma.UserUncheckedCreateWithoutLedgerInput>
+}
+
+export type UserUpsertWithoutLedgerInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutLedgerInput, Prisma.UserUncheckedUpdateWithoutLedgerInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutLedgerInput, Prisma.UserUncheckedCreateWithoutLedgerInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutLedgerInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutLedgerInput, Prisma.UserUncheckedUpdateWithoutLedgerInput>
+}
+
+export type UserUpdateWithoutLedgerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.OrderUpdateManyWithoutUserNestedInput
+  makerFills?: Prisma.FillUpdateManyWithoutMakerNestedInput
+  takerFills?: Prisma.FillUpdateManyWithoutTakerNestedInput
+  positions?: Prisma.PositionUpdateManyWithoutUserNestedInput
+  balances?: Prisma.BalanceUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutLedgerInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orders?: Prisma.OrderUncheckedUpdateManyWithoutUserNestedInput
+  makerFills?: Prisma.FillUncheckedUpdateManyWithoutMakerNestedInput
+  takerFills?: Prisma.FillUncheckedUpdateManyWithoutTakerNestedInput
+  positions?: Prisma.PositionUncheckedUpdateManyWithoutUserNestedInput
+  balances?: Prisma.BalanceUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -690,6 +908,8 @@ export type UserCountOutputType = {
   makerFills: number
   takerFills: number
   positions: number
+  balances: number
+  ledger: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -697,6 +917,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   makerFills?: boolean | UserCountOutputTypeCountMakerFillsArgs
   takerFills?: boolean | UserCountOutputTypeCountTakerFillsArgs
   positions?: boolean | UserCountOutputTypeCountPositionsArgs
+  balances?: boolean | UserCountOutputTypeCountBalancesArgs
+  ledger?: boolean | UserCountOutputTypeCountLedgerArgs
 }
 
 /**
@@ -737,6 +959,20 @@ export type UserCountOutputTypeCountPositionsArgs<ExtArgs extends runtime.Types.
   where?: Prisma.PositionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountBalancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BalanceWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountLedgerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LedgerEntryWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -749,6 +985,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   makerFills?: boolean | Prisma.User$makerFillsArgs<ExtArgs>
   takerFills?: boolean | Prisma.User$takerFillsArgs<ExtArgs>
   positions?: boolean | Prisma.User$positionsArgs<ExtArgs>
+  balances?: boolean | Prisma.User$balancesArgs<ExtArgs>
+  ledger?: boolean | Prisma.User$ledgerArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -785,6 +1023,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   makerFills?: boolean | Prisma.User$makerFillsArgs<ExtArgs>
   takerFills?: boolean | Prisma.User$takerFillsArgs<ExtArgs>
   positions?: boolean | Prisma.User$positionsArgs<ExtArgs>
+  balances?: boolean | Prisma.User$balancesArgs<ExtArgs>
+  ledger?: boolean | Prisma.User$ledgerArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -797,6 +1037,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     makerFills: Prisma.$FillPayload<ExtArgs>[]
     takerFills: Prisma.$FillPayload<ExtArgs>[]
     positions: Prisma.$PositionPayload<ExtArgs>[]
+    balances: Prisma.$BalancePayload<ExtArgs>[]
+    ledger: Prisma.$LedgerEntryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1203,6 +1445,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   makerFills<T extends Prisma.User$makerFillsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$makerFillsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   takerFills<T extends Prisma.User$takerFillsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$takerFillsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FillPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   positions<T extends Prisma.User$positionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$positionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PositionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  balances<T extends Prisma.User$balancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$balancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BalancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  ledger<T extends Prisma.User$ledgerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$ledgerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LedgerEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1724,6 +1968,54 @@ export type User$positionsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.PositionScalarFieldEnum | Prisma.PositionScalarFieldEnum[]
+}
+
+/**
+ * User.balances
+ */
+export type User$balancesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Balance
+   */
+  select?: Prisma.BalanceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Balance
+   */
+  omit?: Prisma.BalanceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BalanceInclude<ExtArgs> | null
+  where?: Prisma.BalanceWhereInput
+  orderBy?: Prisma.BalanceOrderByWithRelationInput | Prisma.BalanceOrderByWithRelationInput[]
+  cursor?: Prisma.BalanceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BalanceScalarFieldEnum | Prisma.BalanceScalarFieldEnum[]
+}
+
+/**
+ * User.ledger
+ */
+export type User$ledgerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LedgerEntry
+   */
+  select?: Prisma.LedgerEntrySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LedgerEntry
+   */
+  omit?: Prisma.LedgerEntryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LedgerEntryInclude<ExtArgs> | null
+  where?: Prisma.LedgerEntryWhereInput
+  orderBy?: Prisma.LedgerEntryOrderByWithRelationInput | Prisma.LedgerEntryOrderByWithRelationInput[]
+  cursor?: Prisma.LedgerEntryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LedgerEntryScalarFieldEnum | Prisma.LedgerEntryScalarFieldEnum[]
 }
 
 /**

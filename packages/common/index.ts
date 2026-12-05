@@ -16,8 +16,23 @@ export const signupSchema = z.object({
   password: z.string().min(3, "password should be atleast 4 words"),
 });
 
+// ---------------------------------------------------------------------------
+// Money. The API speaks RUPEES (max 2 decimals); the engine, Redis events and
+// Postgres use integer PAISE. Quantities are whole units everywhere.
+// Convert only at the edges (http, ws) with the helpers below.
+// ---------------------------------------------------------------------------
+export const PAISE_PER_RUPEE = 100;
+export const toPaise = (rupees: number) => Math.round(rupees * PAISE_PER_RUPEE);
+export const fromPaise = (paise: number) => paise / PAISE_PER_RUPEE;
+const hasAtMost2Decimals = (n: number) => Math.abs(n * 100 - Math.round(n * 100)) < 1e-6;
+/** rupee amount: finite, >= 0, at most 2 decimals (whole paise) */
+export const rupees = () =>
+  z.number().nonnegative().refine(hasAtMost2Decimals, "at most 2 decimal places (whole paise)");
+/** quantity: whole units */
+export const units = () => z.number().int("quantity must be a whole number").nonnegative();
+
 export const addBalanceSchema = z.object({
-  amount: z.number().min(20000),
+  amount: rupees().min(20000),
 });
 
 export const signinSchema = z.object({
@@ -47,8 +62,8 @@ export const createOrderSchema = z.object({
   userId: z.uuid(),
   orderId: z.uuid(),
   symbol: z.string().includes("/"),
-  price: z.number().nonnegative(),
-  qty: z.number().nonnegative(),
+  price: rupees(),
+  qty: units(),
   side: z.enum(["BUY", "SELL"]),
   type: z.enum(["LIMIT", "MARKET"]),
   market: z.enum(["SPOT", "PERPS"]),
@@ -57,8 +72,8 @@ export const createOrderSchema = z.object({
 
 export const createOrderClientSchema = z.object({
   symbol: z.string().includes("/"),
-  price: z.number().nonnegative(),
-  qty: z.number().nonnegative(),
+  price: rupees(),
+  qty: units(),
   side: z.enum(["BUY", "SELL"]),
   type: z.enum(["LIMIT", "MARKET"]),
   market: z.enum(["SPOT", "PERPS"]),
@@ -95,6 +110,12 @@ export type RedisDbQueueData =
     type: "order_book",
     data: { orderBook: UserBasedOrderBook }
   }
+  | {
+    // THE event of a state-changing engine command (journal entry `seq`):
+    // everything it changed, written by the db-worker in ONE transaction.
+    type: "engine_command",
+    data: EngineCommandEvent
+  }
 
 export type RedisWsQueueData =
   // | {
@@ -105,6 +126,33 @@ export type RedisWsQueueData =
       type: "order_book";
       data: UserBasedOrderBook
     }
+
+export type LedgerReason = "trade" | "deposit" | "signup_grant";
+
+export type LedgerLine = {
+  /** deterministic, so a replayed event inserts nothing twice */
+  id: string;
+  userId: string;
+  asset: BalanceKey;
+  /** INR in paise, AXIS in units */
+  delta: number;
+  reason: LedgerReason;
+  refId: string;
+};
+
+export type EngineCommandEvent = {
+  seq: string;
+  ts: number;
+  /** final state of every order the command created or changed */
+  orders: Order[];
+  /** fills the command created */
+  fills: Fill[];
+  /** absolute balances of every user the command touched */
+  balances: Balance;
+  /** every change of a total balance, with its reason */
+  lines: LedgerLine[];
+  lastTradedPrice: Record<OrderBookKey, number>;
+};
 
 export type RedisQueueData =
   | {
@@ -160,7 +208,14 @@ export type RedisQueueData =
       data: { userId: string, amount: number };
       clientId: string;
       responseStream: string;
-};
+    }
+  | {
+      // internal (reconciliation script), not exposed over HTTP
+      type: "get_all_balances";
+      data: null;
+      clientId: string;
+      responseStream: string;
+    };
 
 export type EngineCommandType =
   | "create_order"
@@ -215,6 +270,8 @@ export type Order = {
   status: orderStatus;
   createdAt: Date;
   updatedAt: Date;
+  /** journal entry of the command that created it (FIFO order on recovery) */
+  seq?: string;
 };
 
 export type OrderBook = Record<
@@ -376,5 +433,47 @@ export const DB_WORKER_STREAM_CONFIGS = {
 	start_id: "$",
 }
 
+/**
+ * The engine's write-ahead journal: every state-changing command it accepted,
+ * in order, with the time it was applied. Snapshot + journal = engine state.
+ */
+export const ENGINE_JOURNAL_STREAM = "engine-journal";
+/** Redis key the db-worker sets to the last journal seq it fully persisted. */
+export const DB_CHECKPOINT_KEY = "engine:db-checkpoint";
+
+/** Compare Redis stream ids ("ms-seq"): <0, 0, >0. */
+export function compareStreamIds(a: string, b: string): number {
+  const [am = 0, as = 0] = a.split("-").map(Number);
+  const [bm = 0, bs = 0] = b.split("-").map(Number);
+  return am !== bm ? am - bm : as - bs;
+}
+
 /** Engine requests time out after this long (http answers 504). */
 export const ENGINE_REQUEST_TIMEOUT_MS = 5000
+
+// ---------------------------------------------------------------------------
+// Engine (paise) -> API (rupees) views
+// ---------------------------------------------------------------------------
+export function apiOrder(o: Order) {
+  const { seq: _seq, ...rest } = o;
+  return { ...rest, price: fromPaise(o.price) };
+}
+
+export function apiFill(f: Fill) {
+  return { ...f, price: fromPaise(f.price) };
+}
+
+export function apiBalance(b: Balance[string]) {
+  return {
+    AXIS: { ...b.AXIS },
+    INR: { locked: fromPaise(b.INR.locked), total: fromPaise(b.INR.total) },
+  };
+}
+
+export function toClientOrderBook(book: UserBasedOrderBook["AXIS"]): ClientOrderBook {
+  return {
+    lastTradedPrice: fromPaise(book.lastTradedPrice),
+    asks: Object.entries(book.asks).map(([price, level]) => ({ price: fromPaise(Number(price)), qty: level.totalQuantity })),
+    bids: Object.entries(book.bids).map(([price, level]) => ({ price: fromPaise(Number(price)), qty: level.totalQuantity })),
+  };
+}

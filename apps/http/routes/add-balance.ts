@@ -1,4 +1,4 @@
-import { addBalanceSchema, zodErrorMessage } from "@repo/common/common";
+import { addBalanceSchema, toPaise, zodErrorMessage } from "@repo/common/common";
 import type { Request, Response } from "express";
 import { respondFromEngine } from "../engine";
 
@@ -9,5 +9,5 @@ export async function addBalance(req: Request, res: Response) {
     return res.status(411).json({ message: zodErrorMessage({ error }) });
   }
 
-  return respondFromEngine(res, { type: "add_user_balance", data: { userId: req.userId, amount: data.amount } }, 201);
+  return respondFromEngine(res, { type: "add_user_balance", data: { userId: req.userId, amount: toPaise(data.amount) } }, 201);
 }

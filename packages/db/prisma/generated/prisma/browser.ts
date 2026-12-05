@@ -37,3 +37,21 @@ export type Fill = Prisma.FillModel
  * 
  */
 export type Position = Prisma.PositionModel
+/**
+ * Model Balance
+ * Current balance per user and asset, written by the db-worker from the
+ * engine's ledger events. INR in paise, AXIS in units.
+ */
+export type Balance = Prisma.BalanceModel
+/**
+ * Model LedgerEntry
+ * Append-only: every change of a total balance, with its reason.
+ * For every user and asset: sum(delta) == Balance.total.
+ */
+export type LedgerEntry = Prisma.LedgerEntryModel
+/**
+ * Model EngineCheckpoint
+ * Single row (id = 1): the last engine journal seq whose events are all in
+ * Postgres. The engine rebuilds from here + the journal if its snapshot is lost.
+ */
+export type EngineCheckpoint = Prisma.EngineCheckpointModel

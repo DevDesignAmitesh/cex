@@ -32,7 +32,10 @@ x-backend: &backend
 services:
   redis:
     image: redis:7-alpine
-    command: ["redis-server", "--appendonly", "yes"]
+    # AOF on: the engine journal (engine-journal stream) lives here. "everysec"
+    # can lose up to ~1 s of journal if the whole VM crashes; "always" closes
+    # that gap at the cost of a disk sync per write.
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
     volumes:
       - redis_data:/data
     healthcheck:
@@ -63,6 +66,15 @@ services:
   engine:
     <<: *backend
     image: amitesh252/cex-engine:${CEX_IMAGE_TAG:-latest}
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?set in .env}
+      REDIS_URL: redis://redis:6379
+      # snapshot lives in a volume, NOT in the image: a redeploy keeps it
+      ENGINE_DATA_DIR: /data
+    volumes:
+      - engine_data:/data
+    # time to write the final snapshot on `docker compose stop`
+    stop_grace_period: 30s
 
   db_worker:
     <<: *backend
@@ -75,3 +87,4 @@ networks:
 
 volumes:
   redis_data:
+  engine_data:
