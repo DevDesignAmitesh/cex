@@ -33,7 +33,7 @@ ws.send(JSON.stringify({ type: "SUBSCRIBE", payload: { symbol: "INR-AXIS" } }));
 await sleep(200);
 
 // ---------- helpers ----------
-async function api(method: string, path: string, body?: unknown, token?: string) {
+async function api(method: string, path: string, body?: unknown, token?: string, timeoutMs = 10_000) {
   const res = await fetch(HTTP + path, {
     method,
     headers: {
@@ -41,7 +41,7 @@ async function api(method: string, path: string, body?: unknown, token?: string)
       ...(token ? { authorization: `Bearer ${token}` } : {}),
     },
     body: body === undefined ? undefined : JSON.stringify(body),
-    signal: AbortSignal.timeout(10_000),
+    signal: AbortSignal.timeout(timeoutMs),
   }).catch((e) => ({ status: 0, text: async () => `FETCH_ERROR ${e.name}` }) as any);
   const text = await res.text();
   let json: unknown;
@@ -123,6 +123,143 @@ report.db = {
 report.ws = { orderBookMessages: wsMessages, lastBook };
 report.steps = steps;
 ws.close();
+
+// =====================================================================
+// Resilience checks (Phase 2). Each records stable, comparable outcomes.
+// =====================================================================
+const ROOT = resolve(import.meta.dir, "..");
+const spawned: { kill: () => void }[] = [];
+const respawn = (name: string, cwd: string, entry: string) => {
+  const p = Bun.spawn([process.execPath, "run", entry], {
+    cwd,
+    env: process.env,
+    stdout: Bun.file(`${process.env.LOGDIR}/${name}-respawned.log`),
+    stderr: Bun.file(`${process.env.LOGDIR}/${name}-respawned.err.log`),
+  });
+  spawned.push(p);
+  return p;
+};
+// PIDs come from the bash that started the services (on Windows/Git Bash these
+// are MSYS pids, not Windows pids), so kill through bash as well.
+const killPid = (pid?: string) => {
+  if (!pid) return false;
+  Bun.spawnSync(["bash", "-c", `kill ${Number(pid)} 2>/dev/null || true`]);
+  // verify it is really gone (kill -0 fails once the process has exited)
+  for (let i = 0; i < 20; i++) {
+    if (Bun.spawnSync(["bash", "-c", `kill -0 ${Number(pid)} 2>/dev/null`]).exitCode !== 0) return true;
+    Bun.sleepSync(100);
+  }
+  return false;
+};
+const statusCounts = (rs: { status: number }[]) =>
+  rs.reduce<Record<string, number>>((m, r) => ((m[String(r.status)] = (m[String(r.status)] ?? 0) + 1), m), {});
+
+// --- 1. concurrency: every parallel request must get ITS OWN answer ---
+{
+  const names = Object.keys(users);
+  const reqs: Promise<{ user: string; status: number; body: any }>[] = [];
+  for (let i = 0; i < 50; i++) {
+    const user = names[i % names.length]!;
+    reqs.push(api("GET", "/orders", undefined, users[user]!.token).then((r) => ({ user, ...r })));
+  }
+  for (let i = 0; i < 10; i++) {
+    reqs.push(
+      api("POST", "/order", { symbol: "INR/AXIS", market: "SPOT", type: "LIMIT", side: "BUY", price: 1, qty: 1 }, users.bob!.token).then(
+        (r) => ({ user: "bob", ...r }),
+      ),
+    );
+  }
+  const rs = await Promise.all(reqs);
+  const crossWired = rs.filter(
+    (r) => Array.isArray(r.body?.data) && r.body.data.some((o: any) => o.userId !== users[r.user]!.id),
+  ).length;
+  report.concurrency = { requests: rs.length, statuses: statusCounts(rs), answeredWithSomeoneElsesData: crossWired };
+}
+
+// --- 1b. load: 200 concurrent POST /order (plan's "done when") ---
+{
+  const t0 = Date.now();
+  const rs = await Promise.all(
+    Array.from({ length: 200 }, (_, i) =>
+      api(
+        "POST",
+        "/order",
+        { symbol: "INR/AXIS", market: "SPOT", type: "LIMIT", side: "BUY", price: 1, qty: 1 },
+        users[["alice", "bob", "carol", "dave"][i % 4]!]!.token,
+        30_000,
+      ),
+    ),
+  );
+  report.load200 = {
+    statuses: statusCounts(rs),
+    hung: rs.filter((r) => r.status === 0).length,
+    allDoneWithin30s: Date.now() - t0 < 30_000,
+  };
+}
+
+// --- 2. ws: 3 tabs (one subscribes twice) must each get 1 message per update ---
+{
+  const open = () =>
+    new Promise<WebSocket>((res, rej) => {
+      const s = new WebSocket(WS);
+      s.onopen = () => res(s);
+      s.onerror = () => rej(new Error("ws"));
+    });
+  const tabs = await Promise.all([open(), open(), open()]);
+  const counts = [0, 0, 0];
+  tabs.forEach((s, i) => (s.onmessage = (ev) => JSON.parse(String(ev.data)).type === "order_book" && counts[i]!++));
+  const sub = JSON.stringify({ type: "SUBSCRIBE", payload: { symbol: "INR-AXIS" } });
+  tabs[0]!.send(sub);
+  tabs[0]!.send(sub); // same tab subscribing twice (e.g. a React re-render)
+  tabs[1]!.send(sub);
+  tabs[2]!.send(sub);
+  await sleep(500);
+  counts.fill(0); // ignore any snapshot sent on subscribe
+  await api("POST", "/order", { symbol: "INR/AXIS", market: "SPOT", type: "LIMIT", side: "BUY", price: 2, qty: 1 }, users.alice!.token);
+  await sleep(1000);
+  report.wsFanout = { messagesPerTabForOneUpdate: [...counts] };
+  tabs.forEach((s) => s.close());
+}
+
+// --- 3. db-worker restart: events produced while it is down must not be lost ---
+{
+  const killed = killPid(process.env.DBWORKER_PID);
+  await sleep(500);
+  const placed: string[] = [];
+  for (const price of [3, 4, 5]) {
+    const r = await api("POST", "/order", { symbol: "INR/AXIS", market: "SPOT", type: "LIMIT", side: "BUY", price, qty: 1 }, users.carol!.token);
+    placed.push(String(r.status));
+  }
+  await sleep(1000);
+  const rowsWhileDown = psql(
+    `select coalesce(json_agg(price order by price), '[]') from "Order" where "userId" = '${users.carol!.id}' and price in (3,4,5)`,
+  );
+  respawn("db-worker", resolve(ROOT, "apps/db-worker"), "index.ts");
+  await sleep(4000);
+  const rows = psql(
+    `select coalesce(json_agg(price order by price), '[]') from "Order" where "userId" = '${users.carol!.id}' and price in (3,4,5)`,
+  );
+  // while it was down, the orders must NOT be in the DB yet (proves it was really down)
+  report.dbWorkerRestart = { workerKilled: killed, rowsWhileDown: rowsWhileDown, placedStatuses: placed, rowsInDbAfterRestart: rows };
+}
+
+// --- 4. engine down: API must fail fast (not hang) and recover afterwards ---
+{
+  const engineKilled = killPid(process.env.ENGINE_PID);
+  await sleep(500);
+  const t0 = Date.now();
+  const down = await api("GET", "/balance", undefined, users.alice!.token, 15_000);
+  const secs = (Date.now() - t0) / 1000;
+  respawn("engine", process.env.ENGINE_CWD!, resolve(ROOT, "apps/engine/index.ts"));
+  await sleep(2500);
+  const after = await api("GET", "/balance", undefined, users.alice!.token, 15_000);
+  report.engineDown = {
+    engineKilled,
+    whileDown: { status: down.status, answeredWithin7s: secs < 7 },
+    afterRestart: { status: after.status },
+  };
+}
+for (const p of spawned) p.kill();
 
 // ---------- normalize ----------
 const idLabel = new Map<string, string>();

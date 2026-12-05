@@ -1,4 +1,4 @@
-import Landing from "@/pages/landingpage";
+import Landing from "@/views/landingpage";
 
 export default function Home() {
   return <Landing />;

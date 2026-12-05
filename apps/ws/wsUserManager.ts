@@ -1,64 +1,59 @@
 import { type ClientOrderBook, type UserBasedOrderBook } from "@repo/common/common";
-import { WebSocket } from "ws"
+import { WebSocket } from "ws";
 
-class WsUserManager {
-  private static instance: WsUserManager
-  private users: WebSocket[]
-
-  constructor() {
-    this.users = []
-  }
-
-  static getInstance(): WsUserManager {
-    if (!WsUserManager.instance) WsUserManager.instance = new WsUserManager();
-    return WsUserManager.instance
-  }
-  
-  add(user: WebSocket) {
-    this.users.push(user)
-  }
-
-  remove(user: WebSocket) {
-    const userIndex = this.users.findIndex((usr) => usr === user);
-    if (userIndex === -1) return;
-
-    this.users.splice(userIndex, 0)
-  }
-
-  broadcastOrderBook(orderbook: UserBasedOrderBook) {
-    let orderbookToSend: ClientOrderBook = {
-      asks: [],
-      bids: [],
-      lastTradedPrice: 0
-    }
-    
-    Object.entries(orderbook.AXIS).map(([key, value]) => {
-      orderbookToSend.lastTradedPrice = (value as number)
-    })
-
-    Object.entries(orderbook.AXIS.asks).map(([key, value]) => {
-      orderbookToSend.asks.push({
-        price: Number(key),
-        qty: value.totalQuantity,
-      })
-    })
-
-    Object.entries(orderbook.AXIS.bids).map(([key, value]) => {
-      orderbookToSend.bids.push({
-        price: Number(key),
-        qty: value.totalQuantity,
-      })
-    })
-    
-    
-    this.users.forEach((usr) => {
-      usr.send(JSON.stringify({
-        type: "order_book",
-        data: orderbookToSend
-      }))
-    })
-  }
-  
+/** "INR-AXIS", "INR/AXIS", "axis" -> "AXIS" (the only market for now). */
+export function roomFor(symbol: unknown): string | null {
+  if (typeof symbol !== "string" || symbol.length === 0) return null;
+  return symbol.split(/[-/]/).at(-1)!.toUpperCase();
 }
 
-export const wsUserManager = WsUserManager.getInstance();
+export function toClientOrderBook(book: UserBasedOrderBook["AXIS"]): ClientOrderBook {
+  return {
+    lastTradedPrice: book.lastTradedPrice,
+    asks: Object.entries(book.asks).map(([price, level]) => ({ price: Number(price), qty: level.totalQuantity })),
+    bids: Object.entries(book.bids).map(([price, level]) => ({ price: Number(price), qty: level.totalQuantity })),
+  };
+}
+
+/**
+ * Sockets grouped by room. A Set means subscribing twice is harmless, and a
+ * closed socket is removed from every room.
+ */
+class WsUserManager {
+  private rooms = new Map<string, Set<WebSocket>>();
+  private lastMessage = new Map<string, string>();
+
+  subscribe(room: string, ws: WebSocket) {
+    let set = this.rooms.get(room);
+    if (!set) this.rooms.set(room, (set = new Set()));
+    const isNew = !set.has(ws);
+    set.add(ws);
+    // a new subscriber gets the current book right away
+    const last = this.lastMessage.get(room);
+    if (isNew && last && ws.readyState === WebSocket.OPEN) ws.send(last);
+  }
+
+  unsubscribe(room: string, ws: WebSocket) {
+    this.rooms.get(room)?.delete(ws);
+  }
+
+  remove(ws: WebSocket) {
+    for (const set of this.rooms.values()) set.delete(ws);
+  }
+
+  broadcastOrderBook(room: string, book: UserBasedOrderBook["AXIS"]) {
+    const message = JSON.stringify({ type: "order_book", data: toClientOrderBook(book) });
+    this.lastMessage.set(room, message);
+    for (const ws of this.rooms.get(room) ?? []) {
+      if (ws.readyState === WebSocket.OPEN) ws.send(message);
+    }
+  }
+
+  get size() {
+    let n = 0;
+    for (const set of this.rooms.values()) n += set.size;
+    return n;
+  }
+}
+
+export const wsUserManager = new WsUserManager();

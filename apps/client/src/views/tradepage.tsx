@@ -58,19 +58,20 @@ export function TradePage({ symbol }: { symbol: string }) {
   const router = useRouter();
 
   const context = useAuth();
-  if (!context) {
-    return null
-  }
-  
+
   const isLoggedIn = context?.isLoggedIn ?? false;
   const profile = context?.profile ?? null;
   const logout = context?.logout ?? (() => undefined);
 
   const handlePriceToggle = useCallback(() => {
-    console.log(type)
     if (type === "LIMIT") return;
     setIsPrice(p => !p)
   }, [type]);
+
+  const handleTypeChange = useCallback((next: orderType) => {
+    setType(next);
+    if (next === "LIMIT") setIsPrice(false);
+  }, []);
   
   const getKlines = useCallback(async () => {
     const res = await axios.get(
@@ -120,8 +121,6 @@ export function TradePage({ symbol }: { symbol: string }) {
     
     const { data, success, error } = createOrderClientSchema.safeParse(dataToSend);
 
-    console.log(success)
-    
     if (!success) {
       toast.error(zodErrorMessage({ error }));
       return;
@@ -134,10 +133,9 @@ export function TradePage({ symbol }: { symbol: string }) {
       validateStatus: () => true,
     });
     
-    console.log(res)
-    
     if (res.status <= 201) {
       toast.success(res.data.message ?? "Order booked");
+      void refreshAccountDetails();
     } else {
       toast.error(res.data ?? "Something went wrong");
     }
@@ -203,6 +201,8 @@ export function TradePage({ symbol }: { symbol: string }) {
       validateStatus: () => true,
     });
 
+    if (res.status > 201 || !res.data?.data) return;
+
     setBalance({
       amount: res.data.data.INR.total - res.data.data.INR.locked,
       qty: res.data.data.AXIS.total - res.data.data.AXIS.locked,
@@ -262,10 +262,20 @@ export function TradePage({ symbol }: { symbol: string }) {
   useEffect(() => {
     queueMicrotask(() => {
       void getTrades();
-      void getKlines();
-      void getBalance();
     });
-  }, [getKlines, getTrades, getBalance, orderBook]);
+  }, [getTrades]);
+
+  // A book update can mean a trade (maybe one that filled OUR resting order),
+  // so refresh trades, chart and account. Debounced: a burst of updates causes
+  // one round of requests instead of one per message (#31).
+  useEffect(() => {
+    const t = setTimeout(() => {
+      void getTrades();
+      void getKlines();
+      void refreshAccountDetails();
+    }, 500);
+    return () => clearTimeout(t);
+  }, [orderBook, getTrades, getKlines, refreshAccountDetails]);
 
   useEffect(() => {
     queueMicrotask(() => {
@@ -280,26 +290,52 @@ export function TradePage({ symbol }: { symbol: string }) {
     });
   }, [refreshAccountDetails]);
 
+  // Live order book. Closes the socket on unmount / symbol change (#27) and
+  // reconnects with backoff (1s, 2s, 4s ... max 30s) if the connection drops.
   useEffect(() => {
-    const ws = new WebSocket(WS_URL);
+    let ws: WebSocket | null = null;
+    let retry: ReturnType<typeof setTimeout> | undefined;
+    let attempt = 0;
+    let stopped = false;
 
-    ws.onopen = () => {
-      ws.send(
-        JSON.stringify({
-          type: "SUBSCRIBE",
-          payload: { symbol },
-        }),
-      );
+    const connect = () => {
+      ws = new WebSocket(WS_URL);
+
+      ws.onopen = () => {
+        attempt = 0;
+        ws?.send(JSON.stringify({ type: "SUBSCRIBE", payload: { symbol } }));
+      };
+
+      ws.onmessage = (event) => {
+        let parsedData;
+        try {
+          parsedData = JSON.parse(event.data);
+        } catch {
+          return;
+        }
+        if (parsedData.type === "order_book") {
+          setOrderbook(parsedData.data);
+        }
+      };
+
+      ws.onclose = () => {
+        if (stopped) return;
+        retry = setTimeout(connect, Math.min(30_000, 1000 * 2 ** attempt++));
+      };
     };
 
-    ws.onmessage = (event) => {
-      const parsedData = JSON.parse(event.data);
+    connect();
 
-      if (parsedData.type === "order_book") {
-        setOrderbook(parsedData.data);
-      }
+    return () => {
+      stopped = true;
+      clearTimeout(retry);
+      ws?.close();
     };
   }, [symbol]);
+
+  if (!context) {
+    return null;
+  }
 
   return (
     <>
@@ -424,7 +460,7 @@ export function TradePage({ symbol }: { symbol: string }) {
               qty={qty}
               isLoggedIn={isLoggedIn}
               onSideChange={setSide}
-              onTypeChange={setType}
+              onTypeChange={handleTypeChange}
               onPriceChange={setPrice}
               onQtyChange={setQty}
               onBookOrder={bookOrder}

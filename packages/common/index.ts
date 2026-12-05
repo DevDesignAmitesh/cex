@@ -112,64 +112,55 @@ export type RedisQueueData =
       data: CreateOrder;
       clientId: string;
       responseStream: string; 
-      responseGroup: string; 
-    }
+}
   | {
       type: "cancel_order";
       data: { orderId: string; userId: string };
       clientId: string;
       responseStream: string;
-      responseGroup: string;
-    }
+}
   | {
       type: "get_order";
       data: { orderId: string; userId: string };
       clientId: string;
       responseStream: string;
-      responseGroup: string;
-    }
+}
   | {
       type: "get_depth";
       data: { symbol: string };
       clientId: string;
       responseStream: string;
-      responseGroup: string;
-    }
+}
   | {
       type: "get_orders";
       data: { userId: string; open?: boolean };
       clientId: string;
       responseStream: string;
-      responseGroup: string;
-    }
+}
   | {
       type: "get_fills";
       data: { userId: string };
       clientId: string;
       responseStream: string;
-      responseGroup: string;
-    }
+}
   | {
       type: "get_trades";
       data: null;
       clientId: string;
       responseStream: string;
-      responseGroup: string;
-    }
+}
   | {
       type: "get_user_balance";
       data: { userId: string };
       clientId: string;
       responseStream: string;
-      responseGroup: string;
-    }
+}
   | {
       type: "add_user_balance";
       data: { userId: string, amount: number };
       clientId: string;
       responseStream: string;
-      responseGroup: string;
-    };
+};
 
 export type EngineCommandType =
   | "create_order"
@@ -362,35 +353,28 @@ export type ChartData = {
 export const LIQUIDATION_PERCENTAGE = 0.2 // 20%
 export const ORDER_BATCHER_LENGTH = 5;
 
-export const HTTP_BACKEND_STREAM_CONFIGS = {
-	// stream: `http-backend-stream`,
-	stream: `http-backend-stream-${crypto.randomUUID()}`,
-	group_name: "http-backend-group",
-	consumer_grp: `http-backend-consumer-group-${crypto.randomUUID()}`
-}
-
+// Requests from http to the engine. One consumer group; the consumer name is
+// stable so a restarted engine finds its own pending messages.
 export const ORDER_ENGINE_STREAM_CONFIGS = {
-	stream: `order-engine-stream`,
+	stream: "order-engine-stream",
 	group_name: "order-engine-group",
-	consumer_grp: `order-engine-consumer-group-${crypto.randomUUID()}`
+	consumer_grp: "engine-1",
 }
 
+// Engine events (order updates, fills, cancels, book snapshots).
+// Readers: db-worker (consumer group below) and ws (plain XREAD, no group).
 export const COMMON_STREAM_CONFIGS = {
-	stream: `common-stream`,
-	group_name: "common-group",
-	consumer_grp: `common-consumer-group-${crypto.randomUUID()}`
+	stream: "common-stream",
 }
 
-// The db-worker needs its own consumer group on common-stream so it receives
-// EVERY event (the ws server uses common-group). Stable consumer name so
-// pending messages survive a restart.
 export const DB_WORKER_STREAM_CONFIGS = {
 	stream: COMMON_STREAM_CONFIGS.stream,
 	group_name: "db-worker-group",
 	consumer_grp: "db-worker-1",
-	// start at the end of the stream when the group is first created, so a
-	// deploy does not replay historic events into Postgres
+	// created at the end of the stream, so a first deploy does not replay
+	// historic events into Postgres
 	start_id: "$",
 }
 
-export const GROUPS = [HTTP_BACKEND_STREAM_CONFIGS, ORDER_ENGINE_STREAM_CONFIGS, COMMON_STREAM_CONFIGS, DB_WORKER_STREAM_CONFIGS]
+/** Engine requests time out after this long (http answers 504). */
+export const ENGINE_REQUEST_TIMEOUT_MS = 5000

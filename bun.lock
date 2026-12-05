@@ -153,7 +153,6 @@
       },
       "devDependencies": {
         "@repo/common": "workspace:*",
-        "@repo/ws": "workspace:*",
         "@types/bun": "latest",
       },
       "peerDependencies": {

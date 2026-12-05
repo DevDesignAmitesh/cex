@@ -44,7 +44,6 @@ function envelope<T extends RedisQueueData["type"]>(
     data,
     clientId: `client-${++clientCounter}`,
     responseStream: "test-response-stream",
-    responseGroup: "test-response-group",
   } as RedisQueueData;
 }
 

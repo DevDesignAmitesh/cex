@@ -1,4 +1,4 @@
-import { TradePage } from "@/pages/tradepage";
+import { TradePage } from "@/views/tradepage";
 
 export default async function trade({
   params,

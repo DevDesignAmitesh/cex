@@ -26,11 +26,13 @@ async function handle(parsedResponse: RedisDbQueueData) {
     await prisma.$transaction(async (tx) => {
       const { filledQty, id, market, price, qty, side, status, type, userId } = order;
 
+      // upsert: replaying the same event is harmless
       await tx.order.upsert({
         where: { id, userId },
         update: {
           filledQty,
           price,
+          qty,
           status,
         },
         create: {
@@ -46,11 +48,10 @@ async function handle(parsedResponse: RedisDbQueueData) {
         },
       });
 
-      for (const fls of fills) {
-        const { askedQty, asset, filledQty, id, makerId, makerOrderId, price, side, takerId, takerOrderId, type } = fls;
-
-        await tx.fill.create({
-          data: {
+      // skipDuplicates: a fill that is already stored (replay) is ignored
+      if (fills.length > 0) {
+        await tx.fill.createMany({
+          data: fills.map(({ askedQty, asset, filledQty, id, makerId, makerOrderId, price, side, takerId, takerOrderId, type }) => ({
             id,
             askedQty,
             makerId,
@@ -62,7 +63,8 @@ async function handle(parsedResponse: RedisDbQueueData) {
             asset,
             side,
             type,
-          },
+          })),
+          skipDuplicates: true,
         });
       }
 
@@ -89,23 +91,60 @@ async function handle(parsedResponse: RedisDbQueueData) {
   // "order_book" events are for the ws server only
 }
 
-async function main() {
-  for (;;) {
-    let messageId: string | undefined;
-    try {
-      // consumer group read: every event on common-stream is delivered, in order
-      const res = await redisManager.getFromStream(group_name, consumer_grp, stream);
-      const message = res?.messages[0];
-      if (!message) continue;
-      messageId = message.id;
+const MAX_ATTEMPTS = 3;
 
-      const parsedResponse = JSON.parse(message.message.data ?? "{}") as RedisDbQueueData;
-      await handle(parsedResponse);
+/** Write one event. Retries a few times, then parks it in common-stream-dlq. Never throws. */
+async function persist(id: string, data: string) {
+  let parsed: RedisDbQueueData;
+  try {
+    parsed = JSON.parse(data) as RedisDbQueueData;
+  } catch (e) {
+    await redisManager.deadLetter(stream, id, data, `unparsable: ${String(e)}`).catch(() => {});
+    return;
+  }
+
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await handle(parsed);
+      return;
     } catch (e) {
-      // one bad message must not stop persistence (dead-letter queue: Phase 2)
-      console.log("error in db worker", messageId, e);
-    } finally {
-      if (messageId) await redisManager.acknowledgeMent(stream, group_name, messageId).catch(() => {});
+      if (attempt >= MAX_ATTEMPTS) {
+        console.error("[db-worker] giving up, sent to DLQ", id, parsed.type, e);
+        await redisManager.deadLetter(stream, id, data, String(e)).catch((err) =>
+          console.error("[db-worker] could not write DLQ", id, err),
+        );
+        return;
+      }
+      await Bun.sleep(200 * attempt);
+    }
+  }
+}
+
+async function main() {
+  await redisManager.ensureGroup(stream, group_name, DB_WORKER_STREAM_CONFIGS.start_id);
+
+  // First the events this consumer read but never acked (it crashed or was
+  // killed mid-way), then new ones. Writes are idempotent, so redoing is safe.
+  let id: "0" | ">" = "0";
+  for (;;) {
+    try {
+      const messages = await redisManager.readGroup(group_name, consumer_grp, stream, {
+        id,
+        count: 50,
+        blockMs: 5000,
+      });
+      if (id === "0" && messages.length === 0) {
+        id = ">";
+        continue;
+      }
+      for (const m of messages) {
+        await persist(m.id, m.data);
+        // ack only after the write committed (or the event was parked in the DLQ)
+        await redisManager.ack(stream, group_name, m.id);
+      }
+    } catch (e) {
+      console.error("[db-worker] read failed", e);
+      await Bun.sleep(1000);
     }
   }
 }

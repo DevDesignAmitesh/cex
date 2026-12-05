@@ -3,6 +3,7 @@ import {
   LIQUIDATION_PERCENTAGE,
   type Balance,
   type EngineResponse,
+  type RedisDbQueueData,
   type Fill,
   type Order,
   type OrderBookKey,
@@ -448,10 +449,7 @@ class EngineStore {
     order.status = "CANCELLED";
     order.updatedAt = new Date();
 
-    redisManager.addToStream(COMMON_STREAM_CONFIGS.stream, {
-      type: "engine-to-common",
-      data: { type: "cancel_order", data: { orderId, userId } },
-    });
+    this.emit({ type: "cancel_order", data: { orderId, userId } });
     this.sendOrderbook();
 
     return {
@@ -465,24 +463,24 @@ class EngineStore {
   // Events
   // ---------------------------------------------------------------------------
 
+  /**
+   * Publish an event on common-stream. The payload is serialized synchronously
+   * (so later state changes cannot leak into it) and events keep their order
+   * because they share one connection. A Redis failure is logged, never thrown
+   * into the matching code. (Making events durable is Phase 3.)
+   */
+  private emit(data: RedisDbQueueData) {
+    redisManager
+      .addToStream(COMMON_STREAM_CONFIGS.stream, { type: "engine-to-common", data })
+      .catch((e: unknown) => console.error("[engine] could not publish event", data.type, e));
+  }
+
   pushOrderAndFillToQueue = (order: Order, fills: Fill[], positions: Position[]) => {
-    redisManager.addToStream(COMMON_STREAM_CONFIGS.stream, {
-      type: "engine-to-common",
-      data: {
-        type: "create_order_fills_position",
-        data: { order, fills, positions },
-      },
-    });
+    this.emit({ type: "create_order_fills_position", data: { order, fills, positions } });
   };
 
-  async sendOrderbook() {
-    await redisManager.addToStream(COMMON_STREAM_CONFIGS.stream, {
-      type: "engine-to-common",
-      data: {
-        type: "order_book",
-        data: { orderBook: this.USERORDERBOOK },
-      },
-    });
+  sendOrderbook() {
+    this.emit({ type: "order_book", data: { orderBook: this.USERORDERBOOK } });
   }
 
   // ---------------------------------------------------------------------------

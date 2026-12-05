@@ -2,7 +2,7 @@
 
 import Header from "@/components/header";
 import { useAuth } from "@/context/auth";
-import Auth from "@/pages/authpage";
+import Auth from "@/views/authpage";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 

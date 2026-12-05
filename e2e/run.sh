@@ -22,6 +22,11 @@ export REDIS_URL="redis://localhost:56379"
 export JWT_SECRET="e2e-secret"
 export NODE_ENV="development"
 
+# Run the real bun binary (not an npm/shell shim) so $! is the process we
+# later kill, on Windows as well as Linux.
+BUN_BIN="$(bun -e 'console.log(process.execPath)')"
+export BUN_BIN
+
 PIDS=()
 cleanup() {
   for p in "${PIDS[@]:-}"; do [ -n "$p" ] && kill "$p" 2>/dev/null || true; done
@@ -38,7 +43,7 @@ echo "[e2e] migrating"
 (cd "$ROOT/packages/db" && bunx prisma migrate deploy >"$LOGDIR/migrate.log" 2>&1)
 
 start() { # name, cwd, entry
-  (cd "$2" && exec bun run "$3") >"$LOGDIR/$1.log" 2>&1 &
+  (cd "$2" && exec "$BUN_BIN" run "$3") >"$LOGDIR/$1.log" 2>&1 &
   PIDS+=("$!")
 }
 start engine    "$ENGINE_CWD"            "$ROOT/apps/engine/index.ts"
@@ -54,5 +59,7 @@ done
 curl -fs http://localhost:4000/ >/dev/null
 
 echo "[e2e] running scenario"
+# The smoke script kills/restarts engine and db-worker for the resilience checks.
+export ENGINE_PID="${PIDS[0]}" DBWORKER_PID="${PIDS[1]}" ENGINE_CWD LOGDIR
 (cd "$ROOT/apps/http" && bun run "$ROOT/e2e/smoke.ts" "$OUT")
 echo "[e2e] report written to $OUT"
