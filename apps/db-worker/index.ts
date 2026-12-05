@@ -1,144 +1,112 @@
 import { prisma } from "@repo/db/db";
 import { redisManager } from "@repo/redis/redis";
 import {
-  COMMON_STREAM_CONFIGS,
+  DB_WORKER_STREAM_CONFIGS,
   type RedisDbQueueData,
 } from "@repo/common/common";
 
-async function main() {
-  try {
-    for (;;) {
-      // const response = await redisManager.getDataFromQueue("orderbook-to-db-queue");
-      // if (!response) continue;
+const { stream, group_name, consumer_grp } = DB_WORKER_STREAM_CONFIGS;
 
-      const res = await redisManager.getFromSingleStream(
-        COMMON_STREAM_CONFIGS.stream,
-      );
+async function handle(parsedResponse: RedisDbQueueData) {
+  if (parsedResponse.type === "cancel_order") {
+    const { userId, orderId } = parsedResponse.data;
 
-      if (!res) continue;
+    // updateMany: no throw if the order row is not there
+    await prisma.order.updateMany({
+      where: { id: orderId, userId },
+      data: { status: "CANCELLED" },
+    });
+    return;
+  }
 
-      const parsedResponse = JSON.parse(
-        res.messages[0]!.message.data ?? "{}",
-      ) as RedisDbQueueData;
+  if (parsedResponse.type === "create_order_fills_position") {
+    const { order, fills, positions } = parsedResponse.data;
 
-      console.log("data in db-worker");
+    // TODO: find a way to optimize it (as its doing one by one)
+    await prisma.$transaction(async (tx) => {
+      const { filledQty, id, market, price, qty, side, status, type, userId } = order;
 
-      if (parsedResponse.type === "cancel_order") {
-        const { userId, orderId } = parsedResponse.data;
+      await tx.order.upsert({
+        where: { id, userId },
+        update: {
+          filledQty,
+          price,
+          status,
+        },
+        create: {
+          id,
+          userId,
+          filledQty,
+          price,
+          market,
+          qty,
+          side,
+          status,
+          type,
+        },
+      });
 
-        await prisma.order.update({
-          where: { id: orderId, userId },
-          data: { status: "CANCELLED" },
+      for (const fls of fills) {
+        const { askedQty, asset, filledQty, id, makerId, makerOrderId, price, side, takerId, takerOrderId, type } = fls;
+
+        await tx.fill.create({
+          data: {
+            id,
+            askedQty,
+            makerId,
+            takerId,
+            makerOrderId,
+            takerOrderId,
+            price,
+            filledQty,
+            asset,
+            side,
+            type,
+          },
         });
       }
 
-      if (parsedResponse.type === "create_order_fills_position") {
-        const { order, fills, positions } = parsedResponse.data;
+      for (const pos of positions) {
+        const { averagePrice, isProfit, liquidationPrice, margin, market, orderId, pnl, qty, type, userId } = pos;
 
-        // TODO: find a way to optimize it (as its doing one by one)
-        try {
-          prisma.$transaction(async (tx) => {
-            const {
-              filledQty,
-              id,
-              market,
-              price,
-              qty,
-              side,
-              status,
-              type,
-              userId,
-            } = order;
-
-            await tx.order.upsert({
-              where: { id, userId },
-              update: {
-                filledQty,
-                price,
-                status,
-              },
-              create: {
-                id,
-                userId,
-                filledQty,
-                price,
-                market,
-                qty,
-                side,
-                status,
-                type,
-              },
-            });
-
-            for (const fls of fills) {
-              const {
-                askedQty,
-                asset,
-                filledQty,
-                id,
-                makerId,
-                makerOrderId,
-                price,
-                side,
-                takerId,
-                takerOrderId,
-                type,
-              } = fls;
-
-              await tx.fill.create({
-                data: {
-                  id,
-                  askedQty,
-                  makerId,
-                  takerId,
-                  makerOrderId,
-                  takerOrderId,
-                  price,
-                  filledQty,
-                  asset,
-                  side,
-                  type,
-                },
-              });
-            }
-
-            for (const pos of positions) {
-              const {
-                averagePrice,
-                isProfit,
-                liquidationPrice,
-                margin,
-                market,
-                orderId,
-                pnl,
-                qty,
-                type,
-                userId,
-              } = pos;
-
-              await tx.position.create({
-                data: {
-                  averagePrice,
-                  isProfit,
-                  liquidationPrice,
-                  margin,
-                  market,
-                  orderId,
-                  pnl,
-                  qty,
-                  type,
-                  userId,
-                },
-              });
-            }
-          });
-        } catch (e) {
-          console.log("error in transaction", e);
-        }
+        await tx.position.create({
+          data: {
+            averagePrice,
+            isProfit,
+            liquidationPrice,
+            margin,
+            market,
+            orderId,
+            pnl,
+            qty,
+            type,
+            userId,
+          },
+        });
       }
+    });
+  }
+  // "order_book" events are for the ws server only
+}
+
+async function main() {
+  for (;;) {
+    let messageId: string | undefined;
+    try {
+      // consumer group read: every event on common-stream is delivered, in order
+      const res = await redisManager.getFromStream(group_name, consumer_grp, stream);
+      const message = res?.messages[0];
+      if (!message) continue;
+      messageId = message.id;
+
+      const parsedResponse = JSON.parse(message.message.data ?? "{}") as RedisDbQueueData;
+      await handle(parsedResponse);
+    } catch (e) {
+      // one bad message must not stop persistence (dead-letter queue: Phase 2)
+      console.log("error in db worker", messageId, e);
+    } finally {
+      if (messageId) await redisManager.acknowledgeMent(stream, group_name, messageId).catch(() => {});
     }
-  } catch (e) {
-    console.log("error in db worker", e);
   }
 }
 

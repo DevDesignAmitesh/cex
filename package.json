@@ -12,6 +12,7 @@
   "private": true,
   "scripts": {
     "test": "turbo run test",
+    "e2e": "bash e2e/run.sh",
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",

@@ -47,8 +47,8 @@ export const createOrderSchema = z.object({
   userId: z.uuid(),
   orderId: z.uuid(),
   symbol: z.string().includes("/"),
-  price: z.number(),
-  qty: z.number(),
+  price: z.number().nonnegative(),
+  qty: z.number().nonnegative(),
   side: z.enum(["BUY", "SELL"]),
   type: z.enum(["LIMIT", "MARKET"]),
   market: z.enum(["SPOT", "PERPS"]),
@@ -57,8 +57,8 @@ export const createOrderSchema = z.object({
 
 export const createOrderClientSchema = z.object({
   symbol: z.string().includes("/"),
-  price: z.number(),
-  qty: z.number(),
+  price: z.number().nonnegative(),
+  qty: z.number().nonnegative(),
   side: z.enum(["BUY", "SELL"]),
   type: z.enum(["LIMIT", "MARKET"]),
   market: z.enum(["SPOT", "PERPS"]),
@@ -258,7 +258,8 @@ export type OrderBookKey = "AXIS" | "TATA";
 //   createdAt: Date
 // }
 
-export type UserInOrderBook = { id: string, qty: number, price: number, createdAt: number }
+// id = userId of the resting order's owner, orderId = that order
+export type UserInOrderBook = { id: string, orderId: string, qty: number, price: number, createdAt: number }
 
 export type OrderBookOrder = { 
   totalQuantity: number, 
@@ -380,4 +381,16 @@ export const COMMON_STREAM_CONFIGS = {
 	consumer_grp: `common-consumer-group-${crypto.randomUUID()}`
 }
 
-export const GROUPS = [HTTP_BACKEND_STREAM_CONFIGS, ORDER_ENGINE_STREAM_CONFIGS, COMMON_STREAM_CONFIGS]
+// The db-worker needs its own consumer group on common-stream so it receives
+// EVERY event (the ws server uses common-group). Stable consumer name so
+// pending messages survive a restart.
+export const DB_WORKER_STREAM_CONFIGS = {
+	stream: COMMON_STREAM_CONFIGS.stream,
+	group_name: "db-worker-group",
+	consumer_grp: "db-worker-1",
+	// start at the end of the stream when the group is first created, so a
+	// deploy does not replay historic events into Postgres
+	start_id: "$",
+}
+
+export const GROUPS = [HTTP_BACKEND_STREAM_CONFIGS, ORDER_ENGINE_STREAM_CONFIGS, COMMON_STREAM_CONFIGS, DB_WORKER_STREAM_CONFIGS]

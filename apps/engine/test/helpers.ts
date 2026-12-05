@@ -10,6 +10,7 @@ const store = engineStore as unknown as {
   USERORDERBOOK: any;
   POSITIONS: any[];
   POSITIONS_MAPS: any;
+  orderIndex?: Map<string, any>;
 };
 
 /** Reset the engine to the same empty state the constructor falls back to. */
@@ -23,6 +24,8 @@ export function resetEngine() {
     AXIS: { bids: {}, asks: {}, lastTradedPrice: 0 },
     TATA: { bids: {}, asks: {}, lastTradedPrice: 0 },
   };
+  // Phase 1 engine keeps an orderId -> Order index next to ORDERS
+  if (store.orderIndex) store.orderIndex = new Map();
   globalThis.__published.length = 0;
   clientCounter = 0;
 }

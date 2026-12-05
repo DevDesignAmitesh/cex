@@ -1,10 +1,9 @@
 // SPEC TESTS - how the engine SHOULD behave.
 //
-// `test(...)`         = correct today, must stay correct.
-// `test.failing(...)` = KNOWN BUG (numbers refer to claude-data/cex-architecture-review.md).
-//                       Bun reports these as passing while the bug exists. When a
-//                       fix lands, the test starts "unexpectedly passing" and fails
-//                       the run -> change it to `test(...)` in the same commit.
+// `test(...)`         = must hold. Tags like "#5" name the bug (architecture review
+//                       numbering) that the test guards; all of these were fixed in Phase 1.
+// `test.failing(...)` = KNOWN BUG not fixed yet. Bun reports it as passing while the
+//                       bug exists; once fixed it fails the run -> make it `test(...)`.
 import { beforeEach, describe, expect, test } from "bun:test";
 import {
   addBalance,
@@ -57,12 +56,12 @@ describe("resting limit orders", () => {
     expect((placeOrder({ userId: "a", orderId: "2", side: "BUY", price: 1, qty: 0 }) as any).ok).toBe(false);
   });
 
-  test.failing("#7 rejects negative qty", () => {
+  test("#7 rejects negative qty", () => {
     const r: any = placeOrder({ userId: "a", orderId: "1", side: "SELL", price: 100, qty: -10 });
     expect(r.ok).toBe(false);
   });
 
-  test.failing("#7 rejects negative price", () => {
+  test("#7 rejects negative price", () => {
     const r: any = placeOrder({ userId: "a", orderId: "1", side: "BUY", price: -100, qty: 10 });
     expect(r.ok).toBe(false);
   });
@@ -94,7 +93,7 @@ describe("matching", () => {
     expect(asks()[100].totalQuantity).toBe(6);
   });
 
-  test.failing("#1 second taker is filled by the NEXT maker in the queue, not the first again", () => {
+  test("#1 second taker is filled by the NEXT maker in the queue, not the first again", () => {
     placeOrder({ userId: "m1", orderId: "m1-o", side: "SELL", price: 100, qty: 5 });
     placeOrder({ userId: "m2", orderId: "m2-o", side: "SELL", price: 100, qty: 5 });
     placeOrder({ userId: "t1", orderId: "t1-o", side: "BUY", price: 100, qty: 5 });
@@ -103,21 +102,21 @@ describe("matching", () => {
     expect(bal("m2").AXIS.total).toBe(DEFAULT_AXIS - 5);
   });
 
-  test.failing("#1 a filled maker is removed from the price level's queue", () => {
+  test("#1 a filled maker is removed from the price level's queue", () => {
     placeOrder({ userId: "m1", orderId: "m1-o", side: "SELL", price: 100, qty: 5 });
     placeOrder({ userId: "m2", orderId: "m2-o", side: "SELL", price: 100, qty: 5 });
     placeOrder({ userId: "t1", orderId: "t1-o", side: "BUY", price: 100, qty: 5 });
     expect(asks()[100].users.map((u: any) => u.id)).toEqual(["m2"]);
   });
 
-  test.failing("#2 maker order status becomes FILLED / PARTIAL_FILLED", () => {
+  test("#2 maker order status becomes FILLED / PARTIAL_FILLED", () => {
     placeOrder({ userId: "bob", orderId: "b1", side: "SELL", price: 100, qty: 10 });
     placeOrder({ userId: "alice", orderId: "a1", side: "BUY", price: 100, qty: 4 });
     expect(lastOrder("b1").status).toBe("PARTIAL_FILLED");
     expect(lastOrder("b1").filledQty).toBe(4);
   });
 
-  test.failing("#3 one fill per maker, each with that maker's quantity", () => {
+  test("#3 one fill per maker, each with that maker's quantity", () => {
     placeOrder({ userId: "m1", orderId: "m1-o", side: "SELL", price: 100, qty: 3 });
     placeOrder({ userId: "m2", orderId: "m2-o", side: "SELL", price: 100, qty: 7 });
     placeOrder({ userId: "t1", orderId: "t1-o", side: "BUY", price: 100, qty: 10 });
@@ -128,21 +127,21 @@ describe("matching", () => {
     ]);
   });
 
-  test.failing("#9 partial fill keeps a single order record per orderId", () => {
+  test("#9 partial fill keeps a single order record per orderId", () => {
     placeOrder({ userId: "bob", orderId: "b1", side: "SELL", price: 100, qty: 10 });
     placeOrder({ userId: "alice", orderId: "a1", side: "BUY", price: 100, qty: 15 });
     expect(ordersOf("a1").length).toBe(1);
     expect(lastOrder("a1")).toMatchObject({ qty: 15, filledQty: 10, status: "PARTIAL_FILLED" });
   });
 
-  test.failing("#10 best ask is the LOWEST price even with fractional prices", () => {
+  test("#10 best ask is the LOWEST price even with fractional prices", () => {
     placeOrder({ userId: "m1", orderId: "m1-o", side: "SELL", price: 10.5, qty: 1 });
     placeOrder({ userId: "m2", orderId: "m2-o", side: "SELL", price: 10.2, qty: 1 });
     placeOrder({ userId: "t1", orderId: "t1-o", side: "BUY", price: 11, qty: 1 });
     expect(bal("m2").AXIS.total).toBe(DEFAULT_AXIS - 1);
   });
 
-  test.failing("#12 an order does not match the same user's resting order", () => {
+  test("#12 an order does not match the same user's resting order", () => {
     placeOrder({ userId: "alice", orderId: "a1", side: "SELL", price: 100, qty: 5 });
     placeOrder({ userId: "alice", orderId: "a2", side: "BUY", price: 100, qty: 5 });
     expect(state().FILLS.length).toBe(0);
@@ -150,7 +149,7 @@ describe("matching", () => {
 });
 
 describe("locks", () => {
-  test.failing("#4 a match does not wipe the lock of another resting order", () => {
+  test("#4 a match does not wipe the lock of another resting order", () => {
     placeOrder({ userId: "alice", orderId: "a-rest", side: "BUY", price: 50, qty: 10 }); // locks 500
     placeOrder({ userId: "bob", orderId: "b1", side: "SELL", price: 100, qty: 1 });
     placeOrder({ userId: "alice", orderId: "a-take", side: "BUY", price: 100, qty: 1 });
@@ -168,26 +167,26 @@ describe("cancel", () => {
     expect((cancelOrder("mallory", "a1") as any).ok).toBe(false);
   });
 
-  test.failing("#5 cancel removes the order from the book", () => {
+  test("#5 cancel removes the order from the book", () => {
     placeOrder({ userId: "alice", orderId: "a1", side: "BUY", price: 100, qty: 10 });
     cancelOrder("alice", "a1");
     expect(bids()[100]).toBeUndefined();
   });
 
-  test.failing("#5 cancel releases the locked balance", () => {
+  test("#5 cancel releases the locked balance", () => {
     placeOrder({ userId: "alice", orderId: "a1", side: "BUY", price: 100, qty: 10 });
     cancelOrder("alice", "a1");
     expect(bal("alice").INR.locked).toBe(0);
   });
 
-  test.failing("#5 cancelled order is CANCELLED and cannot be cancelled twice", () => {
+  test("#5 cancelled order is CANCELLED and cannot be cancelled twice", () => {
     placeOrder({ userId: "alice", orderId: "a1", side: "BUY", price: 100, qty: 10 });
     cancelOrder("alice", "a1");
     expect(lastOrder("a1").status).toBe("CANCELLED");
     expect((cancelOrder("alice", "a1") as any).ok).toBe(false);
   });
 
-  test.failing("#5 cancel emits exactly one cancel_order event", () => {
+  test("#5 cancel emits exactly one cancel_order event", () => {
     placeOrder({ userId: "alice", orderId: "a1", side: "BUY", price: 100, qty: 10 });
     globalThis.__published.length = 0;
     cancelOrder("alice", "a1");
@@ -195,7 +194,7 @@ describe("cancel", () => {
     expect(cancels.length).toBe(1);
   });
 
-  test.failing("#6 a taker filling across two levels never emits cancel_order", () => {
+  test("#6 a taker filling across two levels never emits cancel_order", () => {
     placeOrder({ userId: "m1", orderId: "m1-o", side: "SELL", price: 100, qty: 5 });
     placeOrder({ userId: "m2", orderId: "m2-o", side: "SELL", price: 101, qty: 5 });
     placeOrder({ userId: "t1", orderId: "t1-o", side: "BUY", price: 101, qty: 10 });
@@ -218,7 +217,7 @@ describe("market orders", () => {
     expect((placeOrder({ userId: "a", orderId: "1", side: "BUY", type: "MARKET", price: 0, qty: 0 }) as any).ok).toBe(false);
   });
 
-  test.failing("#8 market buy by qty fills at the ask and charges qty*price", () => {
+  test("#8 market buy by qty fills at the ask and charges qty*price", () => {
     seedLtp10();
     placeOrder({ userId: "bob", orderId: "b1", side: "SELL", price: 10, qty: 100 });
     // 5 * 10 = 50 INR; with qty^2 locking this needs 5*50=250 -> fine, so use a
@@ -229,7 +228,7 @@ describe("market orders", () => {
     expect(bal("alice").AXIS.total).toBe(DEFAULT_AXIS + 40);
   });
 
-  test.failing("#8 market sell by qty matches the best bid", () => {
+  test("#8 market sell by qty matches the best bid", () => {
     seedLtp10();
     placeOrder({ userId: "carol", orderId: "c1", side: "BUY", price: 10, qty: 10 });
     const r: any = placeOrder({ userId: "alice", orderId: "a1", side: "SELL", type: "MARKET", price: 0, qty: 3 });
@@ -237,7 +236,7 @@ describe("market orders", () => {
     expect(bal("alice").INR.total).toBe(DEFAULT_INR + 30);
   });
 
-  test.failing("#8 market buy never drives a level's quantity negative", () => {
+  test("#8 market buy never drives a level's quantity negative", () => {
     seedLtp10();
     placeOrder({ userId: "bob", orderId: "b1", side: "SELL", price: 10, qty: 2 });
     placeOrder({ userId: "alice", orderId: "a1", side: "BUY", type: "MARKET", price: 50, qty: 0 }); // wants 5
@@ -264,7 +263,7 @@ describe("read APIs", () => {
     expect(r.data.data.asks[100].totalQuantity).toBe(10);
   });
 
-  test.failing("#14 getOrders(open=true) returns only open orders", () => {
+  test("#14 getOrders(open=true) returns only open orders", () => {
     placeOrder({ userId: "bob", orderId: "b1", side: "SELL", price: 100, qty: 10 });
     placeOrder({ userId: "alice", orderId: "a1", side: "BUY", price: 100, qty: 10 }); // FILLED
     placeOrder({ userId: "alice", orderId: "a2", side: "BUY", price: 90, qty: 1 }); // OPEN
@@ -295,10 +294,70 @@ describe("money invariants", () => {
       expect(invariantViolations(start)).toEqual([]);
     });
 
-    test.failing(`#1/#2/#4/#5 random workload (seed ${seed}): locks and book match open orders`, () => {
+    test(`#1/#2/#4/#5 random workload (seed ${seed}): locks and book match open orders`, () => {
       ensureUsers("u1", "u2", "u3", "u4");
       randomSequence(seed, 300);
       expect(consistencyViolations()).toEqual([]);
     });
   }
+});
+
+describe("loading snapshots written by the old engine", () => {
+  const repair = () => (state() as any).normalizeLoadedState?.call(state());
+
+  test("duplicate order records, book entries without orderId and wiped locks are repaired", () => {
+    const s: any = state();
+    const t0 = "2026-01-01T00:00:00.000Z";
+    const t1 = "2026-01-01T00:00:01.000Z";
+    s.BALANCES = {
+      alice: { INR: { total: 10000, locked: 0 }, AXIS: { total: 1000, locked: 0 } }, // lock wiped (#4)
+      bob: { INR: { total: 10000, locked: 0 }, AXIS: { total: 1000, locked: 7 } },
+    };
+    s.ORDERS = [
+      // old engine pushed a second record for the same id (#9); the LAST one is the truth
+      { id: "a1", userId: "alice", side: "BUY", type: "LIMIT", price: 100, qty: 15, filledQty: 10, status: "PARTIAL_FILLED", market: "AXIS", createdAt: t0, updatedAt: t0 },
+      { id: "a1", userId: "alice", side: "BUY", type: "LIMIT", price: 100, qty: 5, filledQty: 0, status: "OPEN", market: "AXIS", createdAt: t1, updatedAt: t1 },
+      { id: "b1", userId: "bob", side: "SELL", type: "LIMIT", price: 120, qty: 3, filledQty: 0, status: "OPEN", market: "AXIS", createdAt: t0, updatedAt: t0 },
+      { id: "b2", userId: "bob", side: "SELL", type: "LIMIT", price: 110, qty: 9, filledQty: 9, status: "FILLED", market: "AXIS", createdAt: t0, updatedAt: t0 },
+    ];
+    s.USERORDERBOOK.AXIS.bids = { 100: { createdAt: 0, totalQuantity: 99, users: [{ id: "alice", qty: 99, price: 100, createdAt: 0 }] } };
+    s.USERORDERBOOK.AXIS.asks = { 110: { createdAt: 0, totalQuantity: 9, users: [{ id: "bob", qty: 9, price: 110, createdAt: 0 }] } };
+
+    repair();
+
+    expect(s.ORDERS.map((o: any) => o.id)).toEqual(["a1", "b1", "b2"]);
+    expect(s.ORDERS[0].qty).toBe(5);
+    expect(s.USERORDERBOOK.AXIS.bids).toEqual({
+      100: { createdAt: expect.any(Number), totalQuantity: 5, users: [expect.objectContaining({ id: "alice", orderId: "a1", qty: 5 })] },
+    });
+    expect(Object.keys(s.USERORDERBOOK.AXIS.asks)).toEqual(["120"]); // filled b2 is gone
+    expect(s.BALANCES.alice.INR.locked).toBe(500);
+    expect(s.BALANCES.bob.AXIS.locked).toBe(3);
+    expect(consistencyViolations()).toEqual([]);
+
+    // and the repaired book trades correctly
+    placeOrder({ userId: "carol", orderId: "c1", side: "SELL", price: 100, qty: 5 });
+    expect(s.orderIndex.get("a1").status).toBe("FILLED");
+    expect(s.BALANCES.alice.INR.locked).toBe(0);
+  });
+
+  test("the snapshot committed in apps/engine loads into a consistent state", async () => {
+    const dir = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+    const read = async (f: string) => JSON.parse(await Bun.file(`${dir}/${f}`).text());
+    const s: any = state();
+    s.ORDERS = await read("orders.json");
+    s.BALANCES = await read("balances.json");
+    s.USERORDERBOOK = await read("orderbook.json");
+    s.FILLS = await read("fills.json");
+    expect(s.ORDERS.length).toBeGreaterThan(0);
+    // as committed, the lock of the open order was wiped by bug #4
+    expect(consistencyViolations()).not.toEqual([]);
+
+    repair();
+
+    expect(consistencyViolations()).toEqual([]);
+    for (const level of Object.values(s.USERORDERBOOK.AXIS.bids) as any[]) {
+      for (const u of level.users) expect(typeof u.orderId).toBe("string");
+    }
+  });
 });

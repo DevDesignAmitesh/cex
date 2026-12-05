@@ -74,9 +74,11 @@ class RedisManager {
   // };
 
   private createGroups = async () => {
-    for (const { consumer_grp, group_name, stream } of GROUPS) {
+    for (const cfg of GROUPS) {
+      const { group_name, stream } = cfg;
+      const start: string = "start_id" in cfg ? String(cfg.start_id) : "0";
       try {
-        await this.client.xGroupCreate(stream, group_name, "0", {
+        await this.client.xGroupCreate(stream, group_name, start, {
           MKSTREAM: true,
         });
         console.log("group: ", group_name, "created");
