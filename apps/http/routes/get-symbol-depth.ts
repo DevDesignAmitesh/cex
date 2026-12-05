@@ -5,9 +5,12 @@ import {
   zodErrorMessage,
   type ClientOrderBook,
   type EngineResponse,
+  type UserBasedOrderBook,
 } from "@repo/common/common";
 import { redisManager } from "@repo/redis/redis";
 import type { Request, Response } from "express";
+
+type Depth = UserBasedOrderBook["AXIS"];
 
 export async function getSymbolDepth(req: Request, res: Response) {
   const { success, data, error } = getSymbolDepthSchema.safeParse(req.params);
@@ -54,16 +57,16 @@ export async function getSymbolDepth(req: Request, res: Response) {
     };
 
     if (finalData.ok) {
-      orderbookToSend.lastTradedPrice = finalData.data.data.lastTradedPrice;
+      orderbookToSend.lastTradedPrice = (finalData.data!.data as Depth).lastTradedPrice;
   
-      Object.entries(finalData.data.data.asks).map(([key, value]) => {
+      Object.entries((finalData.data!.data as Depth).asks).map(([key, value]) => {
         orderbookToSend.asks.push({
           price: Number(key),
           qty: value.totalQuantity,
         });
       });
   
-      Object.entries(finalData.data.data.bids).map(([key, value]) => {
+      Object.entries((finalData.data!.data as Depth).bids).map(([key, value]) => {
         orderbookToSend.bids.push({
           price: Number(key),
           qty: value.totalQuantity,

@@ -11,7 +11,11 @@
       "dependsOn": ["^lint"]
     },
     "check-types": {
-      "dependsOn": ["^check-types"]
+      "dependsOn": []
+    },
+    "test": {
+      "dependsOn": [],
+      "outputs": []
     },
     "dev": {
       "cache": false,
